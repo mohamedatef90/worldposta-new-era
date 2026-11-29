@@ -158,9 +158,6 @@ export class EcosystemTabsComponent {
     };
   });
 
-  protected readonly placeholder = computed(() =>
-    ['auth-sources', 'scim', 'oauth-clients', 'saml-service-provider'].includes(this.activeTabId()));
-
   protected readonly tabGroups = computed(() => this.catalogue().groups);
   protected readonly homeCategory = signal('cloud-infrastructure');
   protected readonly visibleGroups = computed(() => this.homeMode()

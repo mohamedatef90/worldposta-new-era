@@ -1,0 +1,90 @@
+<section class="d-page" aria-labelledby="sso-lh-title">
+  <div class="d-head">
+    <div>
+      <h3 id="sso-lh-title">Legal Holds</h3>
+      <p>Keep data from being deleted while a legal or audit case is open.</p>
+    </div>
+    <button type="button" class="d-btn d-btn--primary" (click)="open()"><fa-icon [icon]="i.gavel" aria-hidden="true" />Place Hold</button>
+  </div>
+
+  <div class="sso-meta">
+    <div class="d-seg" role="group" aria-label="Filter holds by status">
+      @for (f of filters; track f.id) {
+        <button type="button" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">{{ f.label }}</button>
+      }
+    </div>
+    <span class="sso-meta__end" aria-live="polite"><strong>{{ activeCount() }}</strong> active {{ activeCount() === 1 ? 'hold' : 'holds' }}</span>
+  </div>
+
+  <div class="d-table-wrap" tabindex="0" role="region" aria-label="Legal holds table">
+    <table class="d-table">
+      <caption class="sr-only">Legal holds</caption>
+      <thead><tr><th scope="col">Scope</th><th scope="col">Reason</th><th scope="col">Reference</th><th scope="col">Placed</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        @for (h of holds(); track h.id) {
+          <tr>
+            <th scope="row">All Data (entire tenant)</th>
+            <td>{{ h.reason }}</td>
+            <td>@if (h.reference) { <span class="d-mono">{{ h.reference }}</span> } @else { <span class="d-muted">—</span> }</td>
+            <td>{{ formatDate(h.placedAt) }}<span class="sso-sub">by {{ h.placedBy }}</span></td>
+            <td>
+              @if (h.releasedAt; as at) { <span class="d-pill">Released</span><span class="sso-sub">{{ formatDate(at) }}</span> }
+              @else { <span class="d-pill d-pill--warn"><fa-icon [icon]="i.lock" aria-hidden="true" />Active</span> }
+            </td>
+            <td>
+              <div class="sso-row-actions">
+                @if (!h.releasedAt) {
+                  <button type="button" class="d-btn d-btn--sm d-btn--ghost sso-text-danger" [attr.aria-label]="'Release hold: ' + h.reason" (click)="releasing.set(h)"><fa-icon [icon]="i.open" aria-hidden="true" />Release</button>
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6"><div class="d-empty"><strong>{{ filter() === 'released' ? 'No released holds' : 'No active legal holds' }}</strong>Place a hold to stop data from being deleted during a case.</div></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (placeOpen()) {
+  <app-demo-dialog title="Place Legal Hold" (closed)="placeOpen.set(false)">
+    <form id="sso-lh-form" (submit)="place($event)" novalidate>
+      <p class="d-muted">Placing a hold prevents deletion of the selected resource until released.</p>
+      <label class="d-field">
+        <span>What do you want to hold?</span>
+        <select class="d-select"><option>All Data (entire tenant)</option></select>
+      </label>
+      <label class="d-field">
+        <span>Reason <span class="d-req" aria-hidden="true">*</span></span>
+        <textarea id="sso-lh-reason" class="d-textarea" rows="3" [attr.maxlength]="reasonMax" placeholder="e.g. Legal investigation case #12345" [value]="reason()" (input)="reason.set($any($event.target).value)" [attr.aria-invalid]="tried() && !reason().trim()" aria-describedby="sso-lh-e-reason"></textarea>
+        @if (tried() && !reason().trim()) { <p class="d-error" id="sso-lh-e-reason">Enter why this data is being held.</p> }
+        @else { <span class="d-hint" id="sso-lh-e-reason">{{ reason().length }}/{{ reasonMax }} · shown in the hold list and the audit log.</span> }
+      </label>
+      <label class="d-field">
+        <span>External Reference <span class="d-muted">(optional — case number, ticket ID)</span></span>
+        <input class="d-input" maxlength="100" placeholder="e.g. CASE-2026-001" [value]="reference()" (input)="reference.set($any($event.target).value)" />
+      </label>
+    </form>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="placeOpen.set(false)">Cancel</button>
+      <button type="submit" form="sso-lh-form" class="d-btn d-btn--primary">Place Hold</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (releasing(); as h) {
+  <app-demo-dialog title="Release legal hold" (closed)="releasing.set(null)">
+    <p>After release, data covered by this hold can be deleted again by users and retention policies.</p>
+    <p class="d-muted">Reason: {{ h.reason }}</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="releasing.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmRelease()">Release Hold</button>
+    </div>
+  </app-demo-dialog>
+}
+
+<p class="sr-only" role="status">{{ toast() }}</p>
+@if (toast()) {
+  <p class="d-toast" aria-hidden="true"><fa-icon [icon]="i.ok" />{{ toast() }}</p>
+}

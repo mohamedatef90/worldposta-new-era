@@ -1,0 +1,51 @@
+/* Shared pieces of the SSO demos (Auth Sources, SCIM, OAuth Clients, SAML, Legal Holds). */
+.sso-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sso-guide{margin:0 0 14px;border:1px solid var(--d-line);border-radius:10px;background:var(--d-card)}
+.sso-guide > summary{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--d-ink);cursor:pointer;list-style:none}
+.sso-guide > summary::-webkit-details-marker{display:none}
+.sso-guide > summary::after{content:'';width:7px;height:7px;margin-left:auto;border-right:2px solid var(--d-mut);border-bottom:2px solid var(--d-mut);transform:rotate(45deg);transition:transform .15s}
+.sso-guide[open] > summary::after{transform:rotate(-135deg)}
+.sso-guide > summary fa-icon{color:var(--d-green-text)}
+.sso-guide__body{padding:2px 14px 12px;border-top:1px solid var(--d-line);color:var(--d-mut)}
+.sso-guide__body p{margin:10px 0 6px}
+.sso-guide__body ol,.sso-guide__body ul{margin:6px 0;padding-left:18px}
+.sso-guide__body li{margin-bottom:4px}
+.sso-guide__body strong{color:var(--d-ink)}
+.sso-kv{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:6px 12px;margin:10px 0 4px}
+.sso-kv dt{font-weight:600;color:var(--d-ink)}
+.sso-kv dd{display:flex;align-items:center;gap:4px;min-width:0;margin:0}
+.sso-kv dd .d-mono{overflow-wrap:anywhere}
+
+.sso-row-actions{display:flex;justify-content:flex-end;gap:2px}
+.sso-icon-btn{width:30px;min-height:30px;padding:0;color:var(--d-mut)}
+.sso-icon-btn.is-danger{color:var(--d-red)}
+.sso-icon-btn.is-danger:hover{background:var(--d-red-soft)}
+.sso-text-danger{color:var(--d-red)}
+.sso-text-danger:hover{background:var(--d-red-soft)}
+.sso-sub{display:block;margin-top:2px;color:var(--d-mut);font-size:11.5px;font-weight:400}
+.sso-url{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.sso-sub.sso-url{display:block}
+.sso-copy{width:26px;min-height:26px;margin-left:2px;color:var(--d-mut)}
+
+.sso-warn{display:flex;gap:8px;margin:0 0 14px;padding:10px;border:1px solid color-mix(in srgb,var(--d-amber) 35%,transparent);border-radius:8px;background:var(--d-amber-soft);color:var(--d-amber);font-size:12.5px}
+.sso-warn fa-icon{margin-top:2px}
+.sso-secret{display:grid;gap:10px;margin:0}
+.sso-secret dt{color:var(--d-mut);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.sso-secret dd{display:flex;align-items:flex-start;gap:6px;margin:2px 0 0}
+.sso-secret .d-mono{flex:1;padding:6px 8px;border:1px solid var(--d-line);border-radius:6px;background:var(--d-soft);word-break:break-all;user-select:all}
+.sso-note{display:flex;align-items:flex-start;gap:7px;margin:6px 0 0;padding:8px 10px;border-radius:7px;font-size:12.5px}
+.sso-note.is-good{background:var(--d-green-soft);color:var(--d-green-text)}
+.sso-note.is-bad{background:var(--d-red-soft);color:var(--d-red)}
+.sso-checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:2px 0 12px}
+.sso-tabs{margin-bottom:12px}
+.sso-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;color:var(--d-mut)}
+.sso-meta strong{color:var(--d-ink)}
+.sso-meta__end{margin-left:auto}
+.sso-link{padding:0;border:0;background:none;color:var(--d-green-text);font-weight:600;cursor:pointer}
+.sso-link:hover{text-decoration:underline}
+
+@container (max-width:620px){
+  .sso-kv{grid-template-columns:minmax(0,1fr)}
+  .sso-kv dt{margin-top:6px}
+  .sso-url{max-width:150px}
+}

@@ -1,0 +1,91 @@
+<section class="d-page" aria-labelledby="sso-sp-title">
+  <div class="d-head">
+    <div>
+      <h3 id="sso-sp-title">SAML Service Providers</h3>
+      <p>Let SAML applications such as Salesforce or Zendesk use WorldPosta sign-in.</p>
+    </div>
+    <button type="button" class="d-btn d-btn--primary" (click)="open()"><fa-icon [icon]="i.plus" aria-hidden="true" />Add SP</button>
+  </div>
+
+  <details class="sso-guide">
+    <summary><fa-icon [icon]="i.book" aria-hidden="true" />SAML setup guide</summary>
+    <div class="sso-guide__body">
+      <dl class="sso-kv">
+        <dt>Metadata URL</dt>
+        <dd><span class="d-mono">{{ urls.samlMetadata }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy metadata URL" (click)="copy(urls.samlMetadata, 'Metadata URL')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+        <dt>Entity ID / Issuer</dt>
+        <dd><span class="d-mono">{{ urls.samlEntityId }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy entity ID" (click)="copy(urls.samlEntityId, 'Entity ID')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+        <dt>Single Sign-On URL</dt>
+        <dd><span class="d-mono">{{ urls.samlSso }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy sign-on URL" (click)="copy(urls.samlSso, 'Sign-on URL')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+      </dl>
+      <p>Import the metadata in your app, then add its <strong>Entity ID</strong> and <strong>ACS URL</strong> here.</p>
+    </div>
+  </details>
+
+  <div class="d-table-wrap" tabindex="0" role="region" aria-label="SAML service providers table">
+    <table class="d-table">
+      <caption class="sr-only">SAML service providers</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Entity ID</th><th scope="col">ACS URL</th><th scope="col">Enabled</th><th scope="col">Created</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        @for (sp of sps(); track sp.id) {
+          <tr>
+            <th scope="row">{{ sp.name }}</th>
+            <td><span class="d-mono sso-url" [title]="sp.entityId">{{ sp.entityId }}</span></td>
+            <td><span class="d-mono sso-url" [title]="sp.acsUrl">{{ sp.acsUrl }}</span></td>
+            <td><span class="d-pill" [class.d-pill--good]="sp.enabled">{{ sp.enabled ? 'Enabled' : 'Disabled' }}</span></td>
+            <td>{{ formatDate(sp.createdAt) }}</td>
+            <td>
+              <div class="sso-row-actions">
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [attr.aria-label]="(sp.enabled ? 'Disable ' : 'Enable ') + sp.name" [title]="sp.enabled ? 'Disable' : 'Enable'" (click)="toggle(sp)"><fa-icon [icon]="sp.enabled ? i.on : i.off" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn is-danger" [attr.aria-label]="'Delete ' + sp.name" title="Delete" (click)="deleting.set(sp)"><fa-icon [icon]="i.trash" aria-hidden="true" /></button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6"><div class="d-empty"><strong>No SAML service providers</strong>Add an application that signs users in with SAML.</div></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (formOpen()) {
+  <app-demo-dialog title="Add SAML Service Provider" (closed)="formOpen.set(false)">
+    <form id="sso-sp-form" (submit)="save($event)" novalidate>
+      <label class="d-field">
+        <span>Name <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-sp-name" class="d-input" maxlength="100" placeholder="e.g. My SP" [value]="form().name" (input)="set('name', $any($event.target).value)" [attr.aria-invalid]="!!error('name')" aria-describedby="sso-sp-e-name" />
+        @if (error('name'); as e) { <p class="d-error" id="sso-sp-e-name">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Entity ID <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-sp-entityId" class="d-input" placeholder="e.g. https://my-app.example.com/saml" spellcheck="false" [value]="form().entityId" (input)="set('entityId', $any($event.target).value)" [attr.aria-invalid]="!!error('entityId')" aria-describedby="sso-sp-e-entity" />
+        @if (error('entityId'); as e) { <p class="d-error" id="sso-sp-e-entity">{{ e }}</p> } @else { <span class="d-hint" id="sso-sp-e-entity">Also called SP Entity ID or Audience. Each one can be registered once.</span> }
+      </label>
+      <label class="d-field">
+        <span>ACS URL <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-sp-acsUrl" class="d-input" type="url" placeholder="https://..." spellcheck="false" [value]="form().acsUrl" (input)="set('acsUrl', $any($event.target).value)" [attr.aria-invalid]="!!error('acsUrl')" aria-describedby="sso-sp-e-acs" />
+        @if (error('acsUrl'); as e) { <p class="d-error" id="sso-sp-e-acs">{{ e }}</p> } @else { <span class="d-hint" id="sso-sp-e-acs">Also called Reply URL or Assertion Consumer Service URL.</span> }
+      </label>
+    </form>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="formOpen.set(false)">Cancel</button>
+      <button type="submit" form="sso-sp-form" class="d-btn d-btn--primary">Create</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (deleting(); as sp) {
+  <app-demo-dialog title="Delete service provider" (closed)="deleting.set(null)">
+    <p>Users won't be able to sign in to <strong>{{ sp.name }}</strong> through WorldPosta anymore.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="deleting.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  </app-demo-dialog>
+}
+
+<p class="sr-only" role="status">{{ toast() }}</p>
+@if (toast()) {
+  <p class="d-toast" aria-hidden="true"><fa-icon [icon]="i.ok" />{{ toast() }}</p>
+}

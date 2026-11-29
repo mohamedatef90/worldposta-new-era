@@ -3,7 +3,7 @@
  * WorldPosta catalogue; product pages show their own slice of it, in the
  * same layout, so a service reads the same wherever it appears.
  */
-import { faClipboardList, faCloud, faEnvelope, faGear, faGlobe, faInbox, faKey, faCode, faRotate, faListCheck, faShieldHalved, faUserGroup, faUsersViewfinder } from '@fortawesome/free-solid-svg-icons';
+import { faClipboardList, faCloud, faEnvelope, faGavel, faGear, faGlobe, faInbox, faKey, faCode, faRotate, faListCheck, faShieldHalved, faUserGroup, faUsersViewfinder } from '@fortawesome/free-solid-svg-icons';
 import { ECOSYSTEM_SCREENS, type EcosystemScreen } from './ecosystem-screens';
 import type { DemoKey } from './demos/demo-registry';
 import { TAB_CONTENT, TAB_GROUPS, type TabContent, type TabGroup } from './ecosystem-tabs.data';
@@ -38,6 +38,60 @@ const LIVE: EcosystemCatalogue['live'] = {
   'iam-access': 'iam',
   'team-management': 'team',
   conferencing: 'meeting',
+  'auth-sources': 'ssoAuthSources',
+  scim: 'ssoScim',
+  'oauth-clients': 'ssoOAuthClients',
+  'saml-service-provider': 'ssoSaml',
+  'legal-holds': 'ssoLegalHolds',
+};
+
+/**
+ * The WorldPosta Account SSO pages, each running as a working demo
+ * (see demos/sso). They share one set of benefits: what single sign-on gives
+ * a company, rather than a feature of one page.
+ */
+const SSO_BENEFITS: TabContent['benefits'] = [
+  { icon: faKey, title: 'One Company Password', description: 'Users sign in with their Active Directory password.' },
+  { icon: faRotate, title: 'Automatic User Sync', description: 'Okta and Entra add and remove users for you.' },
+  { icon: faShieldHalved, title: 'Sign in with WorldPosta', description: 'OIDC and SAML for your own apps, with MFA.' },
+  { icon: faGavel, title: 'Legal Holds', description: 'Keep data from deletion while a case is open.' },
+];
+
+const ssoTab = (heading: string, description: string, bullets: readonly string[]): TabContent => ({
+  badge: 'Single Sign-On',
+  heading,
+  description,
+  bullets,
+  cta: 'Get started',
+  benefits: SSO_BENEFITS,
+});
+
+const SSO_CONTENT: Readonly<Record<string, TabContent>> = {
+  'auth-sources': ssoTab('Auth Sources', 'Let users sign in with their company Active Directory or LDAP password.', [
+    'LDAPS to your domain controller',
+    'Test the connection before users rely on it',
+    'Several sources, tried in priority order',
+  ]),
+  scim: ssoTab('SCIM', 'Keep user accounts in sync, into WorldPosta and out to other apps.', [
+    'Okta and Microsoft Entra provisioning',
+    'Push users to Datadog, GitLab or Google',
+    'Tokens shown once, revoked in one click',
+  ]),
+  'oauth-clients': ssoTab('OAuth Clients', 'Let your own applications offer "Sign in with WorldPosta" with OpenID Connect.', [
+    'Authorization Code with PKCE',
+    'Client secret shown once, rotate any time',
+    'Exact redirect URI matching',
+  ]),
+  'saml-service-provider': ssoTab('SAML Service Providers', 'Let Salesforce, Zendesk and other SAML apps use WorldPosta sign-in.', [
+    'Import WorldPosta metadata in one step',
+    'Each Entity ID registered once',
+    'Signed assertions to the registered ACS URL only',
+  ]),
+  'legal-holds': ssoTab('Legal Holds', 'Keep data from being deleted while a legal or audit case is open.', [
+    'Hold all of a tenant\'s data',
+    'Reason and case reference on every hold',
+    'Release when the case closes',
+  ]),
 };
 
 const group = (id: string): TabGroup => {
@@ -62,11 +116,12 @@ export const HOME_CATALOGUE: EcosystemCatalogue = {
       { id: 'auth-sources', label: 'Auth Sources', icon: faKey },
       { id: 'scim', label: 'SCIM', icon: faRotate },
       { id: 'oauth-clients', label: 'OAuth Clients', icon: faCode },
-      { id: 'saml-service-provider', label: 'SAML Service Provider', icon: faShieldHalved },
+      { id: 'saml-service-provider', label: 'SAML Service Providers', icon: faShieldHalved },
+      { id: 'legal-holds', label: 'Legal Holds', icon: faGavel },
       ...entry.items.slice(1),
     ] }
     : entry),
-  content: TAB_CONTENT,
+  content: { ...TAB_CONTENT, ...SSO_CONTENT },
   screens: ECOSYSTEM_SCREENS,
   live: LIVE,
 };
@@ -75,7 +130,7 @@ export const HOME_CATALOGUE: EcosystemCatalogue = {
 export const CLOUDEDGE_CATALOGUE: EcosystemCatalogue = {
   ...HOME_CATALOGUE,
   groups: HOME_CATALOGUE.groups.filter((entry) => entry.id === 'cloud-infrastructure' || entry.id === 'management').map((entry) => entry.id === 'cloud-infrastructure' ? { ...entry, label: 'CloudEdge', items: entry.items.map((tab) => tab.id === 'cloud-infrastructure' ? { ...tab, label: 'CloudEdge' } : tab) } : entry),
-  content: { ...TAB_CONTENT, 'cloud-infrastructure': { ...TAB_CONTENT['cloud-infrastructure'], badge: 'CloudEdge', heading: 'CloudEdge' } },
+  content: { ...HOME_CATALOGUE.content, 'cloud-infrastructure': { ...TAB_CONTENT['cloud-infrastructure'], badge: 'CloudEdge', heading: 'CloudEdge' } },
 };
 
 /**
