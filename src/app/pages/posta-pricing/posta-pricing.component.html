@@ -1,0 +1,112 @@
+<app-site-header />
+<main id="main-content" class="page">
+  <section class="pricing-hero" aria-labelledby="pricing-heading">
+    <div class="ds-container">
+      <p class="eyebrow">Posta Workspace</p>
+      <h1 id="pricing-heading">Plans for the way your team works</h1>
+      <p class="hero-lede">Compare Posta Workspace plans for business email and collaboration.</p>
+      <a class="product-link" href="/posta">Explore Posta Workspace <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="pricing-section" id="pricing" aria-labelledby="plans-heading">
+    <div class="ds-container">
+      <div class="plans-heading">
+        <div><p class="eyebrow">Posta Workspace pricing</p><h2 id="plans-heading">Choose your plan</h2><p>Compare monthly and annual billing options.</p></div>
+        <div class="billing-control">
+          <span class="billing-label">Billing period</span>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" [attr.aria-pressed]="billing() === 'monthly'" (click)="setBilling('monthly')">Monthly</button>
+            <button type="button" [attr.aria-pressed]="billing() === 'annual'" (click)="setBilling('annual')">Annual</button>
+          </div>
+        </div>
+      </div>
+      <div class="plans">
+        @for (plan of plans; track plan.name; let planIndex = $index) {
+          <article class="plan" [class.plan--featured]="plan.featured">
+            <div class="plan__top">
+              @if (plan.featured) { <p class="plan-ribbon">Recommended</p> }
+              <h3>{{ plan.name }}</h3>
+              <div class="plan__price"><strong>{{ billing() === 'annual' ? plan.price.annual : plan.price.monthly }}</strong><span> / user / month</span></div>
+              <p class="plan__billed">{{ billing() === 'annual' ? 'Billed annually' : 'Billed monthly' }}</p>
+              <a class="plan__cta" href="https://admin.worldposta.com/auth/register" [attr.aria-label]="'Start free registration from ' + plan.name">Start free <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="plan__details">
+              <h4>Plan highlights</h4>
+              <ul>
+                @for (feature of plan.features; track feature) {
+                  <li><fa-icon [icon]="icons.circleCheck" aria-hidden="true" /><span>{{ feature }}</span></li>
+                }
+                @if (planIndex > 0) { <li class="plan__previous"><span class="plan__previous-icon" aria-hidden="true">+</span><span>All features in the previous plan</span></li> }
+              </ul>
+            </div>
+            <div class="plan__apps">
+              <h4>Apps and services</h4>
+              <ul aria-label="Apps and services included with {{ plan.name }}">
+                @for (app of (planIndex === 0 ? apps.slice(0, 3) : apps); track app.name) {
+                  <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" width="36" height="36" [alt]="app.name" /></span></li>
+                }
+                @if (planIndex > 0) { <li><span class="app-icon app-icon--video" title="Video meetings" role="img" aria-label="Video meetings"><fa-icon [icon]="icons.video" aria-hidden="true" /></span></li> }
+              </ul>
+              <button type="button" class="plan__compare" [attr.aria-label]="'Compare ' + plan.name + ' features with other plans'" (click)="showComparison()">Compare plans <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="plan-footnote"><span>Prices shown in USD per user per month.</span><button type="button" (click)="showComparison()">Compare all plan features <span aria-hidden="true">↓</span></button></div>
+    </div>
+  </section>
+
+  <section class="comparison-section" id="comparison" aria-labelledby="comparison-heading">
+    <div class="ds-container">
+      <p class="compare-scroll-hint">Scroll across to see all plans.</p>
+        <div class="compare-scroll" role="region" tabindex="0" aria-label="Plan comparison table, scroll horizontally to see all plans">
+          <table class="compare-table" id="plan-compare">
+            <caption class="sr-only">Posta plans compared across key features</caption>
+            <thead>
+              <tr class="compare-plan-headings">
+                <th scope="col" class="compare-intro">
+                  <h2 id="comparison-heading">Compare plans</h2>
+                  <p>Compare plan features and limits. AI integration is available as an add-on.</p>
+                  <span class="sr-only">Feature</span>
+                </th>
+                @for (plan of plans; track plan.name) {
+                  <th scope="col" [class.is-us]="plan.featured">
+                    <div class="compare-plan">
+                      <span class="compare-plan__name">{{ plan.name }}</span>
+                      <span class="compare-plan__price">{{ billing() === 'annual' ? plan.price.annual : plan.price.monthly }}</span>
+                      <span class="compare-plan__unit">per user / month</span>
+                      <span class="compare-plan__billing">{{ billing() === 'annual' ? 'Billed annually' : 'Billed monthly' }}</span>
+                      <a href="https://admin.worldposta.com/auth/register" [attr.aria-label]="'Start free registration from ' + plan.name">Start free <span aria-hidden="true">→</span></a>
+                    </div>
+                  </th>
+                }
+              </tr>
+            </thead>
+            @for (group of comparisonGroups; track group.title) {
+              <tbody>
+                <tr class="compare-group"><th scope="rowgroup">{{ group.title }}</th><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
+                @for (row of group.rows; track row.label) {
+                  <tr>
+                    <th scope="row"><fa-icon [icon]="row.icon" aria-hidden="true" />{{ row.label }}</th>
+                    @for (value of row.values; track $index; let column = $index) {
+                      <td [class.is-us]="column === 1">
+                        @if (value === 'Included' || value === 'Included with limits') {
+                          <span class="compare-included"><fa-icon [icon]="icons.circleCheck" aria-hidden="true" /><span>{{ value === 'Included with limits' || (column === 0 && row.label !== 'Posta Admin') ? 'Included with limits' : 'Included' }}</span></span>
+                        } @else if (value === 'Add-on') {
+                          <span class="compare-addon">Add-on</span>
+                        } @else {
+                          {{ value }}
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+    </div>
+  </section>
+</main>
+<app-site-footer />
