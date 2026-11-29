@@ -96,6 +96,26 @@ export const DEMOS = {
     title: 'WorldPosta Account · Security & Access Keys',
     load: () => import('./iam-access/iam-demo.component').then((m) => m.IamDemoComponent),
   },
+  ssoAuthSources: {
+    title: 'WorldPosta Account · SSO · Auth Sources',
+    load: () => import('./sso/auth-sources-demo.component').then((m) => m.AuthSourcesDemoComponent),
+  },
+  ssoScim: {
+    title: 'WorldPosta Account · SSO · SCIM',
+    load: () => import('./sso/scim-demo.component').then((m) => m.ScimDemoComponent),
+  },
+  ssoOAuthClients: {
+    title: 'WorldPosta Account · SSO · OAuth Clients',
+    load: () => import('./sso/oauth-clients-demo.component').then((m) => m.OAuthClientsDemoComponent),
+  },
+  ssoSaml: {
+    title: 'WorldPosta Account · SSO · SAML Service Providers',
+    load: () => import('./sso/saml-demo.component').then((m) => m.SamlDemoComponent),
+  },
+  ssoLegalHolds: {
+    title: 'WorldPosta Account · SSO · Legal Holds',
+    load: () => import('./sso/legal-holds-demo.component').then((m) => m.LegalHoldsDemoComponent),
+  },
   team: {
     title: 'WorldPosta Account · Team Management',
     load: () => import('./team-management/team-demo.component').then((m) => m.TeamDemoComponent),

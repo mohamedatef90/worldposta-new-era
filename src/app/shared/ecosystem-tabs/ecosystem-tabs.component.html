@@ -72,14 +72,7 @@
         [attr.aria-labelledby]="'tab-' + activeTabId()"
         [attr.tabindex]="0"
       >
-        @if (placeholder()) {
-          <div class="eco-placeholder">
-            <span class="eco-placeholder__icon"><fa-icon [icon]="activeIcon()" aria-hidden="true" /></span>
-            <p class="eco-placeholder__eyebrow">Management preview</p>
-            <h3>{{ activeTab().label }}</h3>
-            <p>This interactive preview is being prepared.</p>
-          </div>
-        } @else if (screen() || liveMode()) {
+        @if (screen() || liveMode()) {
           <div class="eco-shot">
             @if (!homeMode()) {
             <div class="eco-shot__head">
@@ -474,7 +467,6 @@
 
         }
 
-        @if (!placeholder()) {
         <div class="benefits-strip">
           @for (benefit of tabContent().benefits; track $index) {
             <div class="benefit-item">
@@ -488,7 +480,6 @@
             </div>
           }
         </div>
-        }
       </div>
     </div>
     <ng-content select="[ecosystemFooter]" />

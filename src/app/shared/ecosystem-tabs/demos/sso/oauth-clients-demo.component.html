@@ -1,0 +1,127 @@
+<section class="d-page" aria-labelledby="sso-oc-title">
+  <div class="d-head">
+    <div>
+      <h3 id="sso-oc-title">OAuth Clients</h3>
+      <p>Let your own applications offer "Sign in with WorldPosta" using OpenID Connect.</p>
+    </div>
+    <button type="button" class="d-btn d-btn--primary" (click)="open()"><fa-icon [icon]="i.plus" aria-hidden="true" />Create Client</button>
+  </div>
+
+  <details class="sso-guide">
+    <summary><fa-icon [icon]="i.book" aria-hidden="true" />OAuth / OpenID Connect setup guide</summary>
+    <div class="sso-guide__body">
+      <dl class="sso-kv">
+        <dt>Issuer</dt>
+        <dd><span class="d-mono">{{ urls.issuer }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy issuer" (click)="copy(urls.issuer, 'Issuer')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+        <dt>Discovery URL</dt>
+        <dd><span class="d-mono">{{ urls.discovery }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy discovery URL" (click)="copy(urls.discovery, 'Discovery URL')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+        <dt>Supported</dt>
+        <dd>Authorization Code with PKCE · refresh tokens · openid, profile, email</dd>
+      </dl>
+      <p>The secret is shown once. If it is lost, <strong>Rotate Secret</strong>: the old one stops working immediately.</p>
+    </div>
+  </details>
+
+  <div class="d-table-wrap" tabindex="0" role="region" aria-label="OAuth clients table">
+    <table class="d-table">
+      <caption class="sr-only">OAuth clients</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Client ID</th><th scope="col">Enabled</th><th scope="col">First Party</th><th scope="col">Created</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        @for (c of clients(); track c.id) {
+          <tr>
+            <th scope="row">
+              {{ c.name }}
+              @if (c.crossTenant) { <span class="d-pill d-pill--warn">Cross-Tenant</span> }
+              <span class="sso-sub sso-url" [title]="c.redirectUris.join(', ')">{{ c.redirectUris[0] }}@if (c.redirectUris.length > 1) { +{{ c.redirectUris.length - 1 }} }</span>
+            </th>
+            <td>
+              <span class="d-mono">{{ c.clientId }}</span>
+              <button type="button" class="d-btn d-btn--ghost sso-copy" [attr.aria-label]="'Copy ' + c.clientId" (click)="copy(c.clientId, 'Client ID')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button>
+            </td>
+            <td><span class="d-pill" [class.d-pill--good]="c.enabled">{{ c.enabled ? 'Enabled' : 'Disabled' }}</span></td>
+            <td>{{ c.firstParty ? 'Yes' : 'No' }}</td>
+            <td>{{ formatDate(c.createdAt) }}</td>
+            <td>
+              <div class="sso-row-actions">
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [attr.aria-label]="'Rotate secret of ' + c.name" title="Rotate secret" (click)="rotating.set(c)"><fa-icon [icon]="i.rotate" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [attr.aria-label]="(c.enabled ? 'Disable ' : 'Enable ') + c.name" [title]="c.enabled ? 'Disable' : 'Enable'" (click)="toggle(c)"><fa-icon [icon]="c.enabled ? i.on : i.off" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn is-danger" [attr.aria-label]="'Delete ' + c.name" title="Delete" (click)="deleting.set(c)"><fa-icon [icon]="i.trash" aria-hidden="true" /></button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6"><div class="d-empty"><strong>No OAuth clients</strong>Register an application to let users sign in with WorldPosta.</div></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (formOpen()) {
+  <app-demo-dialog title="Create OAuth Client" (closed)="formOpen.set(false)">
+    <form id="sso-oc-form" (submit)="create($event)" novalidate>
+      <label class="d-field">
+        <span>Name <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-oc-name" class="d-input" maxlength="100" placeholder="Client name" [value]="name()" (input)="name.set($any($event.target).value)" [attr.aria-invalid]="!!error('name')" aria-describedby="sso-oc-e-name" />
+        @if (error('name'); as e) { <p class="d-error" id="sso-oc-e-name">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Redirect URIs (comma-separated) <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-oc-redirects" class="d-input" placeholder="https://example.com/callback" spellcheck="false" [value]="redirects()" (input)="redirects.set($any($event.target).value)" [attr.aria-invalid]="!!error('redirects')" aria-describedby="sso-oc-e-redir" />
+        @if (error('redirects'); as e) { <p class="d-error" id="sso-oc-e-redir">{{ e }}</p> } @else { <span class="d-hint" id="sso-oc-e-redir">Where WorldPosta sends users back. Must match exactly.</span> }
+      </label>
+      <label class="d-field">
+        <span>Scopes (comma-separated)</span>
+        <input id="sso-oc-scopes" class="d-input" placeholder="openid, profile, email" spellcheck="false" [value]="scopes()" (input)="scopes.set($any($event.target).value)" [attr.aria-invalid]="!!error('scopes')" aria-describedby="sso-oc-e-scopes" />
+        @if (error('scopes'); as e) { <p class="d-error" id="sso-oc-e-scopes">{{ e }}</p> } @else { <span class="d-hint" id="sso-oc-e-scopes">Leave empty to use openid, profile, email.</span> }
+      </label>
+      <div class="sso-checks">
+        <label class="d-check"><input type="checkbox" [checked]="firstParty()" (change)="firstParty.set($any($event.target).checked)" />First Party</label>
+        <label class="d-check"><input type="checkbox" [checked]="crossTenant()" (change)="crossTenant.set($any($event.target).checked)" />Cross-Tenant</label>
+      </div>
+    </form>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="formOpen.set(false)">Cancel</button>
+      <button type="submit" form="sso-oc-form" class="d-btn d-btn--primary">Create</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (secret(); as s) {
+  <app-demo-dialog [title]="s.title" (closed)="closeSecret()">
+    <p class="sso-warn" role="alert"><fa-icon [icon]="i.warn" aria-hidden="true" /><span><strong>Copy the client secret now.</strong> It is shown only once. If it is lost, rotate it.</span></p>
+    <dl class="sso-secret">
+      @if (s.clientId) { <div><dt>Client ID</dt><dd><span class="d-mono">{{ s.clientId }}</span></dd></div> }
+      <div><dt>Client Secret</dt><dd><span class="d-mono">{{ s.value }}</span></dd></div>
+    </dl>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="copy(s.value, 'Secret')"><fa-icon [icon]="i.copy" aria-hidden="true" />Copy secret</button>
+      <button type="button" class="d-btn d-btn--primary" (click)="closeSecret()">I have saved it</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (rotating(); as c) {
+  <app-demo-dialog title="Rotate client secret" (closed)="rotating.set(null)">
+    <p>The current secret for <strong>{{ c.name }}</strong> stops working immediately. Update your application right away.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="rotating.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmRotate()">Rotate Secret</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (deleting(); as c) {
+  <app-demo-dialog title="Delete OAuth client" (closed)="deleting.set(null)">
+    <p>Users will no longer be able to sign in through <strong>{{ c.name }}</strong>. This cannot be undone.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="deleting.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  </app-demo-dialog>
+}
+
+<p class="sr-only" role="status">{{ toast() }}</p>
+@if (toast()) {
+  <p class="d-toast" aria-hidden="true"><fa-icon [icon]="i.ok" />{{ toast() }}</p>
+}

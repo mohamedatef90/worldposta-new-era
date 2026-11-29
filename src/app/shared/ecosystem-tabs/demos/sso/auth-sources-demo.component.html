@@ -1,0 +1,135 @@
+<section class="d-page" aria-labelledby="sso-as-title">
+  <div class="d-head">
+    <div>
+      <h3 id="sso-as-title">Auth Sources</h3>
+      <p>Let users sign in with their company Active Directory or LDAP password.</p>
+    </div>
+    <button type="button" class="d-btn d-btn--primary" (click)="open(null)"><fa-icon [icon]="i.plus" aria-hidden="true" />Add Source</button>
+  </div>
+
+  <details class="sso-guide">
+    <summary><fa-icon [icon]="i.book" aria-hidden="true" />Active Directory / LDAP setup guide</summary>
+    <div class="sso-guide__body">
+      <p>WorldPosta checks each sign-in directly against your directory, so users keep their <strong>normal company password</strong>.</p>
+      <ol>
+        <li>Open port <strong>636 (LDAPS)</strong> from WorldPosta to a domain controller.</li>
+        <li>Add the source with a read-only <strong>service account</strong>, then <strong>Test Connection</strong>.</li>
+        <li>In User Management, set each user's Authentication to <strong>External (Customer AD/LDAP)</strong>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="d-table-wrap" tabindex="0" role="region" aria-label="Auth sources table">
+    <table class="d-table">
+      <caption class="sr-only">Auth sources</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Enabled</th><th scope="col">Priority</th><th scope="col">LDAP URL</th><th scope="col">Last test</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        @for (s of sources(); track s.id) {
+          <tr>
+            <th scope="row">
+              {{ s.name }}
+              @if (s.skipTls) { <span class="d-pill d-pill--warn">TLS off</span> }
+            </th>
+            <td><span class="d-pill" [class.d-pill--good]="s.enabled">{{ s.enabled ? 'Enabled' : 'Disabled' }}</span></td>
+            <td>{{ s.priority }}</td>
+            <td><span class="d-mono sso-url" [title]="s.ldapUrl">{{ s.ldapUrl }}</span></td>
+            <td>
+              @if (testing() === s.id) {
+                <span class="d-pill d-pill--info">Testing…</span>
+              } @else if (s.lastTest; as t) {
+                <span class="d-pill" [class.d-pill--good]="t.ok" [class.d-pill--bad]="!t.ok" [title]="t.error ?? ''">{{ t.ok ? 'Connected' : 'Failed' }}</span>
+                <span class="sso-sub">{{ t.error ?? formatDateTime(t.at) }}</span>
+              } @else {
+                <span class="d-muted">Not tested</span>
+              }
+            </td>
+            <td>
+              <div class="sso-row-actions">
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [disabled]="testing() === s.id" [attr.aria-label]="'Test connection for ' + s.name" title="Test connection" (click)="test(s)"><fa-icon [icon]="i.plug" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [attr.aria-label]="'Edit ' + s.name" title="Edit" (click)="open(s)"><fa-icon [icon]="i.edit" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [attr.aria-label]="(s.enabled ? 'Disable ' : 'Enable ') + s.name" [title]="s.enabled ? 'Disable' : 'Enable'" (click)="toggle(s)"><fa-icon [icon]="s.enabled ? i.on : i.off" aria-hidden="true" /></button>
+                <button type="button" class="d-btn d-btn--ghost sso-icon-btn is-danger" [attr.aria-label]="'Delete ' + s.name" title="Delete" (click)="deleting.set(s)"><fa-icon [icon]="i.trash" aria-hidden="true" /></button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6"><div class="d-empty"><strong>No auth sources configured</strong>Connect your Active Directory so users sign in with their company password.</div></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (formOpen()) {
+  <app-demo-dialog [title]="editing() ? 'Edit Auth Source' : 'Create Auth Source'" [wide]="true" (closed)="formOpen.set(false)">
+    <form id="sso-as-form" class="d-grid" (submit)="save($event)" novalidate>
+      <label class="d-field">
+        <span>Name <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-as-name" class="d-input" placeholder="e.g. Company AD" maxlength="100" [value]="form().name" (input)="set('name', $any($event.target).value)" [attr.aria-invalid]="!!error('name')" aria-describedby="sso-as-e-name" />
+        @if (error('name'); as e) { <p class="d-error" id="sso-as-e-name">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Type</span>
+        <select class="d-select" disabled><option>Active Directory / LDAP</option></select>
+      </label>
+      <label class="d-field">
+        <span>LDAP URL <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-as-ldapUrl" class="d-input" placeholder="ldaps://dc01.yourcompany.com:636" spellcheck="false" [value]="form().ldapUrl" (input)="set('ldapUrl', $any($event.target).value)" [attr.aria-invalid]="!!error('ldapUrl')" aria-describedby="sso-as-e-url" />
+        @if (error('ldapUrl'); as e) { <p class="d-error" id="sso-as-e-url">{{ e }}</p> }
+        @else if (plainLdap()) { <span class="d-hint" id="sso-as-e-url"><fa-icon [icon]="i.warn" aria-hidden="true" />Plain LDAP sends passwords unencrypted. Use ldaps://…:636.</span> }
+      </label>
+      <label class="d-field">
+        <span>Base DN <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-as-baseDn" class="d-input" placeholder="DC=yourcompany,DC=com" spellcheck="false" [value]="form().baseDn" (input)="set('baseDn', $any($event.target).value)" [attr.aria-invalid]="!!error('baseDn')" aria-describedby="sso-as-e-dn" />
+        @if (error('baseDn'); as e) { <p class="d-error" id="sso-as-e-dn">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Service DN <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-as-serviceDn" class="d-input" placeholder="svc-worldposta@yourcompany.com" spellcheck="false" [value]="form().serviceDn" (input)="set('serviceDn', $any($event.target).value)" [attr.aria-invalid]="!!error('serviceDn')" aria-describedby="sso-as-e-svc" />
+        @if (error('serviceDn'); as e) { <p class="d-error" id="sso-as-e-svc">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Service Password @if (!editing()) { <span class="d-req" aria-hidden="true">*</span> }</span>
+        <input id="sso-as-password" class="d-input" type="password" autocomplete="new-password" [placeholder]="editing() ? 'Leave blank to keep the current one' : 'Enter service password'" [value]="form().password" (input)="set('password', $any($event.target).value)" [attr.aria-invalid]="!!error('password')" aria-describedby="sso-as-e-pw" />
+        @if (error('password'); as e) { <p class="d-error" id="sso-as-e-pw">{{ e }}</p> }
+      </label>
+      <label class="d-field">
+        <span>Bind Username Format <span class="d-req" aria-hidden="true">*</span></span>
+        <select id="sso-as-bindFormat" class="d-select" [value]="form().bindFormat" (change)="set('bindFormat', $any($event.target).value)" [attr.aria-invalid]="!!error('bindFormat')" aria-describedby="sso-as-e-bind">
+          <option value="" disabled [selected]="!form().bindFormat">Select a format</option>
+          @for (b of bindFormats; track b.value) { <option [value]="b.value" [selected]="form().bindFormat === b.value">{{ b.label }}</option> }
+        </select>
+        @if (error('bindFormat'); as e) { <p class="d-error" id="sso-as-e-bind">{{ e }}</p> }
+        @else if (bindHint()) { <span class="d-hint" id="sso-as-e-bind">{{ bindHint() }}</span> }
+      </label>
+      <label class="d-field">
+        <span>Priority</span>
+        <input id="sso-as-priority" class="d-input" type="number" min="0" max="999" [value]="form().priority" (input)="set('priority', $any($event.target).value)" [attr.aria-invalid]="!!error('priority')" aria-describedby="sso-as-e-pri" />
+        @if (error('priority'); as e) { <p class="d-error" id="sso-as-e-pri">{{ e }}</p> } @else { <span class="d-hint" id="sso-as-e-pri">Lower numbers are tried first.</span> }
+      </label>
+      <div class="d-span sso-checks">
+        <label class="d-check"><input type="checkbox" [checked]="form().enabled" (change)="set('enabled', $any($event.target).checked)" />Enabled</label>
+        <label class="d-check"><input type="checkbox" [checked]="form().skipTls" (change)="set('skipTls', $any($event.target).checked)" />Skip TLS Verify</label>
+      </div>
+    </form>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="formOpen.set(false)">Cancel</button>
+      <button type="submit" form="sso-as-form" class="d-btn d-btn--primary">{{ editing() ? 'Save' : 'Create' }}</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (deleting(); as s) {
+  <app-demo-dialog title="Delete auth source" (closed)="deleting.set(null)">
+    <p>Users who sign in only through <strong>{{ s.name }}</strong> will lose access. This cannot be undone.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="deleting.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  </app-demo-dialog>
+}
+
+<p class="sr-only" role="status">{{ toast() }}</p>
+@if (toast()) {
+  <p class="d-toast" aria-hidden="true"><fa-icon [icon]="i.ok" />{{ toast() }}</p>
+}

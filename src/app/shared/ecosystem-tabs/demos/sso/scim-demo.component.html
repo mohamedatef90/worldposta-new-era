@@ -1,0 +1,219 @@
+<div class="d-seg sso-tabs" role="group" aria-label="SCIM direction">
+  @for (v of views; track v.id) {
+    <button type="button" [attr.aria-pressed]="view() === v.id" (click)="view.set(v.id)">{{ v.label }}</button>
+  }
+</div>
+
+@switch (view()) {
+  @case ('receive') {
+    <section class="d-page" aria-labelledby="sso-scim-title">
+      <div class="d-head">
+        <div>
+          <h3 id="sso-scim-title">SCIM Tokens</h3>
+          <p>Okta or Microsoft Entra use a token to create, update and disable your users.</p>
+        </div>
+        <button type="button" class="d-btn d-btn--primary" (click)="openToken()"><fa-icon [icon]="i.plus" aria-hidden="true" />Create Token</button>
+      </div>
+
+      <details class="sso-guide">
+        <summary><fa-icon [icon]="i.book" aria-hidden="true" />SCIM setup guide</summary>
+        <div class="sso-guide__body">
+          <dl class="sso-kv">
+            <dt>SCIM base URL</dt>
+            <dd><span class="d-mono">{{ urls.scimBase }}</span><button type="button" class="d-btn d-btn--ghost sso-copy" aria-label="Copy SCIM base URL" (click)="copy(urls.scimBase, 'SCIM base URL')"><fa-icon [icon]="i.copy" aria-hidden="true" /></button></dd>
+            <dt>Authentication</dt>
+            <dd>Bearer token, shown once</dd>
+            <dt>User identifier</dt>
+            <dd><span class="d-mono">userName</span>&nbsp;= the user's email</dd>
+          </dl>
+          <p>Users only; groups are not synced. A user removed in your directory is disabled here, not deleted.</p>
+        </div>
+      </details>
+
+      <div class="d-table-wrap" tabindex="0" role="region" aria-label="SCIM tokens table">
+        <table class="d-table">
+          <caption class="sr-only">SCIM tokens</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            @for (t of tokens(); track t.id) {
+              <tr>
+                <th scope="row">{{ t.name }}</th>
+                <td>{{ formatDate(t.createdAt) }}</td>
+                <td>@if (t.lastUsedAt) { {{ formatDateTime(t.lastUsedAt) }} } @else { <em class="d-muted">never</em> }</td>
+                <td><div class="sso-row-actions"><button type="button" class="d-btn d-btn--sm d-btn--ghost sso-text-danger" [attr.aria-label]="'Revoke ' + t.name" (click)="revoking.set(t)">Revoke</button></div></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4"><div class="d-empty"><strong>No SCIM tokens</strong>Create a token, then paste it into your identity provider.</div></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @case ('send') {
+    <section class="d-page" aria-labelledby="sso-prov-title">
+      <div class="d-head">
+        <div>
+          <h3 id="sso-prov-title">App Provisioning</h3>
+          <p>WorldPosta creates and updates your users' accounts in Datadog, GitLab, Google and more.</p>
+        </div>
+        <button type="button" class="d-btn d-btn--primary" (click)="openApp()"><fa-icon [icon]="i.plus" aria-hidden="true" />Add App</button>
+      </div>
+
+      <details class="sso-guide">
+        <summary><fa-icon [icon]="i.book" aria-hidden="true" />How App Provisioning works</summary>
+        <div class="sso-guide__body">
+          <ol>
+            <li>In the other app, turn on SCIM and copy its <strong>SCIM URL</strong> and <strong>token</strong>.</li>
+            <li><strong>Add App</strong>, paste them and choose who is pushed. For "Sign in with Google" apps, choose <strong>Google</strong>.</li>
+            <li><strong>Test</strong>. When it says Connected, turn the connection <strong>On</strong>.</li>
+          </ol>
+          <p>Passwords are never sent to the app; users sign in with WorldPosta SSO.</p>
+        </div>
+      </details>
+
+      <div class="d-table-wrap" tabindex="0" role="region" aria-label="Provisioned apps table">
+        <table class="d-table">
+          <caption class="sr-only">Provisioned apps</caption>
+          <thead><tr><th scope="col">App</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col">Users</th><th scope="col">Last check</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            @for (a of apps(); track a.id) {
+              <tr>
+                <th scope="row">
+                  @if (a.type === 'google') { <fa-icon [icon]="i.google" aria-hidden="true" class="d-muted" />&nbsp; }
+                  {{ a.name }}
+                  <span class="sso-sub sso-url" [title]="a.endpoint">{{ a.endpoint }}</span>
+                </th>
+                <td>{{ a.pushAll ? 'All users' : 'Selected users' }}</td>
+                <td>
+                  @if (checking() === a.id) { <span class="d-pill d-pill--info">Testing…</span> }
+                  @else { <span class="d-pill" [class.d-pill--good]="status(a).tone === 'good'" [class.d-pill--bad]="status(a).tone === 'bad'">{{ status(a).label }}</span> }
+                </td>
+                <td>{{ a.users }}</td>
+                <td>@if (a.lastCheckAt) { {{ formatDateTime(a.lastCheckAt) }} } @else { <em class="d-muted">never</em> }</td>
+                <td>
+                  <div class="sso-row-actions">
+                    <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [disabled]="checking() === a.id" [attr.aria-label]="'Test ' + a.name" title="Test connection" (click)="testApp(a)"><fa-icon [icon]="i.plug" aria-hidden="true" /></button>
+                    <button type="button" class="d-btn d-btn--ghost sso-icon-btn" [disabled]="!a.enabled && a.connection !== 'connected'" [attr.aria-label]="(a.enabled ? 'Turn off ' : 'Turn on ') + a.name" [title]="a.enabled ? 'Turn off' : a.connection === 'connected' ? 'Turn on' : 'Test the connection first'" (click)="toggleApp(a)"><fa-icon [icon]="a.enabled ? i.on : i.off" aria-hidden="true" /></button>
+                    <button type="button" class="d-btn d-btn--ghost sso-icon-btn is-danger" [attr.aria-label]="'Delete ' + a.name" title="Delete" (click)="removing.set(a)"><fa-icon [icon]="i.trash" aria-hidden="true" /></button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6"><div class="d-empty"><strong>No apps connected yet</strong>Connect an app that supports SCIM 2.0, or Google.</div></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+}
+
+@if (tokenOpen()) {
+  <app-demo-dialog [title]="minted() ? 'SCIM token created' : 'Create SCIM Token'" (closed)="closeToken()">
+    @if (minted(); as token) {
+      <p class="sso-warn" role="alert"><fa-icon [icon]="i.warn" aria-hidden="true" /><span><strong>Copy this token now.</strong> It is shown only once. Anyone with it can manage your users.</span></p>
+      <dl class="sso-secret">
+        <div><dt>SCIM token</dt><dd><span class="d-mono">{{ token }}</span></dd></div>
+        <div><dt>SCIM base URL</dt><dd><span class="d-mono">{{ urls.scimBase }}</span></dd></div>
+      </dl>
+    } @else {
+      <form id="sso-token-form" (submit)="createToken($event)" novalidate>
+        <label class="d-field">
+          <span>Name <span class="d-req" aria-hidden="true">*</span></span>
+          <input class="d-input" maxlength="100" placeholder="e.g. Okta production" [value]="tokenName()" (input)="tokenName.set($any($event.target).value)" [attr.aria-invalid]="tokenTried() && !tokenName().trim()" aria-describedby="sso-token-e" />
+          @if (tokenTried() && !tokenName().trim()) { <p class="d-error" id="sso-token-e">Enter a name.</p> } @else { <span class="d-hint" id="sso-token-e">Helps you recognise where the token is used.</span> }
+        </label>
+      </form>
+    }
+    <div dialogActions>
+      @if (minted(); as token) {
+        <button type="button" class="d-btn" (click)="copy(token, 'Token')"><fa-icon [icon]="i.copy" aria-hidden="true" />Copy token</button>
+        <button type="button" class="d-btn d-btn--primary" (click)="closeToken()">I have saved it</button>
+      } @else {
+        <button type="button" class="d-btn" (click)="closeToken()">Cancel</button>
+        <button type="submit" form="sso-token-form" class="d-btn d-btn--primary">Create</button>
+      }
+    </div>
+  </app-demo-dialog>
+}
+
+@if (revoking(); as t) {
+  <app-demo-dialog title="Revoke SCIM token" (closed)="revoking.set(null)">
+    <p>Your identity provider stops syncing users with <strong>{{ t.name }}</strong> immediately. This cannot be undone.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="revoking.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmRevoke()">Revoke</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (appOpen()) {
+  <app-demo-dialog title="Add App" [wide]="true" (closed)="appOpen.set(false)">
+    <form id="sso-app-form" (submit)="saveApp($event)" novalidate>
+      <label class="d-field">
+        <span>Type of app</span>
+        <select class="d-select" [value]="app().type" (change)="setApp('type', $any($event.target).value)" aria-describedby="sso-app-h-type">
+          <option value="scim" [selected]="app().type === 'scim'">SCIM app (Vultr, Datadog, GitLab…)</option>
+          <option value="google" [selected]="app().type === 'google'">Google (Cloud Identity / Workspace)</option>
+        </select>
+        <span class="d-hint" id="sso-app-h-type">Choose Google for apps people sign in to with "Sign in with Google".</span>
+      </label>
+      <label class="d-field">
+        <span>Name <span class="d-req" aria-hidden="true">*</span></span>
+        <input id="sso-app-name" class="d-input" maxlength="100" [placeholder]="app().type === 'google' ? 'e.g. Google' : 'e.g. Datadog'" [value]="app().name" (input)="setApp('name', $any($event.target).value)" [attr.aria-invalid]="!!appError('name')" aria-describedby="sso-app-e-name" />
+        @if (appError('name'); as e) { <p class="d-error" id="sso-app-e-name">{{ e }}</p> }
+      </label>
+      @if (app().type === 'scim') {
+        <label class="d-field">
+          <span>App's SCIM URL <span class="d-req" aria-hidden="true">*</span></span>
+          <input id="sso-app-url" class="d-input" type="url" placeholder="https://app.example.com/scim/v2" spellcheck="false" [value]="app().url" (input)="setApp('url', $any($event.target).value)" [attr.aria-invalid]="!!appError('url')" aria-describedby="sso-app-e-url" />
+          @if (appError('url'); as e) { <p class="d-error" id="sso-app-e-url">{{ e }}</p> } @else { <span class="d-hint" id="sso-app-e-url">Shown in the app's SCIM settings. Must be https.</span> }
+        </label>
+        <label class="d-field">
+          <span>App's SCIM token <span class="d-req" aria-hidden="true">*</span></span>
+          <input id="sso-app-credential" class="d-input" type="password" autocomplete="off" placeholder="Paste the token from the app" [value]="app().credential" (input)="setApp('credential', $any($event.target).value)" [attr.aria-invalid]="!!appError('credential')" aria-describedby="sso-app-e-cred" />
+          @if (appError('credential'); as e) { <p class="d-error" id="sso-app-e-cred">{{ e }}</p> } @else { <span class="d-hint" id="sso-app-e-cred">Stored encrypted. Demo: 16+ characters connect.</span> }
+        </label>
+      } @else {
+        <label class="d-field">
+          <span>Google service account key <span class="d-req" aria-hidden="true">*</span></span>
+          <textarea id="sso-app-credential" class="d-textarea d-mono" rows="4" spellcheck="false" placeholder='{ "type": "service_account", "client_email": "…", "private_key": "…" }' [value]="app().credential" (input)="setApp('credential', $any($event.target).value)" [attr.aria-invalid]="!!appError('credential')" aria-describedby="sso-app-e-cred"></textarea>
+          @if (appError('credential'); as e) { <p class="d-error" id="sso-app-e-cred">{{ e }}</p> } @else { <span class="d-hint" id="sso-app-e-cred">Paste the whole JSON key file. Stored encrypted.</span> }
+        </label>
+      }
+      <label class="d-field">
+        <span>Who is pushed</span>
+        <select class="d-select" (change)="setApp('pushAll', $any($event.target).value === 'all')">
+          <option value="all" [selected]="app().pushAll">All users of the company</option>
+          <option value="selected" [selected]="!app().pushAll">Only users I select</option>
+        </select>
+      </label>
+      <div aria-live="polite">
+        @if (testing()) { <p class="sso-note">Testing connection…</p> }
+        @else if (testResult(); as r) { <p class="sso-note" [class.is-good]="r.ok" [class.is-bad]="!r.ok"><fa-icon [icon]="r.ok ? i.ok : i.bad" aria-hidden="true" />{{ r.text }}</p> }
+      </div>
+    </form>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="appOpen.set(false)">Cancel</button>
+      <button type="button" class="d-btn d-btn--outline" [disabled]="testing()" (click)="testCredential()">Test connection</button>
+      <button type="submit" form="sso-app-form" class="d-btn d-btn--primary">Save</button>
+    </div>
+  </app-demo-dialog>
+}
+
+@if (removing(); as a) {
+  <app-demo-dialog title="Delete app connection" (closed)="removing.set(null)">
+    <p>Syncing to <strong>{{ a.name }}</strong> stops. Accounts already in the app stay as they are.</p>
+    <div dialogActions>
+      <button type="button" class="d-btn" (click)="removing.set(null)">Cancel</button>
+      <button type="button" class="d-btn d-btn--danger" (click)="confirmRemove()">Delete</button>
+    </div>
+  </app-demo-dialog>
+}
+
+<p class="sr-only" role="status">{{ toast() }}</p>
+@if (toast()) {
+  <p class="d-toast" aria-hidden="true"><fa-icon [icon]="i.ok" />{{ toast() }}</p>
+}
