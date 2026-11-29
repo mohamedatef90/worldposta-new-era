@@ -1,0 +1,125 @@
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faArrowRight, faBrain, faBuilding, faCalendar, faChartSimple, faChevronDown, faCircleCheck, faClock, faCloud, faComments, faEnvelope, faFileLines, faGear, faGift, faGlobe, faPaperclip, faShare, faShieldHalved, faUpRightAndDownLeftFromCenter, faUsers, faVideo } from '@fortawesome/free-solid-svg-icons';
+import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
+import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
+
+interface ComparisonRow { readonly label: string; readonly icon: IconDefinition; readonly values: readonly [string, string, string, string]; }
+interface ComparisonGroup { readonly title: string; readonly rows: readonly ComparisonRow[]; }
+
+interface Plan {
+  readonly name: string; readonly icon?: IconDefinition; readonly flag?: string; readonly tone?: string;
+  readonly featured?: boolean; readonly free?: boolean; readonly price: { readonly monthly: string; readonly annual: string };
+  readonly priceSuffix: string; readonly description?: string; readonly features: readonly string[];
+  readonly cta: { readonly label: string; readonly href: string; readonly variant: 'primary' | 'outline' | 'blue' };
+}
+
+@Component({
+  imports: [FaIconComponent, NgOptimizedImage, SiteHeaderComponent, SiteFooterComponent],
+  templateUrl: './posta-pricing.component.html',
+  styleUrl: './posta-pricing.component.css',
+})
+export class PostaPricing {
+  private readonly document = inject(DOCUMENT);
+  protected readonly icons = { gift: faGift, circleCheck: faCircleCheck, arrowRight: faArrowRight, upRightAndDownLeftFromCenter: faUpRightAndDownLeftFromCenter, envelope: faEnvelope, cloud: faCloud, clock: faClock, paperclip: faPaperclip, gear: faGear, shieldHalved: faShieldHalved, globe: faGlobe, comments: faComments, video: faVideo, fileLines: faFileLines, share: faShare, brain: faBrain, chevronDown: faChevronDown };
+  protected readonly apps = [
+    { name: 'Posta Mail', image: '/worldposta-assets/product-logos/posta-mail.png' },
+    { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png' },
+    { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png' },
+    { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png' },
+    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png' },
+    { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png' },
+  ] as const;
+  protected readonly billing = signal<'monthly' | 'annual'>('annual');
+  protected setBilling(period: 'monthly' | 'annual'): void { this.billing.set(period); }
+  protected showComparison(): void {
+    const reduced = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? true;
+    this.document.getElementById('comparison')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+  }
+  protected readonly comparisonGroups: readonly ComparisonGroup[] = [
+    { title: 'Email and calendar', rows: [
+      { label: 'Mailbox storage', icon: faEnvelope, values: ['10 GB / mailbox', '100 GB / mailbox', '200 GB / mailbox', '1 TB / mailbox'] },
+      { label: 'Email access', icon: faEnvelope, values: ['Webmail only', 'Webmail, mobile & Outlook', 'Included', 'Included'] },
+      { label: 'Maximum email attachment size', icon: faPaperclip, values: ['20 MB', '50 MB', '150 MB', '150 MB'] },
+      { label: 'Restore deleted items', icon: faClock, values: ['20 days', '60 days', '60 days', '100 days'] },
+      { label: 'Posta Calendar', icon: faCalendar, values: ['Included', 'Included', 'Included', 'Included'] },
+    ] },
+    { title: 'Files and productivity', rows: [
+      { label: 'Posta Drive storage', icon: faCloud, values: ['2 GB', '100 GB', '1 TB', '5 TB'] },
+      { label: 'Office online', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Document sharing', icon: faShare, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Posta Notes', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
+    ] },
+    { title: 'Chat and meetings', rows: [
+      { label: 'Posta Link chat', icon: faComments, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Video meeting attendees', icon: faVideo, values: ['Included with limits', 'Up to 200', 'Up to 1,000', 'Up to 1,000'] },
+    ] },
+    { title: 'Security and administration', rows: [
+      { label: 'Security level', icon: faShieldHalved, values: ['Standard', 'Advanced', 'Advanced', 'Enterprise'] },
+      { label: 'Hosted domains', icon: faGlobe, values: ['2', '5', '10', 'Unlimited'] },
+      { label: 'Exchange rules (mail approval, monitoring & tracking)', icon: faGear, values: ['Not included', 'Included', 'Included', 'Included'] },
+      { label: 'Posta Admin', icon: faShieldHalved, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Direct support', icon: faClock, values: ['24/7', '24/7', '24/7', '24/7'] },
+    ] },
+    { title: 'AI', rows: [
+      { label: 'AI integration', icon: faBrain, values: ['Add-on', 'Add-on', 'Add-on', 'Add-on'] },
+    ] },
+  ];
+  protected readonly plans: readonly Plan[] = [
+    {
+      name: 'Posta Light',
+      icon: faEnvelope,
+      tone: 'green',
+      price: { monthly: '$1.90', annual: '$1.50' },
+      priceSuffix: '/user/month',
+      features: ['10 GB per mailbox', '2 GB Drive storage', '20 MB attachments', 'Webmail access only', 'Restore deleted items for 20 days', 'Posta Link', 'Standard security'],
+      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
+    },
+    {
+      name: 'Posta Business',
+      icon: faUsers,
+      featured: true,
+      price: { monthly: '$4.40', annual: '$3.50' },
+      priceSuffix: '/user/month',
+      features: [
+        '100 GB per mailbox',
+        '100 GB Drive storage',
+        '50 MB attachments',
+        'Webmail, mobile and Outlook',
+        'Restore deleted items for 60 days',
+        'Posta Link: 200 attendees',
+        'Advanced security',
+      ],
+      cta: { label: 'Buy now', href: '#contact', variant: 'blue' },
+    },
+    {
+      name: 'Posta Pro',
+      icon: faChartSimple,
+      tone: 'blue',
+      price: { monthly: '$6.30', annual: '$5.00' },
+      priceSuffix: '/user/month',
+      features: ['200 GB per mailbox', '1 TB Drive storage', '150 MB attachments', 'Email access included', 'Restore deleted items for 60 days', 'Posta Link: 1,000 attendees', 'Advanced security'],
+      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
+    },
+    {
+      name: 'Posta Enterprise',
+      icon: faBuilding,
+      tone: 'teal',
+      price: { monthly: '$12.50', annual: '$10.00' },
+      priceSuffix: '/user/month',
+      features: [
+        '1 TB per mailbox',
+        '5 TB Drive storage',
+        '150 MB attachments',
+        'Email access included',
+        'Restore deleted: 100 days',
+        'Posta Link: 1,000 attendees',
+        'Enterprise security',
+      ],
+      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
+    },
+  ];
+
+}
