@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faArrowRight, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
+  faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
   faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
@@ -26,7 +26,7 @@ interface NavMenu {
  * Primary navigation, shared by the desktop bar and the mobile drawer.
  *
  * Follows the official sitemap. Items without a built page stay hidden until they ship:
- * Kubernetes, DBaaS, Posta Identity, Object Storage, Backup and Veeam (CloudEdge); Partner; Pricing;
+ * Kubernetes, DBaaS, Posta Identity, Object Storage, Backup and Veeam (CloudEdge); Partner;
  * Mission & Vision, Customer List, Our Impact, Leadership Team (About Us); Resources;
  * Help Center, Submit a Ticket, Contact Support, FAQs (Support).
  *
@@ -84,6 +84,13 @@ export class MainNavLinksComponent {
           { name: 'Posta Portal', description: 'White-label email administration platform', href: '/posta-portal', icon: faTableColumns },
         ] },
       ],
+    },
+    {
+      id: 'pricing', label: 'Pricing', icon: faCoins, tagline: 'Product Pricing',
+      groups: [{ title: 'Pricing', items: [
+        { name: 'Posta Workspace Pricing', description: 'Pricing for Posta Workspace', href: '/pricing/posta-workspace', icon: faEnvelope },
+        { name: 'CloudEdge Pricing', description: 'Pricing for CloudEdge', href: '/pricing/cloudedge', icon: faCloud },
+      ] }],
     },
     {
       id: 'about', label: 'About Us', icon: faBuilding, tagline: 'Our Story & Impact',
