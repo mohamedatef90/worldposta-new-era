@@ -188,7 +188,8 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--wp-blue); outline
 .plan__apps li { display:flex; }
 .app-icon { flex:none; display:grid; place-items:center; width:40px; height:40px; overflow:hidden; border:1px solid var(--wp-panel-line); border-radius:9px; background:var(--color-bg-primary); }
 .app-icon img { display:block; width:auto; height:auto; max-width:31px; max-height:31px; }
-.app-icon img.app-icon__form { width:31px; max-height:none; }
+.app-icon__form { display:block; width:31px; height:31px; overflow:hidden; }
+.app-icon .app-icon__form img { width:31px; height:auto; max-height:none; }
 .app-icon--video { color:var(--wp-green); font-size:20px; }
 .plan__compare { display:flex; justify-content:space-between; width:100%; min-height:44px; align-items:center; margin-top:20px; padding:12px 0 0; border:0; border-top:1px solid var(--wp-panel-line); background:none; color:var(--wp-green); font-weight:700; text-align:left; cursor:pointer; }
 .plan__compare:hover { text-decoration:underline; }

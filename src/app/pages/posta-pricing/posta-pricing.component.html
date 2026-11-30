@@ -114,7 +114,7 @@
                   <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" [width]="app.width" [height]="app.height" [alt]="app.name" /></span></li>
                 }
                 @if (planIndex > 0) { <li><span class="app-icon app-icon--video" title="Video meetings" role="img" aria-label="Video meetings"><fa-icon [icon]="icons.video" aria-hidden="true" /></span></li> }
-                @if (planIndex > 0) { <li><span class="app-icon" title="Posta Form"><img class="app-icon__form" ngSrc="/worldposta-assets/product-logos/posta-form.png" width="126" height="160" alt="Posta Form" /></span></li> }
+                @if (planIndex > 0) { <li><span class="app-icon"><span class="app-icon__form"><img ngSrc="/worldposta-assets/product-logos/posta-form.png" width="126" height="160" alt="Posta Form" /></span></span></li> }
               </ul>
               <button type="button" class="plan__compare" [attr.aria-label]="'Compare ' + plan.name + ' features with other plans'" (click)="showComparison()">Compare plans <span aria-hidden="true">→</span></button>
             </div>
