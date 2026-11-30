@@ -23,6 +23,12 @@
 .prc-hero__lead{max-width:640px;margin:0 auto var(--space-lg);color:var(--wp-body);font-size:18px;line-height:1.6}
 .prc-hero__trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:0;padding:0;list-style:none;color:var(--wp-body);font-size:14px}
 .prc-hero__trust li::before{content:'';display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--prc-action,#4f7d2f);vertical-align:middle}
+/* Option A: copy on the left, the billing loop on the right. */
+.prc-hero{text-align:left}
+.prc-hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-xl);align-items:center;max-width:none}
+.prc-hero h1{margin:0 0 var(--space-lg)}
+.prc-hero__lead{margin:0 0 var(--space-lg)}
+.prc-hero__trust{justify-content:flex-start}
 
 .prc-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;margin:0;padding:18px 24px;border-block:1px solid var(--color-border);background:var(--color-bg-secondary)}
 .prc-stats p{margin:0;color:var(--wp-body);font-size:14px}
@@ -180,6 +186,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){
+  .prc-hero__inner{grid-template-columns:minmax(0,1fr)}
   .prc-layout{grid-template-columns:minmax(0,1fr)}
   .prc-aside{position:static;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 }

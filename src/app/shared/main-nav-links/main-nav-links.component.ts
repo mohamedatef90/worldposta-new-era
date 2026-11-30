@@ -5,7 +5,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowRight, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
-  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield,
+  faServer, faShieldHalved, faTableColumns, faTags, faTrophy, faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
 
 interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
@@ -26,7 +26,7 @@ interface NavMenu {
  * Primary navigation, shared by the desktop bar and the mobile drawer.
  *
  * Follows the official sitemap. Items without a built page stay hidden until they ship:
- * Kubernetes, DBaaS, Posta Identity, Object Storage, Backup and Veeam (CloudEdge); Partner; Pricing;
+ * Kubernetes, DBaaS, Posta Identity, Object Storage, Backup and Veeam (CloudEdge); Partner;
  * Mission & Vision, Customer List, Our Impact, Leadership Team (About Us); Resources;
  * Help Center, Submit a Ticket, Contact Support, FAQs (Support).
  *
@@ -85,6 +85,7 @@ export class MainNavLinksComponent {
         ] },
       ],
     },
+    { id: 'pricing', label: 'Pricing', icon: faTags, tagline: 'Plans & Pricing', href: '/pricing' },
     {
       id: 'about', label: 'About Us', icon: faBuilding, tagline: 'Our Story & Impact',
       intro: 'Who we are, what we believe, and the organizations we work with.',

@@ -4,6 +4,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowRight, faArrowUpRightFromSquare, faCalculator, faCheck, faCircleCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
+import { LoopVideoComponent } from '@/pages/cloudedge/loop-video/loop-video.component';
 import { PricingPlan } from './pricing-plan';
 import { PlanPanelComponent } from './plan-panel.component';
 import { QuoteFormComponent } from './quote-form.component';
@@ -18,7 +19,7 @@ import {
  * header and footer frame it; the live page's header is not copied.
  */
 @Component({
-  imports: [DecimalPipe, FaIconComponent, SiteHeaderComponent, SiteFooterComponent, PlanPanelComponent, QuoteFormComponent],
+  imports: [DecimalPipe, FaIconComponent, SiteHeaderComponent, SiteFooterComponent, PlanPanelComponent, QuoteFormComponent, LoopVideoComponent],
   providers: [PricingPlan],
   templateUrl: './pricing.component.html',
   styleUrl: './pricing.component.css',

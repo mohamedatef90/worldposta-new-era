@@ -3,7 +3,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { ThemeService } from '@/shared/services/theme.service';
 
-const BASE = '/worldposta-assets/hero/cloudedge/';
+const BASE = '/worldposta-assets/hero/';
 
 /**
  * A short Remotion loop rendered once per site theme, as
@@ -56,11 +56,24 @@ const BASE = '/worldposta-assets/hero/cloudedge/';
     }
     .loop__toggle:hover { background:var(--color-bg-tertiary); }
     .loop__toggle:focus-visible { outline:2px solid var(--color-action); outline-offset:2px; }
+    /* Bare: no frame; the clip's edges fade into the section behind it. */
+    :host(.loop--bare) { overflow:visible; border:0; border-radius:0; background:transparent; }
+    :host(.loop--bare) .loop__video {
+      mix-blend-mode:var(--loop-blend, normal);
+      -webkit-mask-image:linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite:intersect;
+    }
+    /* On light grounds the clip's white multiplies away into the section. */
+    :host-context([data-theme='light']) { --loop-blend:multiply; }
   `,
 })
 export class LoopVideoComponent {
   /** Asset name, e.g. `challenge-loop`. */
   readonly name = input.required<string>();
+  /** Folder under `/worldposta-assets/hero/` that holds the loop's files. */
+  readonly folder = input('cloudedge');
 
   private readonly theme = inject(ThemeService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -74,7 +87,7 @@ export class LoopVideoComponent {
   /** One entry, keyed by theme, so a theme switch swaps in a fresh <video>. */
   protected readonly sources = computed(() => {
     const theme = this.theme.isDark() ? 'dark' : 'light';
-    const base = BASE + this.name();
+    const base = `${BASE}${this.folder()}/${this.name()}`;
     return [
       {
         theme,

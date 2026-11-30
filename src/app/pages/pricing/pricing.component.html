@@ -4,12 +4,15 @@
   <section class="prc-hero" aria-labelledby="pricing-title">
     <div class="prc-hero__glow" aria-hidden="true"></div>
     <div class="prc-wrap prc-hero__inner">
-      <p class="eyebrow prc-pill">Pricing</p>
-      <h1 id="pricing-title" class="hero-palette">WorldPosta Pricing for <span class="hero-palette-green">Cloud Infrastructure</span> and <span class="hero-palette-green">Business Email</span></h1>
-      <p class="prc-hero__lead">Configure your email, cloud, and security plan. Our engineering team handles architecture, migration, and optimization — so you're not alone after you sign.</p>
-      <ul class="prc-hero__trust">
-        @for (item of heroTrust; track item) { <li>{{ item }}</li> }
-      </ul>
+      <div class="prc-hero__copy">
+        <p class="eyebrow prc-pill">Pricing</p>
+        <h1 id="pricing-title" class="hero-palette">WorldPosta Pricing for <span class="hero-palette-green">Cloud Infrastructure</span> and <span class="hero-palette-green">Business Email</span></h1>
+        <p class="prc-hero__lead">Configure your email, cloud, and security plan. Our engineering team handles architecture, migration, and optimization — so you're not alone after you sign.</p>
+        <ul class="prc-hero__trust">
+          @for (item of heroTrust; track item) { <li>{{ item }}</li> }
+        </ul>
+      </div>
+      <app-loop-video class="prc-hero__visual loop--bare" name="billing-loop" folder="pricing" />
     </div>
   </section>
 
