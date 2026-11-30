@@ -37,16 +37,16 @@
                 @for (feature of plan.features; track feature) {
                   <li><fa-icon [icon]="icons.circleCheck" aria-hidden="true" /><span>{{ feature }}</span></li>
                 }
-                @if (planIndex > 0) { <li class="plan__previous"><span class="plan__previous-icon" aria-hidden="true">+</span><span>All features in the previous plan</span></li> }
               </ul>
             </div>
             <div class="plan__apps">
               <h4>Apps and services</h4>
               <ul aria-label="Apps and services included with {{ plan.name }}">
-                @for (app of (planIndex === 0 ? apps.slice(0, 3) : apps); track app.name) {
+                @for (app of (planIndex === 0 ? apps.slice(0, 3) : apps.slice(0, -1)); track app.name) {
                   <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" width="36" height="36" [alt]="app.name" /></span></li>
                 }
                 @if (planIndex > 0) { <li><span class="app-icon app-icon--video" title="Video meetings" role="img" aria-label="Video meetings"><fa-icon [icon]="icons.video" aria-hidden="true" /></span></li> }
+                @if (planIndex > 0) { <li><span class="app-icon" title="Posta Form"><img class="app-icon__form" ngSrc="/worldposta-assets/product-logos/posta-form.png" width="36" height="36" alt="Posta Form" /></span></li> }
               </ul>
               <button type="button" class="plan__compare" [attr.aria-label]="'Compare ' + plan.name + ' features with other plans'" (click)="showComparison()">Compare plans <span aria-hidden="true">→</span></button>
             </div>
@@ -67,7 +67,7 @@
               <tr class="compare-plan-headings">
                 <th scope="col" class="compare-intro">
                   <h2 id="comparison-heading">Compare plans</h2>
-                  <p>Compare plan features and limits. AI integration is available as an add-on.</p>
+                  <p>Compare plan features and limits.</p>
                   <span class="sr-only">Feature</span>
                 </th>
                 @for (plan of plans; track plan.name) {
