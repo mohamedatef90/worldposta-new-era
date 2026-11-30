@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faArrowRight, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
+  faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
   faServer, faShieldHalved, faTableColumns, faTags, faTrophy, faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
@@ -86,6 +86,13 @@ export class MainNavLinksComponent {
       ],
     },
     { id: 'pricing', label: 'Pricing', icon: faTags, tagline: 'Plans & Pricing', href: '/pricing' },
+    {
+      id: 'pricing', label: 'Pricing', icon: faCoins, tagline: 'Product Pricing',
+      groups: [{ title: 'Pricing', items: [
+        { name: 'Posta Workspace Pricing', description: 'Pricing for Posta Workspace', href: '/pricing/posta-workspace', icon: faEnvelope },
+        { name: 'CloudEdge Pricing', description: 'Pricing for CloudEdge', href: '/pricing/cloudedge', icon: faCloud },
+      ] }],
+    },
     {
       id: 'about', label: 'About Us', icon: faBuilding, tagline: 'Our Story & Impact',
       intro: 'Who we are, what we believe, and the organizations we work with.',
