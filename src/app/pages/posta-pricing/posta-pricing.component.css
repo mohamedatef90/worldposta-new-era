@@ -75,8 +75,8 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--wp-blue); outline
 .plan__apps ul { display:grid; grid-template-columns:repeat(auto-fit, 40px); grid-auto-rows:40px; align-content:start; gap:8px; min-height:88px; margin:16px 0 0; padding:0; list-style:none; }
 .plan__apps li { display:flex; }
 .app-icon { flex:none; display:grid; place-items:center; width:40px; height:40px; overflow:hidden; border:1px solid var(--wp-panel-line); border-radius:9px; background:var(--color-bg-primary); }
-.app-icon img { display:block; width:31px; height:31px; object-fit:contain; }
-.app-icon img.app-icon__form { object-fit:cover; object-position:top; }
+.app-icon img { display:block; width:auto; height:auto; max-width:31px; max-height:31px; }
+.app-icon img.app-icon__form { width:31px; max-height:none; }
 .app-icon--video { color:var(--wp-green); font-size:20px; }
 .plan__compare { display:flex; justify-content:space-between; width:100%; min-height:44px; align-items:center; margin-top:20px; padding:12px 0 0; border:0; border-top:1px solid var(--wp-panel-line); background:none; color:var(--wp-green); font-weight:700; text-align:left; cursor:pointer; }
 .plan__compare:hover { text-decoration:underline; }
@@ -118,6 +118,19 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--wp-blue); outline
 .compare-included fa-icon { color:var(--wp-green); }
 .compare-addon { display:inline-block; padding:4px 9px; border:1px solid var(--wp-panel-line); border-radius:999px; color:var(--wp-body-strong); font-size:12px; font-weight:600; }
 .compare-contact { color:var(--wp-green); font-weight:600; text-underline-offset:3px; }
+
+.faq-section { padding:clamp(56px, 7vw, 90px) 0; }
+.faq-container { max-width:880px; }
+.faq-heading { margin-bottom:30px; text-align:center; }
+.faq-heading h2 { font-size:clamp(30px, 3vw, 42px); letter-spacing:-.035em; line-height:1.12; }
+.faq-list { display:grid; gap:12px; }
+.faq-list details { border:1px solid var(--wp-panel-line); border-radius:10px; background:var(--wp-panel); box-shadow:var(--wp-panel-shadow); }
+.faq-list summary { position:relative; min-height:60px; padding:18px 52px 18px 22px; color:var(--wp-ink); font-size:16px; font-weight:600; cursor:pointer; list-style:none; }
+.faq-list summary::-webkit-details-marker { display:none; }
+.faq-list summary::after { content:''; position:absolute; right:24px; top:50%; width:9px; height:9px; border-right:2px solid var(--wp-body); border-bottom:2px solid var(--wp-body); transform:translateY(-70%) rotate(45deg); }
+.faq-list details[open] summary::after { transform:translateY(-30%) rotate(-135deg); }
+.faq-list details p { margin:0; padding:0 22px 20px; color:var(--wp-body); font-size:15px; line-height:1.65; }
+.faq-list summary:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px; }
 
 .plan__details li.plan__previous { align-items:center; gap:10px; margin-top:4px; padding:12px; border:1px solid color-mix(in srgb, var(--color-brand-green) 35%, var(--wp-panel-line)); border-radius:8px; background:color-mix(in srgb, var(--color-brand-green) 10%, var(--wp-panel)); color:var(--wp-ink); font-weight:700; }
 .plan__previous-icon { display:grid; flex:0 0 24px; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--color-action); color:var(--primary-foreground); font-size:18px; font-weight:600; line-height:1; }

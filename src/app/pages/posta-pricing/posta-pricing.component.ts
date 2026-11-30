@@ -5,6 +5,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faArrowRight, faBrain, faBuilding, faCalendar, faChartSimple, faChevronDown, faCircleCheck, faClock, faCloud, faComments, faEnvelope, faFileLines, faGear, faGift, faGlobe, faPaperclip, faShare, faShieldHalved, faUpRightAndDownLeftFromCenter, faUsers, faVideo } from '@fortawesome/free-solid-svg-icons';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
+import { FAQS } from '../pricing/pricing.data';
 
 interface ComparisonRow { readonly label: string; readonly icon: IconDefinition; readonly values: readonly [string, string, string, string]; }
 interface ComparisonGroup { readonly title: string; readonly rows: readonly ComparisonRow[]; }
@@ -24,14 +25,15 @@ interface Plan {
 export class PostaPricing {
   private readonly document = inject(DOCUMENT);
   protected readonly icons = { gift: faGift, circleCheck: faCircleCheck, arrowRight: faArrowRight, upRightAndDownLeftFromCenter: faUpRightAndDownLeftFromCenter, envelope: faEnvelope, cloud: faCloud, clock: faClock, paperclip: faPaperclip, gear: faGear, shieldHalved: faShieldHalved, globe: faGlobe, comments: faComments, video: faVideo, fileLines: faFileLines, share: faShare, brain: faBrain, chevronDown: faChevronDown };
+  protected readonly faqs = FAQS;
   protected readonly apps = [
-    { name: 'Posta Mail', image: '/worldposta-assets/product-logos/posta-mail.png' },
-    { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png' },
-    { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png' },
-    { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png' },
-    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png' },
-    { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png' },
-    { name: 'Posta Form', image: '/worldposta-assets/product-logos/posta-form.png' },
+    { name: 'Posta Mail', image: '/worldposta-assets/product-logos/posta-mail.png', width: 440, height: 336 },
+    { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png', width: 440, height: 318 },
+    { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png', width: 439, height: 419 },
+    { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png', width: 416, height: 421 },
+    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png', width: 440, height: 414 },
+    { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png', width: 420, height: 421 },
+    { name: 'Posta Form', image: '/worldposta-assets/product-logos/posta-form.png', width: 126, height: 160 },
   ] as const;
   protected readonly billing = signal<'monthly' | 'annual'>('annual');
   protected setBilling(period: 'monthly' | 'annual'): void { this.billing.set(period); }

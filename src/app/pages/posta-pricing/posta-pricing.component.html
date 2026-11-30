@@ -43,10 +43,10 @@
               <h4>Apps and services</h4>
               <ul aria-label="Apps and services included with {{ plan.name }}">
                 @for (app of (planIndex === 0 ? apps.slice(0, 3) : apps.slice(0, -1)); track app.name) {
-                  <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" width="36" height="36" [alt]="app.name" /></span></li>
+                  <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" [width]="app.width" [height]="app.height" [alt]="app.name" /></span></li>
                 }
                 @if (planIndex > 0) { <li><span class="app-icon app-icon--video" title="Video meetings" role="img" aria-label="Video meetings"><fa-icon [icon]="icons.video" aria-hidden="true" /></span></li> }
-                @if (planIndex > 0) { <li><span class="app-icon" title="Posta Form"><img class="app-icon__form" ngSrc="/worldposta-assets/product-logos/posta-form.png" width="36" height="36" alt="Posta Form" /></span></li> }
+                @if (planIndex > 0) { <li><span class="app-icon" title="Posta Form"><img class="app-icon__form" ngSrc="/worldposta-assets/product-logos/posta-form.png" width="126" height="160" alt="Posta Form" /></span></li> }
               </ul>
               <button type="button" class="plan__compare" [attr.aria-label]="'Compare ' + plan.name + ' features with other plans'" (click)="showComparison()">Compare plans <span aria-hidden="true">→</span></button>
             </div>
@@ -106,6 +106,23 @@
             }
           </table>
         </div>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <div class="ds-container faq-container">
+      <header class="faq-heading">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-heading">Common questions</h2>
+      </header>
+      <div class="faq-list">
+        @for (faq of faqs; track faq.q) {
+          <details>
+            <summary>{{ faq.q }}</summary>
+            <p>{{ faq.a }}</p>
+          </details>
+        }
+      </div>
     </div>
   </section>
 </main>
