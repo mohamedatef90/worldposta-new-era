@@ -30,25 +30,46 @@
         <div class="pricing-console">
           <div class="pricing-console__chrome">
             <span></span><span></span><span></span>
-            <p>Posta Workspace <em>Pricing overview</em></p>
+            <p>
+              <img ngSrc="/worldposta-assets/product-logos/posta-admin.png" width="439" height="421" alt="" />
+              <em>Pricing overview</em>
+            </p>
           </div>
           <div class="pricing-console__body">
             <div class="pricing-console__toolbar">
               <div><small>Workspace plans</small><strong>Choose what fits your team</strong></div>
               <span>Annual billing</span>
             </div>
-            <div class="pricing-console__plans">
-              @for (plan of plans.slice(0, 3); track plan.name) {
-                <div class="pricing-console__plan" [class.is-featured]="plan.featured">
-                  @if (plan.featured) { <small>Recommended</small> }
-                  <span>{{ plan.name }}</span>
-                  <strong>{{ plan.price.annual }}</strong>
-                  <em>per user / month</em>
-                  <i></i><i></i><i></i>
-                </div>
-              }
-            </div>
+              <div class="pricing-console__plans">
+                @for (plan of plans.slice(0, 3); track plan.name) {
+                  <div class="pricing-console__plan" [class.is-featured]="plan.featured">
+                    @if (plan.featured) { <small>Recommended</small> }
+                    <span>{{ plan.name }}</span>
+                    <strong>{{ plan.price.annual }}</strong>
+                    <em>per user / month</em>
+                    <i></i><i></i><i></i>
+                  </div>
+                }
+              </div>
             <div class="pricing-console__footer"><span><b>4</b> workspace plans</span><span>Compare features side by side</span></div>
+          </div>
+        </div>
+        <div class="pricing-phone">
+          <div class="pricing-phone__status"><span>9:41</span><b></b><b></b><b></b></div>
+          <div class="pricing-phone__brand">
+            <img ngSrc="/worldposta-assets/product-logos/posta-admin.png" width="439" height="421" alt="" />
+          </div>
+          <div class="pricing-phone__body">
+            <small>Workspace plans</small>
+            <h3>Choose your plan</h3>
+            <div class="pricing-phone__plan">
+              <span>Recommended</span>
+              <strong>Posta Business</strong>
+              <p><b>$3.5</b> / user / month</p>
+              <i></i><i></i><i></i>
+              <em>View plan</em>
+            </div>
+            <div class="pricing-phone__nav"><b></b><b class="is-active"></b><b></b></div>
           </div>
         </div>
         <div class="pricing-hero__float"><fa-icon [icon]="icons.circleCheck" /><span><strong>Posta Business</strong><small>Recommended plan</small></span></div>

@@ -30,12 +30,14 @@ button { font:inherit; }
 .hero-secondary { border:1.5px solid var(--color-brand-green); color:var(--color-brand-green); background:transparent; }
 .hero-secondary:hover { color:var(--primary-foreground); background:var(--color-action); }
 
-.pricing-hero__visual { position:relative; min-width:0; padding:var(--space-md) 42px 52px var(--space-xs); }
+.pricing-hero__visual { position:relative; min-width:0; padding:var(--space-md) 42px 54px var(--space-xs); }
 .pricing-console { position:relative; overflow:clip; aspect-ratio:1.72; border:8px solid var(--wp-console-frame); border-radius:var(--radius-2xl); background:var(--wp-console-chrome); box-shadow:var(--wp-console-shadow); transform:perspective(1400px) rotateY(-3deg) rotateX(1deg); }
 .pricing-console__chrome { display:flex; height:40px; align-items:center; gap:var(--space-sm); padding:0 var(--space-md); background:var(--wp-console-chrome); }
 .pricing-console__chrome > span { width:8px; height:8px; border-radius:50%; background:var(--wp-console-dot); }
-.pricing-console__chrome p { margin-left:var(--space-sm); color:var(--color-text-primary); font-size:var(--fs-caption); font-weight:var(--fw-bold); }
-.pricing-console__chrome em { margin-left:var(--space-sm); color:var(--color-text-muted); font-style:normal; font-weight:var(--fw-medium); }
+.pricing-console__chrome p { display:flex; align-items:center; gap:7px; margin-left:var(--space-sm); color:var(--color-text-primary); font-size:var(--fs-caption); font-weight:var(--fw-bold); }
+.pricing-console__chrome img { width:20px; height:19px; object-fit:contain; }
+.pricing-console__chrome strong { color:var(--color-text-primary); }
+.pricing-console__chrome em { margin-left:var(--space-xs); color:var(--color-text-muted); font-style:normal; font-weight:var(--fw-medium); }
 .pricing-console__body { display:grid; gap:18px; height:calc(100% - 40px); padding:22px; background:var(--color-bg-primary); }
 .pricing-console__toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .pricing-console__toolbar div { display:grid; gap:4px; }
@@ -55,6 +57,30 @@ button { font:inherit; }
 .pricing-console__footer { display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--color-text-muted); font-size:10px; }
 .pricing-console__footer span:first-child { color:var(--wp-body-strong); }
 .pricing-console__footer b { color:var(--wp-green); font-size:15px; }
+.pricing-phone { position:absolute; z-index:2; left:-18px; bottom:2px; width:112px; height:218px; overflow:hidden; padding:7px; border:5px solid var(--wp-console-frame); border-radius:21px; color:var(--wp-ink); background:var(--color-bg-primary); box-shadow:var(--shadow-xl); transform:rotate(-3deg); }
+.pricing-phone::before { position:absolute; top:3px; left:50%; width:34px; height:5px; border-radius:999px; background:var(--wp-console-frame); content:''; transform:translateX(-50%); }
+.pricing-phone__status { display:flex; height:14px; align-items:center; justify-content:flex-end; gap:2px; color:var(--color-text-muted); font-size:5px; }
+.pricing-phone__status span { margin-right:auto; font-weight:700; }
+.pricing-phone__status b { width:4px; height:4px; border-radius:50%; background:var(--color-text-muted); }
+.pricing-phone__brand { display:flex; align-items:center; gap:4px; padding:5px 2px 7px; border-bottom:1px solid var(--wp-panel-line); font-size:7px; }
+.pricing-phone__brand img { width:15px; height:14px; object-fit:contain; }
+.pricing-phone__brand strong { display:flex; gap:2px; }
+.pricing-phone__brand strong b { color:var(--wp-blue); }
+.pricing-phone__body { padding:9px 3px 3px; }
+.pricing-phone__body > small { color:var(--color-text-muted); font-size:5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.pricing-phone__body h3 { margin-top:2px; font-family:var(--font-body); font-size:10px; }
+.pricing-phone__plan { position:relative; margin-top:9px; padding:9px 7px 7px; border:1px solid var(--wp-blue); border-radius:7px; background:color-mix(in srgb, var(--wp-blue) 5%, var(--wp-panel)); }
+.pricing-phone__plan > span { position:absolute; top:-6px; right:5px; padding:2px 4px; border-radius:999px; color:var(--wp-on-brand); background:var(--wp-blue); font-size:4px; font-weight:700; text-transform:uppercase; }
+.pricing-phone__plan > strong { display:block; font-size:7px; }
+.pricing-phone__plan p { margin-top:4px; color:var(--color-text-muted); font-size:5px; }
+.pricing-phone__plan p b { color:var(--wp-ink); font-size:14px; }
+.pricing-phone__plan i { display:block; width:100%; height:3px; margin-top:5px; border-radius:999px; background:var(--wp-panel-line); }
+.pricing-phone__plan i:nth-of-type(2) { width:78%; }
+.pricing-phone__plan i:nth-of-type(3) { width:58%; }
+.pricing-phone__plan em { display:grid; height:18px; place-items:center; margin-top:7px; border-radius:4px; color:var(--wp-on-brand); background:var(--wp-blue); font-size:5px; font-style:normal; font-weight:700; }
+.pricing-phone__nav { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:8px; }
+.pricing-phone__nav b { width:5px; height:5px; border-radius:50%; background:var(--wp-panel-line); }
+.pricing-phone__nav b.is-active { background:var(--wp-blue); }
 .pricing-hero__float { position:absolute; right:2px; bottom:18px; display:flex; align-items:center; gap:var(--space-sm); padding:12px var(--space-md); border:1px solid var(--wp-panel-line); border-radius:var(--radius-lg); color:var(--wp-tone-green); background:color-mix(in srgb, var(--wp-panel) 90%, transparent); box-shadow:var(--shadow-lg); backdrop-filter:blur(8px); }
 .pricing-hero__float span { min-width:130px; color:var(--color-text-primary); }
 .pricing-hero__float strong,.pricing-hero__float small { display:block; }
@@ -82,6 +108,7 @@ button { font:inherit; }
   .pricing-console { aspect-ratio:1.05; border-width:5px; border-radius:var(--radius-xl); transform:none; }
   .pricing-console__chrome { height:32px; padding-inline:12px; }
   .pricing-console__chrome p { font-size:11px; }
+  .pricing-console__chrome img { width:18px; height:17px; }
   .pricing-console__chrome em { display:none; }
   .pricing-console__body { height:calc(100% - 32px); padding:14px; gap:12px; }
   .pricing-console__toolbar strong { font-size:14px; }
@@ -89,6 +116,9 @@ button { font:inherit; }
   .pricing-console__plans { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .pricing-console__plan:nth-child(3) { display:none; }
   .pricing-console__footer { align-items:flex-start; flex-direction:column; gap:3px; }
+  .pricing-phone { left:-3px; bottom:2px; width:96px; height:188px; border-width:4px; transform:rotate(-2deg); }
+  .pricing-phone__plan { margin-top:6px; padding-top:7px; }
+  .pricing-phone__plan i:nth-of-type(3),.pricing-phone__nav { display:none; }
   .pricing-hero__float { right:0; bottom:10px; padding:10px 12px; }
   .pricing-hero__float span { min-width:0; }
 }
