@@ -1,11 +1,58 @@
 <app-site-header />
 <main id="main-content" class="page">
   <section class="pricing-hero" aria-labelledby="pricing-heading">
-    <div class="ds-container">
-      <p class="eyebrow">Posta Workspace</p>
-      <h1 id="pricing-heading">Plans for the way your team works</h1>
-      <p class="hero-lede">Compare Posta Workspace plans for business email and collaboration.</p>
-      <a class="product-link" href="/posta">Explore Posta Workspace <span aria-hidden="true">→</span></a>
+    <div class="pricing-hero__cloud pricing-hero__cloud--one" aria-hidden="true"></div>
+    <div class="pricing-hero__cloud pricing-hero__cloud--two" aria-hidden="true"></div>
+
+    <div class="pricing-hero__content ds-container">
+      <div class="pricing-hero__copy">
+        <p class="eyebrow">Posta Workspace</p>
+        <h1 id="pricing-heading" class="hero-palette">
+          Plans built
+          <span class="pricing-hero__blue">for every team.</span>
+          <span class="pricing-hero__green">One connected workspace.</span>
+        </h1>
+        <p class="hero-lede">Compare business email, storage, collaboration and security in one clear view.</p>
+
+        <ul class="hero-proof" aria-label="Pricing page benefits">
+          <li><span><fa-icon [icon]="icons.building" aria-hidden="true" /></span><strong>Four plans</strong></li>
+          <li><span><fa-icon [icon]="icons.calendar" aria-hidden="true" /></span><strong>Flexible billing</strong></li>
+          <li><span><fa-icon [icon]="icons.chart" aria-hidden="true" /></span><strong>Clear comparison</strong></li>
+        </ul>
+
+        <div class="pricing-hero__actions">
+          <button type="button" class="hero-primary" (click)="showPlans()">View plans <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></button>
+          <a class="hero-secondary" href="/posta">Explore Posta Workspace</a>
+        </div>
+      </div>
+
+      <div class="pricing-hero__visual" aria-hidden="true">
+        <div class="pricing-console">
+          <div class="pricing-console__chrome">
+            <span></span><span></span><span></span>
+            <p>Posta Workspace <em>Pricing overview</em></p>
+          </div>
+          <div class="pricing-console__body">
+            <div class="pricing-console__toolbar">
+              <div><small>Workspace plans</small><strong>Choose what fits your team</strong></div>
+              <span>Annual billing</span>
+            </div>
+            <div class="pricing-console__plans">
+              @for (plan of plans.slice(0, 3); track plan.name) {
+                <div class="pricing-console__plan" [class.is-featured]="plan.featured">
+                  @if (plan.featured) { <small>Recommended</small> }
+                  <span>{{ plan.name }}</span>
+                  <strong>{{ plan.price.annual }}</strong>
+                  <em>per user / month</em>
+                  <i></i><i></i><i></i>
+                </div>
+              }
+            </div>
+            <div class="pricing-console__footer"><span><b>4</b> workspace plans</span><span>Compare features side by side</span></div>
+          </div>
+        </div>
+        <div class="pricing-hero__float"><fa-icon [icon]="icons.circleCheck" /><span><strong>Posta Business</strong><small>Recommended plan</small></span></div>
+      </div>
     </div>
   </section>
 
@@ -109,21 +156,5 @@
     </div>
   </section>
 
-  <section class="faq-section" aria-labelledby="faq-heading">
-    <div class="ds-container faq-container">
-      <header class="faq-heading">
-        <p class="eyebrow">Questions</p>
-        <h2 id="faq-heading">Common questions</h2>
-      </header>
-      <div class="faq-list">
-        @for (faq of faqs; track faq.q) {
-          <details>
-            <summary>{{ faq.q }}</summary>
-            <p>{{ faq.a }}</p>
-          </details>
-        }
-      </div>
-    </div>
-  </section>
 </main>
 <app-site-footer />
