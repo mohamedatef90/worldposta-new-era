@@ -94,6 +94,13 @@ export class MainNavLinksComponent {
       ] }],
     },
     {
+      id: 'pricing', label: 'Pricing', icon: faCoins, tagline: 'Product Pricing',
+      groups: [{ title: 'Pricing', items: [
+        { name: 'Posta Workspace Pricing', description: 'Pricing for Posta Workspace', href: '/pricing/posta-workspace', icon: faEnvelope },
+        { name: 'CloudEdge Pricing', description: 'Pricing for CloudEdge', href: '/pricing/cloudedge', icon: faCloud },
+      ] }],
+    },
+    {
       id: 'about', label: 'About Us', icon: faBuilding, tagline: 'Our Story & Impact',
       intro: 'Who we are, what we believe, and the organizations we work with.',
       overview: { label: 'Read our story', href: '/our-story' },

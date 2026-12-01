@@ -1,11 +1,79 @@
 <app-site-header />
 <main id="main-content" class="page">
   <section class="pricing-hero" aria-labelledby="pricing-heading">
-    <div class="ds-container">
-      <p class="eyebrow">Posta Workspace</p>
-      <h1 id="pricing-heading">Plans for the way your team works</h1>
-      <p class="hero-lede">Compare Posta Workspace plans for business email and collaboration.</p>
-      <a class="product-link" href="/posta">Explore Posta Workspace <span aria-hidden="true">→</span></a>
+    <div class="pricing-hero__cloud pricing-hero__cloud--one" aria-hidden="true"></div>
+    <div class="pricing-hero__cloud pricing-hero__cloud--two" aria-hidden="true"></div>
+
+    <div class="pricing-hero__content ds-container">
+      <div class="pricing-hero__copy">
+        <p class="eyebrow">Posta Workspace</p>
+        <h1 id="pricing-heading" class="hero-palette">
+          Plans built
+          <span class="pricing-hero__blue">for every team.</span>
+          <span class="pricing-hero__green">One connected workspace.</span>
+        </h1>
+        <p class="hero-lede">Compare business email, storage, collaboration and security in one clear view.</p>
+
+        <ul class="hero-proof" aria-label="Pricing page benefits">
+          <li><span><fa-icon [icon]="icons.building" aria-hidden="true" /></span><strong>Four plans</strong></li>
+          <li><span><fa-icon [icon]="icons.calendar" aria-hidden="true" /></span><strong>Flexible billing</strong></li>
+          <li><span><fa-icon [icon]="icons.chart" aria-hidden="true" /></span><strong>Clear comparison</strong></li>
+        </ul>
+
+        <div class="pricing-hero__actions">
+          <button type="button" class="hero-primary" (click)="showPlans()">View plans <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></button>
+          <a class="hero-secondary" href="/posta">Explore Posta Workspace</a>
+        </div>
+      </div>
+
+      <div class="pricing-hero__visual" aria-hidden="true">
+        <div class="pricing-console">
+          <div class="pricing-console__chrome">
+            <span></span><span></span><span></span>
+            <p>
+              <img ngSrc="/worldposta-assets/product-logos/posta-admin.png" width="439" height="421" alt="" />
+              <em>Pricing overview</em>
+            </p>
+          </div>
+          <div class="pricing-console__body">
+            <div class="pricing-console__toolbar">
+              <div><small>Workspace plans</small><strong>Choose what fits your team</strong></div>
+              <span>Annual billing</span>
+            </div>
+              <div class="pricing-console__plans">
+                @for (plan of plans.slice(0, 3); track plan.name) {
+                  <div class="pricing-console__plan" [class.is-featured]="plan.featured">
+                    @if (plan.featured) { <small>Recommended</small> }
+                    <span>{{ plan.name }}</span>
+                    <strong>{{ plan.price.annual }}</strong>
+                    <em>per user / month</em>
+                    <i></i><i></i><i></i>
+                  </div>
+                }
+              </div>
+            <div class="pricing-console__footer"><span><b>4</b> workspace plans</span><span>Compare features side by side</span></div>
+          </div>
+        </div>
+        <div class="pricing-phone">
+          <div class="pricing-phone__status"><span>9:41</span><b></b><b></b><b></b></div>
+          <div class="pricing-phone__brand">
+            <img ngSrc="/worldposta-assets/product-logos/posta-admin.png" width="439" height="421" alt="" />
+          </div>
+          <div class="pricing-phone__body">
+            <small>Workspace plans</small>
+            <h3>Choose your plan</h3>
+            <div class="pricing-phone__plan">
+              <span>Recommended</span>
+              <strong>Posta Business</strong>
+              <p><b>$3.5</b> / user / month</p>
+              <i></i><i></i><i></i>
+              <em>View plan</em>
+            </div>
+            <div class="pricing-phone__nav"><b></b><b class="is-active"></b><b></b></div>
+          </div>
+        </div>
+        <div class="pricing-hero__float"><fa-icon [icon]="icons.circleCheck" /><span><strong>Posta Business</strong><small>Recommended plan</small></span></div>
+      </div>
     </div>
   </section>
 
@@ -43,10 +111,10 @@
               <h4>Apps and services</h4>
               <ul aria-label="Apps and services included with {{ plan.name }}">
                 @for (app of (planIndex === 0 ? apps.slice(0, 3) : apps.slice(0, -1)); track app.name) {
-                  <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" width="36" height="36" [alt]="app.name" /></span></li>
+                  <li><span class="app-icon" [attr.title]="app.name"><img [ngSrc]="app.image" [width]="app.width" [height]="app.height" [alt]="app.name" /></span></li>
                 }
                 @if (planIndex > 0) { <li><span class="app-icon app-icon--video" title="Video meetings" role="img" aria-label="Video meetings"><fa-icon [icon]="icons.video" aria-hidden="true" /></span></li> }
-                @if (planIndex > 0) { <li><span class="app-icon" title="Posta Form"><img class="app-icon__form" ngSrc="/worldposta-assets/product-logos/posta-form.png" width="36" height="36" alt="Posta Form" /></span></li> }
+                @if (planIndex > 0) { <li><span class="app-icon"><span class="app-icon__form"><img ngSrc="/worldposta-assets/product-logos/posta-form.png" width="126" height="160" alt="Posta Form" /></span></span></li> }
               </ul>
               <button type="button" class="plan__compare" [attr.aria-label]="'Compare ' + plan.name + ' features with other plans'" (click)="showComparison()">Compare plans <span aria-hidden="true">→</span></button>
             </div>
@@ -108,5 +176,6 @@
         </div>
     </div>
   </section>
+
 </main>
 <app-site-footer />

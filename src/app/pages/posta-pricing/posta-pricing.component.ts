@@ -23,18 +23,22 @@ interface Plan {
 })
 export class PostaPricing {
   private readonly document = inject(DOCUMENT);
-  protected readonly icons = { gift: faGift, circleCheck: faCircleCheck, arrowRight: faArrowRight, upRightAndDownLeftFromCenter: faUpRightAndDownLeftFromCenter, envelope: faEnvelope, cloud: faCloud, clock: faClock, paperclip: faPaperclip, gear: faGear, shieldHalved: faShieldHalved, globe: faGlobe, comments: faComments, video: faVideo, fileLines: faFileLines, share: faShare, brain: faBrain, chevronDown: faChevronDown };
+  protected readonly icons = { gift: faGift, circleCheck: faCircleCheck, arrowRight: faArrowRight, upRightAndDownLeftFromCenter: faUpRightAndDownLeftFromCenter, envelope: faEnvelope, cloud: faCloud, clock: faClock, paperclip: faPaperclip, gear: faGear, shieldHalved: faShieldHalved, globe: faGlobe, comments: faComments, video: faVideo, fileLines: faFileLines, share: faShare, brain: faBrain, chevronDown: faChevronDown, building: faBuilding, calendar: faCalendar, chart: faChartSimple };
   protected readonly apps = [
-    { name: 'Posta Mail', image: '/worldposta-assets/product-logos/posta-mail.png' },
-    { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png' },
-    { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png' },
-    { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png' },
-    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png' },
-    { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png' },
-    { name: 'Posta Form', image: '/worldposta-assets/product-logos/posta-form.png' },
+    { name: 'Posta Mail', image: '/worldposta-assets/product-logos/posta-mail.png', width: 440, height: 336 },
+    { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png', width: 440, height: 318 },
+    { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png', width: 439, height: 419 },
+    { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png', width: 416, height: 421 },
+    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png', width: 440, height: 414 },
+    { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png', width: 420, height: 421 },
+    { name: 'Posta Form', image: '/worldposta-assets/product-logos/posta-form.png', width: 126, height: 160 },
   ] as const;
   protected readonly billing = signal<'monthly' | 'annual'>('annual');
   protected setBilling(period: 'monthly' | 'annual'): void { this.billing.set(period); }
+  protected showPlans(): void {
+    const reduced = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? true;
+    this.document.getElementById('pricing')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+  }
   protected showComparison(): void {
     const reduced = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? true;
     this.document.getElementById('comparison')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
