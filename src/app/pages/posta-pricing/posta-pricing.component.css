@@ -76,6 +76,7 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--wp-blue); outline
 .plan__apps li { display:flex; }
 .app-icon { flex:none; display:grid; place-items:center; width:40px; height:40px; overflow:hidden; border:1px solid var(--wp-panel-line); border-radius:9px; background:var(--color-bg-primary); }
 .app-icon img { display:block; width:31px; height:31px; object-fit:contain; }
+.app-icon img.app-icon__form { object-fit:cover; object-position:top; }
 .app-icon--video { color:var(--wp-green); font-size:20px; }
 .plan__compare { display:flex; justify-content:space-between; width:100%; min-height:44px; align-items:center; margin-top:20px; padding:12px 0 0; border:0; border-top:1px solid var(--wp-panel-line); background:none; color:var(--wp-green); font-weight:700; text-align:left; cursor:pointer; }
 .plan__compare:hover { text-decoration:underline; }
@@ -121,4 +122,4 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--wp-blue); outline
 .plan__details li.plan__previous { align-items:center; gap:10px; margin-top:4px; padding:12px; border:1px solid color-mix(in srgb, var(--color-brand-green) 35%, var(--wp-panel-line)); border-radius:8px; background:color-mix(in srgb, var(--color-brand-green) 10%, var(--wp-panel)); color:var(--wp-ink); font-weight:700; }
 .plan__previous-icon { display:grid; flex:0 0 24px; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--color-action); color:var(--primary-foreground); font-size:18px; font-weight:600; line-height:1; }
 
-@container (min-width:328px) { .plan__apps ul { min-height:40px; } }
+@container (min-width:376px) { .plan__apps ul { min-height:40px; } }
