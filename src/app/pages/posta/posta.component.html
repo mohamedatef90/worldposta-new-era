@@ -376,16 +376,6 @@
         <a class="btn btn--primary" href="/pricing/posta-workspace">View plans &amp; pricing <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
         <a class="btn btn--ghost" href="/pricing/posta-workspace#comparison">Compare plans</a>
       </div>
-      <ul class="pricing-cta__row" aria-label="Starting prices, billed annually">
-        @for (plan of planPrices; track plan.name) {
-          <li [class.is-rec]="plan.recommended">
-            <b>{{ plan.name }}@if (plan.recommended) {<span class="sr-only"> (recommended)</span>}</b>
-            <strong>{{ plan.price }}</strong>
-            <span>/user/month</span>
-          </li>
-        }
-      </ul>
-      <p class="pricing-cta__note">Prices shown are billed annually.</p>
     </div>
   </section>
 

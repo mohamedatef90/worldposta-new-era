@@ -1549,17 +1549,3 @@ button, input, select { font-family:inherit; }
 .pricing-cta__mark { display:block; width:76px; height:auto; margin:0 auto var(--space-lg); }
 .pricing-cta .lede { margin-inline:auto; }
 .pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); }
-.pricing-cta__row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); max-width:900px; margin:var(--space-2xl) auto 0; padding:0; list-style:none; border:1px solid var(--wp-panel-line); border-radius:var(--radius-xl); background:var(--wp-panel); box-shadow:0 20px 40px -30px color-mix(in srgb, var(--wp-ink) 40%, transparent); overflow:hidden; }
-.pricing-cta__row li { padding:var(--space-lg) var(--space-md); }
-.pricing-cta__row li + li { border-left:1px solid var(--wp-panel-line); }
-.pricing-cta__row b { display:block; color:var(--wp-ink); font-family:var(--font-heading); font-size:15px; font-weight:var(--fw-semibold); }
-.pricing-cta__row strong { display:block; margin:6px 0 2px; color:var(--wp-ink); font-family:var(--font-heading); font-size:26px; font-weight:var(--fw-bold); letter-spacing:-0.03em; line-height:1.2; }
-.pricing-cta__row span { color:var(--color-text-muted); font-size:12px; }
-.pricing-cta__row .is-rec { background:linear-gradient(180deg, color-mix(in srgb, var(--color-brand-green) 12%, transparent), transparent); }
-.pricing-cta__row .is-rec b { color:var(--wp-green); }
-.pricing-cta__note { margin-top:var(--space-sm); color:var(--color-text-muted); font-size:13px; }
-@media (max-width:767px) {
-  .pricing-cta__row { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .pricing-cta__row li:nth-child(3) { border-left:0; }
-  .pricing-cta__row li:nth-child(n+3) { border-top:1px solid var(--wp-panel-line); }
-}

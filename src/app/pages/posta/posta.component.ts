@@ -244,14 +244,6 @@ export class PostaComponent {
     event.preventDefault();
   }
 
-  /** Starting prices (annual billing) for the Pricing CTA; full plans and comparison live on /pricing/posta-workspace. */
-  protected readonly planPrices: readonly { readonly name: string; readonly price: string; readonly recommended?: boolean }[] = [
-    { name: 'Posta Light', price: '$1.5' },
-    { name: 'Posta Business', price: '$3.5', recommended: true },
-    { name: 'Posta Pro', price: '$5' },
-    { name: 'Posta Enterprise', price: '$10' },
-  ];
-
   protected readonly migrationTiles: readonly MigrationTile[] = [
     { icon: faStopwatch, tone: 'green', num: '01', titleLines: ['Zero', 'Downtime'] },
     { icon: faHandHoldingDollar, tone: 'blue', num: '02', titleLines: ['Completely', 'Free'] },
