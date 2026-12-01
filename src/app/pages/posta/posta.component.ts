@@ -86,22 +86,7 @@ import { scrollToFragmentOnClick } from '@/shared/utils';
 import { PageJumpNavComponent } from '@/shared/page-jump-nav/page-jump-nav.component';
 import { EcosystemTabsComponent } from '@/shared/ecosystem-tabs/ecosystem-tabs.component';
 import { POSTA_CATALOGUE } from '@/shared/ecosystem-tabs/ecosystem-catalogues';
-import { ProviderCompareComponent } from './provider-compare/provider-compare.component';
-type BillingPeriod = 'monthly' | 'annual';
 
-interface Plan {
-  readonly name: string;
-  readonly icon?: IconDefinition;
-  readonly flag?: string;
-  readonly tone?: string;
-  readonly featured?: boolean;
-  readonly free?: boolean;
-  readonly price: { readonly monthly: string; readonly annual: string };
-  readonly priceSuffix: string;
-  readonly description?: string;
-  readonly features: readonly string[];
-  readonly cta: { readonly label: string; readonly href: string; readonly variant: 'primary' | 'outline' | 'blue' };
-}
 
 interface MigrationTile {
   readonly icon: IconDefinition;
@@ -149,7 +134,7 @@ interface ResourceCard {
  * sections below are specific to Posta and own their content + CSS.
  */
 @Component({
-  imports: [PostaRegistrationSteps, PageJumpNavComponent, EcosystemTabsComponent, FaIconComponent, NgOptimizedImage, ProviderCompareComponent, RevealDirective, SiteFooterComponent, SiteHeaderComponent],
+  imports: [PostaRegistrationSteps, PageJumpNavComponent, EcosystemTabsComponent, FaIconComponent, NgOptimizedImage, RevealDirective, SiteFooterComponent, SiteHeaderComponent],
   // Plain `href="#id"` anchors resolve against `<base href="/">`, not this
   // route, so a bare click would navigate back to "/" instead of scrolling.
   host: {
@@ -245,24 +230,7 @@ export class PostaComponent {
     video: faVideo,
   };
 
-  /** "Billed annually" copy swaps with the toggle; the plan prices in this mockup are the same either way. */
-  protected readonly billing = signal<BillingPeriod>('annual');
-
-  protected readonly compareExpanded = signal(false);
-
   private readonly storiesTrack = viewChild<ElementRef<HTMLElement>>('storiesTrack');
-
-  protected setBilling(period: BillingPeriod): void {
-    this.billing.set(period);
-  }
-
-  protected toggleCompare(): void {
-    this.compareExpanded.update((open) => !open);
-  }
-
-  protected expandCompare(): void {
-    this.compareExpanded.set(true);
-  }
 
   protected scrollStories(direction: 1 | -1): void {
     const track = this.storiesTrack()?.nativeElement;
@@ -276,59 +244,12 @@ export class PostaComponent {
     event.preventDefault();
   }
 
-  protected readonly plans: readonly Plan[] = [
-    {
-      name: 'Posta Light',
-      icon: faEnvelope,
-      tone: 'green',
-      price: { monthly: '$1.9', annual: '$1.5' },
-      priceSuffix: '/user/month',
-      features: ['10 GB per mailbox', '2 GB Drive storage', '20 MB attachments', 'Webmail access only', 'Restore deleted items for 20 days', 'Video conferences: up to 100 attendees', 'Standard security'],
-      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
-    },
-    {
-      name: 'Posta Business',
-      icon: faUsers,
-      featured: true,
-      price: { monthly: '$4.4', annual: '$3.5' },
-      priceSuffix: '/user/month',
-      features: [
-        '100 GB per mailbox',
-        '100 GB Drive storage',
-        '50 MB attachments',
-        'Email access: webmail, mobile and Outlook',
-        'Restore deleted items for 60 days',
-        'Video conferences: up to 200 attendees',
-        'Advanced security',
-      ],
-      cta: { label: 'Buy now', href: '#contact', variant: 'blue' },
-    },
-    {
-      name: 'Posta Pro',
-      icon: faChartSimple,
-      tone: 'blue',
-      price: { monthly: '$6.3', annual: '$5' },
-      priceSuffix: '/user/month',
-      features: ['200 GB per mailbox', '1 TB Drive storage', '150 MB attachments', 'Email access included', 'Restore deleted items for 60 days', 'Video conferences: up to 1,000 attendees', 'Advanced security'],
-      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
-    },
-    {
-      name: 'Posta Enterprise',
-      icon: faBuilding,
-      tone: 'teal',
-      price: { monthly: '$12.5', annual: '$10' },
-      priceSuffix: '/user/month',
-      features: [
-        '1 TB per mailbox',
-        '5 TB Drive storage',
-        '150 MB attachments',
-        'Email access included',
-        'Restore deleted items for 100 days',
-        'Video conferences: up to 1,000 attendees',
-        'Enterprise security',
-      ],
-      cta: { label: 'Buy now', href: '#contact', variant: 'outline' },
-    },
+  /** Starting prices (annual billing) for the Pricing CTA; full plans and comparison live on /pricing/posta-workspace. */
+  protected readonly planPrices: readonly { readonly name: string; readonly price: string; readonly recommended?: boolean }[] = [
+    { name: 'Posta Light', price: '$1.5' },
+    { name: 'Posta Business', price: '$3.5', recommended: true },
+    { name: 'Posta Pro', price: '$5' },
+    { name: 'Posta Enterprise', price: '$10' },
   ];
 
   protected readonly migrationTiles: readonly MigrationTile[] = [

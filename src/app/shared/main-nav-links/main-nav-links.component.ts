@@ -5,7 +5,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
-  faServer, faShieldHalved, faTableColumns, faTags, faTrophy, faUserShield,
+  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
 
 interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
@@ -84,14 +84,6 @@ export class MainNavLinksComponent {
           { name: 'Posta Portal', description: 'White-label email administration platform', href: '/posta-portal', icon: faTableColumns },
         ] },
       ],
-    },
-    { id: 'pricing', label: 'Pricing', icon: faTags, tagline: 'Plans & Pricing', href: '/pricing' },
-    {
-      id: 'pricing', label: 'Pricing', icon: faCoins, tagline: 'Product Pricing',
-      groups: [{ title: 'Pricing', items: [
-        { name: 'Posta Workspace Pricing', description: 'Pricing for Posta Workspace', href: '/pricing/posta-workspace', icon: faEnvelope },
-        { name: 'CloudEdge Pricing', description: 'Pricing for CloudEdge', href: '/pricing/cloudedge', icon: faCloud },
-      ] }],
     },
     {
       id: 'pricing', label: 'Pricing', icon: faCoins, tagline: 'Product Pricing',

@@ -365,114 +365,27 @@
     </div>
   </section>
 
-  <!-- ================= 9. PRICING ================= -->
+  <!-- ================= 9. PRICING CTA (full plans live on /pricing/posta-workspace) ================= -->
   <section class="section section--panel" id="pricing" aria-labelledby="pricing-heading">
-    <div class="ds-container">
-      <div class="pricing-head" appReveal>
-        <div>
-          <p class="eyebrow eyebrow--center">Pricing Plans</p>
-          <h2 class="h2" id="pricing-heading">Find the right plan for <span class="text-green hero-palette-green">your business.</span></h2>
-          <p class="lede">Compare Posta Workspace plans and choose the right fit for your business.</p>
-        </div>
-        <div class="billing-toggle" role="group" aria-label="Billing period">
-          <button type="button" [attr.aria-pressed]="billing() === 'monthly'" (click)="setBilling('monthly')">Monthly</button>
-          <button type="button" [attr.aria-pressed]="billing() === 'annual'" (click)="setBilling('annual')">Annual</button>
-        </div>
+    <div class="ds-container pricing-cta" appReveal>
+      <img class="pricing-cta__mark" ngSrc="/worldposta-assets/product-logos/posta-mail.png" alt="" width="440" height="336" />
+      <p class="eyebrow eyebrow--center">Pricing Plans</p>
+      <h2 class="h2" id="pricing-heading">Simple, transparent pricing for <span class="text-green hero-palette-green">business email.</span></h2>
+      <p class="lede">See every Posta plan side by side and pick the one that fits your team on our pricing page.</p>
+      <div class="pricing-cta__actions">
+        <a class="btn btn--primary" href="/pricing/posta-workspace">View plans &amp; pricing <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
+        <a class="btn btn--ghost" href="/pricing/posta-workspace#comparison">Compare plans</a>
       </div>
-
-      <div class="plans" appReveal>
-        @for (plan of plans; track plan.name; let planIndex = $index) {
-          <article class="plan panel" [class.plan--free]="plan.free" [class.plan--featured]="plan.featured">
-            @if (plan.free) {
-              <span class="plan-flag"><fa-icon [icon]="icons.gift" aria-hidden="true" /> {{ plan.flag }}</span>
-            }
-            @if (plan.featured) {
-              <span class="plan-ribbon">Recommended</span>
-            }
-            @if (!plan.free) {
-              <span class="tone-icon" [attr.data-tone]="plan.tone || null"><fa-icon [icon]="plan.icon!" aria-hidden="true" /></span>
-            }
-            <h3>{{ plan.name }}</h3>
-            <div class="plan__price"><strong>{{ billing() === 'annual' ? plan.price.annual : plan.price.monthly }}</strong><span>{{ plan.priceSuffix }}</span></div>
-            @if (plan.free) {
-              <p class="plan__desc">{{ plan.description }}</p>
-            } @else {
-              <p class="plan__billed">{{ billing() === 'annual' ? 'Billed annually' : 'Billed monthly' }}</p>
-            }
-            <ul>
-              @for (feature of plan.features; track feature) {
-                <li><fa-icon [icon]="icons.circleCheck" aria-hidden="true" />{{ feature }}</li>
-              }
-              @if (planIndex > 0) {
-                <li class="plan__previous"><span aria-hidden="true">+</span> All features in the previous plan</li>
-              }
-            </ul>
-            <a
-              class="btn"
-              [class.btn--primary]="plan.cta.variant === 'primary'"
-              [class.btn--outline]="plan.cta.variant === 'outline'"
-              [class.btn--blue]="plan.cta.variant === 'blue'"
-              [href]="plan.cta.href"
-            >
-              {{ plan.cta.label }} @if (plan.cta.variant === 'primary') { <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /> }
-            </a>
-          </article>
+      <ul class="pricing-cta__row" aria-label="Starting prices, billed annually">
+        @for (plan of planPrices; track plan.name) {
+          <li [class.is-rec]="plan.recommended">
+            <b>{{ plan.name }}@if (plan.recommended) {<span class="sr-only"> (recommended)</span>}</b>
+            <strong>{{ plan.price }}</strong>
+            <span>/user/month</span>
+          </li>
         }
-      </div>
-
-      <div class="compare-block" appReveal>
-        <div class="compare-block__head">
-          <div>
-            <h3>Compare Plans at a Glance</h3>
-            <p>See the key differences between Posta plans and choose what fits your business.</p>
-          </div>
-          <a class="btn btn--soft" href="#plan-compare" (click)="expandCompare()">View Full Comparison <fa-icon [icon]="icons.upRightAndDownLeftFromCenter" aria-hidden="true" /></a>
-        </div>
-        <div class="compare-scroll">
-          <table class="compare-table" [class.is-expanded]="compareExpanded()" id="plan-compare">
-            <caption class="sr-only">Posta plans compared across key features</caption>
-            <thead>
-              <tr><th scope="col">Features</th><th scope="col">Posta Light</th><th scope="col" class="is-us">Posta Business</th><th scope="col">Posta Pro</th><th scope="col">Posta Enterprise</th></tr>
-            </thead>
-            <tbody>
-              <tr class="compare-group"><th scope="rowgroup">Core apps &amp; services</th><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.envelope" aria-hidden="true" />Mailbox size</th><td>10 GB / mailbox</td><td class="is-us"><b>100 GB / mailbox</b></td><td>200 GB / mailbox</td><td>1 TB / mailbox</td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.cloud" aria-hidden="true" />Drive storage</th><td>2 GB</td><td class="is-us">100 GB</td><td>1 TB</td><td>5 TB</td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.envelope" aria-hidden="true" />Email access</th><td>Webmail only</td><td class="is-us">Webmail, mobile &amp; Outlook</td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.clock" aria-hidden="true" />Restore deleted items</th><td>20 days</td><td class="is-us">60 days</td><td>60 days</td><td>100 days</td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.paperclip" aria-hidden="true" />Maximum email attachment size</th><td>20 MB</td><td class="is-us">50 MB</td><td>150 MB</td><td>150 MB</td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.gear" aria-hidden="true" />Exchange rules (mail approval, monitoring &amp; tracking)</th><td><span class="compare-no" aria-hidden="true">&minus;</span><span class="sr-only">Not included</span></td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.shieldHalved" aria-hidden="true" />Advanced security</th><td>Standard</td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.globe" aria-hidden="true" />Hosted domains</th><td>2</td><td class="is-us">5</td><td>10</td><td>Unlimited</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="compare-group"><th scope="rowgroup">Collaboration &amp; productivity</th><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
-              <tr><th scope="row"><fa-icon [icon]="icons.comments" aria-hidden="true" />Link collaboration &amp; chat</th><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.video" aria-hidden="true" />Video meetings &amp; calls (attendees)</th><td>Up to 100</td><td class="is-us">Up to 200</td><td>Up to 1,000</td><td>Up to 1,000</td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.fileLines" aria-hidden="true" />Office online</th><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.share" aria-hidden="true" />Document sharing</th><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Included</span></td></tr>
-              <tr class="is-extra"><th scope="row"><fa-icon [icon]="icons.brain" aria-hidden="true" />AI Integration</th><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Available as an add-on</span></td><td class="is-us"><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Available as an add-on</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Available as an add-on</span></td><td><fa-icon [icon]="icons.circleCheck" class="compare-yes" aria-hidden="true" /><span class="sr-only">Available as an add-on</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <button class="btn btn--soft compare-more" type="button" id="compareMore" aria-controls="plan-compare" [attr.aria-expanded]="compareExpanded()" (click)="toggleCompare()"><span>{{ compareExpanded() ? 'Show Less' : 'View Full Comparison' }}</span> <fa-icon [icon]="icons.chevronDown" aria-hidden="true" /></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BUSINESS EMAIL COMPARISON ================= -->
-  <section class="section section--band" id="provider-comparison" aria-labelledby="provider-comparison-heading">
-    <div class="ds-container">
-      <div class="provider-compare__intro" appReveal>
-        <p class="eyebrow">Business email comparison</p>
-        <h2 class="h2" id="provider-comparison-heading">Compare Your <span class="text-green hero-palette-green">Business Email</span> Options.</h2>
-        <p class="lede">Explore how Posta Workspace, Microsoft 365, Google Workspace and Zoho Mail approach email and collaboration. Features and availability depend on the plan and configuration.</p>
-      </div>
-      <app-provider-compare />
-      <div class="provider-compare__footer">
-        <p>Features and availability vary by plan and provider.</p>
-        <a class="btn btn--primary" href="/contact">Talk to an Expert <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
-      </div>
+      </ul>
+      <p class="pricing-cta__note">Prices shown are billed annually.</p>
     </div>
   </section>
 
