@@ -57,6 +57,7 @@ export class PostaPricing {
       { label: 'Office online', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
       { label: 'Document sharing', icon: faShare, values: ['Included', 'Included', 'Included', 'Included'] },
       { label: 'Posta Notes', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Posta Form', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
     ] },
     { title: 'Chat and meetings', rows: [
       { label: 'Posta Link chat', icon: faComments, values: ['Included', 'Included', 'Included', 'Included'] },
