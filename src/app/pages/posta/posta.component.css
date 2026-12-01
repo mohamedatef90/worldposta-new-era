@@ -1549,3 +1549,12 @@ button, input, select { font-family:inherit; }
 .pricing-cta__mark { display:block; width:76px; height:auto; margin:0 auto var(--space-lg); }
 .pricing-cta .lede { margin-inline:auto; }
 .pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); }
+.provider-compare__intro { max-width:760px; margin-bottom:var(--space-xl); }
+.provider-compare__intro .lede { margin-bottom:0; }
+.provider-compare__footer { display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-top:var(--space-lg); }
+.provider-compare__footer p, .provider-compare__sources { color:var(--wp-body); line-height:1.5; margin:0; }
+.provider-compare__footer p { max-width:65ch; }
+.provider-compare__footer .btn { flex-shrink:0; }
+.provider-compare__sources { margin-top:var(--space-md); font-size:var(--fs-caption); }
+.provider-compare__sources a { color:var(--wp-blue); text-decoration:underline; }
+@media (max-width:640px) { .provider-compare__footer { align-items:flex-start; flex-direction:column; } }
