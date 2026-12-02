@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   { path: 'pricing', loadComponent: () => import('./pages/pricing/pricing.component').then(m => m.Pricing), title: 'Pricing — Cloud Infrastructure & Business Email | WorldPosta' },
   { path: 'pricing/posta-workspace', loadComponent: () => import('./pages/posta-pricing/posta-pricing.component').then(m => m.PostaPricing), title: 'Posta Workspace Pricing | WorldPosta' },
-  { path: 'pricing/cloudedge', loadComponent: () => import('./pages/pricing-placeholder/pricing-placeholder.component').then(m => m.PricingPlaceholder), data: { heading: 'CloudEdge Pricing' }, title: 'CloudEdge Pricing | WorldPosta' },
+  { path: 'pricing/cloudedge', loadComponent: () => import('./pages/cloudedge-pricing/cloudedge-pricing.component').then(m => m.CloudEdgePricing), title: 'CloudEdge Pricing | WorldPosta' },
   { path: 'contact', loadComponent: () => import('./pages/contact/contact.component').then(m => m.Contact), title: 'Contact Us | WorldPosta' },
   { path: 'case-studies', loadComponent: () => import('./pages/case-studies/case-studies.component').then(m => m.CaseStudies), title: 'Success Stories | WorldPosta' },
   { path: 'case-studies/:slug', loadComponent: () => import('./pages/case-study/case-study.component').then(m => m.CaseStudy), title: 'Success Story | WorldPosta' },
@@ -36,6 +36,7 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: '' },
 ];
+
 
 
 
