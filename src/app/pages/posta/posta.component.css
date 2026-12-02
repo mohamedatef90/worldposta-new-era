@@ -230,61 +230,6 @@ button, input, select { font-family:inherit; }
 .ready-float strong { display:block; color:var(--wp-ink); font-size:var(--fs-body-sm); }
 .ready-float small { color:var(--color-text-muted); font-size:var(--fs-caption); }
 .signup2 { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, .75fr) minmax(320px, .85fr); gap:var(--space-xl); align-items:center; }
-.pricing-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:var(--space-lg); margin-bottom:var(--space-xl); text-align:center; }
-.pricing-head > div:first-child { grid-column:2; }
-.pricing-head .lede { margin:0 auto; max-width:60ch; }
-.pricing-head > div:first-child { min-width:min(720px, 100%); }
-.billing-toggle { justify-self:end; display:inline-flex; padding:var(--space-xs); border:1px solid var(--color-border); border-radius:var(--radius-full); background:var(--wp-panel); }
-.billing-toggle button { display:grid; min-width:96px; padding:var(--space-sm) var(--space-md); border:0; border-radius:var(--radius-full); background:transparent; color:var(--wp-body-strong); font-size:13px; font-weight:var(--fw-bold); line-height:1.2; cursor:pointer; }
-.billing-toggle button small { color:var(--color-text-muted); font-size:10px; font-weight:var(--fw-semibold); }
-.billing-toggle button[aria-pressed='true'] { color:var(--wp-green); background:color-mix(in srgb, var(--color-brand-green) 12%, transparent); box-shadow:inset 0 0 0 1.5px var(--color-brand-green); }
-.plans { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:var(--space-md); align-items:stretch; }
-.plan { position:relative; display:flex; flex-direction:column; padding:var(--space-lg); }
-.plan .tone-icon { margin-bottom:var(--space-md); border-radius:50%; }
-.plan h3 { font-size:19px; letter-spacing:-0.2px; }
-.plan__price { display:flex; align-items:baseline; gap:6px; margin:10px 0 2px; }
-.plan__price strong { color:var(--wp-ink); font-family:var(--font-heading); font-size:34px; font-weight:var(--fw-bold); letter-spacing:-1px; line-height:1.1; }
-.plan__price span { color:var(--color-text-muted); font-size:13px; }
-.plan__billed { color:var(--color-text-muted); font-size:13px; }
-.plan ul { display:grid; gap:9px; margin:var(--space-lg) 0; padding:0; list-style:none; }
-.plan li { display:flex; align-items:baseline; gap:10px; color:var(--color-text-secondary); font-size:13.5px; line-height:1.35; }
-.plan li i { color:var(--wp-tone-green); font-size:13px; }
-.plan li.plan__previous { color:var(--wp-ink); font-weight:var(--fw-semibold); }
-.plan__previous span { color:var(--wp-tone-green); font-size:16px; line-height:1; }
-.plan .btn { margin-top:auto; border-radius:var(--radius-md); min-height:44px; }
-.plan--free { border-color:color-mix(in srgb, var(--color-brand-green) 40%, transparent); background:color-mix(in srgb, var(--color-brand-green) 6%, var(--wp-panel)); }
-.plan--free .plan__desc { margin-top:var(--space-sm); color:var(--wp-body); font-size:13px; line-height:1.45; }
-.plan-flag { display:inline-flex; align-items:center; gap:var(--space-sm); align-self:flex-start; margin-bottom:var(--space-md); padding:6px 12px; border-radius:var(--radius-full); background:color-mix(in srgb, var(--color-brand-green) 14%, transparent); color:var(--wp-green); font-size:11px; font-weight:var(--fw-bold); letter-spacing:1px; text-transform:uppercase; }
-.plan--featured { border:1.5px solid var(--wp-blue); background:color-mix(in srgb, var(--wp-blue) 5%, var(--wp-panel)); box-shadow:0 18px 40px color-mix(in srgb, var(--wp-blue) 16%, transparent); }
-.plan--featured .tone-icon { --tone:var(--wp-tone-blue); }
-.plan-ribbon { position:absolute; top:-12px; left:50%; transform:translateX(-50%); padding:3px 14px; border-radius:var(--radius-full); background:var(--wp-blue); color:var(--wp-on-brand); font-size:10.5px; font-weight:var(--fw-bold); letter-spacing:1px; text-transform:uppercase; white-space:nowrap; }
-.compare-block { margin-top:var(--space-3xl); }
-.compare-block__head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--space-md); margin-bottom:var(--space-lg); }
-.compare-block__head h3 { font-size:clamp(24px, 2.2vw, 32px); letter-spacing:-0.6px; }
-.compare-block__head p { margin-top:var(--space-xs); color:var(--wp-body); font-size:var(--fs-body-sm); }
-.compare-scroll { overflow-x:auto; border:1px solid var(--wp-panel-line); border-radius:var(--radius-xl); background:var(--wp-panel); box-shadow:var(--wp-panel-shadow); }
-.compare-table { width:100%; min-width:820px; border-collapse:collapse; font-size:13.5px; }
-.compare-table th, .compare-table td { padding:13px 14px; text-align:center; vertical-align:middle; }
-.compare-table thead th { color:var(--wp-ink); font-size:var(--fs-body-sm); font-weight:var(--fw-bold); border-bottom:1px solid var(--color-border); }
-.compare-table thead th:first-child, .compare-table tbody th { text-align:left; }
-.compare-table tbody th { color:var(--wp-body-strong); font-size:13px; font-weight:var(--fw-semibold); white-space:normal; min-width:200px; }
-.compare-table tbody th i { width:18px; margin-right:10px; color:var(--color-text-muted); text-align:center; }
-.compare-table td { color:var(--color-text-secondary); }
-.compare-table tbody tr + tr > * { border-top:1px solid var(--wp-hairline); }
-.compare-table .is-free { background:color-mix(in srgb, var(--color-brand-green) 7%, transparent); }
-.compare-table thead .is-free { color:var(--wp-green); }
-.compare-table .is-us { background:color-mix(in srgb, var(--wp-blue) 7%, transparent); }
-.compare-table thead .is-us { color:var(--wp-blue); }
-.compare-table td b { color:var(--wp-ink); }
-.compare-table .compare-group th { padding:15px 14px; color:var(--wp-ink); background:transparent; border-top:1px solid var(--wp-panel-line); font-size:var(--fs-body-sm); font-weight:var(--fw-bold); }
-.compare-table tbody + tbody .compare-group > * { border-top:1px solid var(--wp-hairline); }
-.compare-yes { color:var(--wp-tone-green); font-size:15px; }
-.compare-no { color:var(--color-text-muted); }
-.compare-table tr.is-extra { display:none; }
-.compare-table.is-expanded tr.is-extra { display:table-row; }
-.compare-more { display:flex; margin:var(--space-md) auto 0; width:min(560px, 100%); justify-content:center; border-radius:var(--radius-md); }
-.compare-more i { transition:transform var(--duration-base); }
-.compare-more[aria-expanded='true'] i { transform:rotate(180deg); }
 .compliance-head { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:var(--space-2xl); align-items:center; margin-bottom:var(--space-xl); }
 .cert-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:12px; }
 .cert { display:flex; flex-direction:column; align-items:center; gap:6px; padding:var(--space-lg) 12px var(--space-md); text-align:center; }
@@ -345,7 +290,6 @@ button, input, select { font-family:inherit; }
 .reveal.is-in { opacity:1; transform:none; }
 .no-js .reveal { opacity:1; transform:none; }
 @media (max-width:1279px) {
-.plans { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .cert-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); }
 .signup2 { grid-template-columns:minmax(0, 1fr) minmax(320px, .9fr); }
 .signup2 .device-visual { display:none; }
@@ -372,10 +316,6 @@ button, input, select { font-family:inherit; }
 .hero__content { grid-template-columns:1fr; }
 .hero-copy { max-width:640px; }
 .hero-visual { max-width:760px; width:100%; margin:0 auto; }
-.pricing-head { grid-template-columns:1fr; }
-.pricing-head > div:first-child { grid-column:auto; }
-.billing-toggle { justify-self:center; }
-.plans { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .secure-visual .side-card { position:relative; inset:auto; width:auto; }
 .secure-visual { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-md); padding-top:0; }
 .secure-visual .console-shell, .secure-shield, .secure-arc { display:none; }
@@ -401,7 +341,7 @@ button, input, select { font-family:inherit; }
 .tile h3 { font-size:15px; }
 .tile .tone-icon { width:48px; height:48px; font-size:20px; }
 .tile__num { top:14px; right:14px; width:30px; height:30px; }
-.note-strip, .plans, .feature-trio, .contact-perks, .secure-visual { grid-template-columns:minmax(0, 1fr); }
+.note-strip, .feature-trio, .contact-perks, .secure-visual { grid-template-columns:minmax(0, 1fr); }
 .note-strip > li, .contact-perks li { padding:0; border-left:0; }
 .contact-perks { gap:var(--space-lg); }
 .tile { min-height:0; }
@@ -1613,3 +1553,12 @@ button, input, select { font-family:inherit; }
 /* Full Option D registration illustration uses the shared Posta component. */
 #start .signup, #get-started .signup2 { grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:clamp(28px,4vw,64px); align-items:center; }
 @media(max-width:900px) { #start .signup, #get-started .signup2 { grid-template-columns:minmax(0,1fr); } }
+/* Pricing CTA: replaces the old plan cards + comparison; full plans live on /pricing/posta-workspace */
+.pricing-cta { text-align:center; }
+.pricing-cta__mark { display:block; width:76px; height:auto; margin:0 auto var(--space-lg); }
+.pricing-cta .lede { margin-inline:auto; }
+.pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); }
+/* Secondary action: mirrors the hero secondary CTA (panel, hairline, ink). Not `.btn`, so the global filled-CTA rule leaves it alone. */
+.pricing-cta__secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:1.5px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--wp-panel); color:var(--wp-ink); font-family:var(--font-body); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); white-space:nowrap; line-height:1.2; text-decoration:none; transition:border-color .2s ease, color .2s ease; }
+.pricing-cta__secondary:hover { border-color:var(--wp-green); color:var(--wp-green); }
+.pricing-cta__secondary:focus-visible { outline:2px solid var(--wp-blue); outline-offset:3px; }
