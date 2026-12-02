@@ -1,11 +1,60 @@
 <app-site-header />
 <main id="main-content" class="page">
-  <section class="plans" aria-labelledby="pricing-heading">
+  <section class="ce-hero" aria-labelledby="ce-hero-heading">
+    <div class="ce-hero__cloud ce-hero__cloud--one" aria-hidden="true"></div>
+    <div class="ce-hero__cloud ce-hero__cloud--two" aria-hidden="true"></div>
+
+    <div class="ce-hero__content ds-container">
+      <div class="ce-hero__copy">
+        <p class="eyebrow">CloudEdge Pricing</p>
+        <h1 id="ce-hero-heading">
+          <span class="ce-hero__blue">Private by default.</span>
+          <span class="ce-hero__green">Secured by design.</span>
+        </h1>
+        <p class="hero-lede">Run your workloads in a private cloud that belongs to you alone: dedicated resources in an isolated network, with firewall, backup and threat protection you can add as you grow.</p>
+
+        <ul class="hero-proof" aria-label="CloudEdge private cloud benefits">
+          <li><span><fa-icon [icon]="icons.server" aria-hidden="true" /></span><strong>Dedicated resources</strong></li>
+          <li><span><fa-icon [icon]="icons.network" aria-hidden="true" /></span><strong>Isolated network</strong></li>
+          <li><span><fa-icon [icon]="icons.shield" aria-hidden="true" /></span><strong>Built-in protection</strong></li>
+        </ul>
+
+        <div class="ce-hero__actions">
+          <button type="button" class="hero-primary" (click)="scrollTo('plans')">View plans <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></button>
+          <button type="button" class="hero-secondary" (click)="scrollTo('custom-plan')">Build a custom plan</button>
+        </div>
+      </div>
+
+      <div class="ce-hero__visual">
+        <div class="ce-console">
+          <div class="ce-console__chrome" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <p><img ngSrc="/worldposta-assets/product-logos/cloudedge-mark.png" width="73" height="84" alt="" /><em>Private cloud</em></p>
+          </div>
+          <!-- Remotion loop: the workload slider picks a plan, then that plan's firewall stops threats and lets clean traffic in. Source: tmp/ce-pricing-hero (PlanShield.tsx). -->
+          <app-loop-video class="ce-loop" name="plan-shield-loop" />
+        </div>
+
+        <div class="ce-phone" aria-hidden="true">
+          <div class="ce-phone__status"><span>9:41</span><b></b><b></b><b></b></div>
+          <div class="ce-phone__brand"><img ngSrc="/worldposta-assets/product-logos/cloudedge-mark.png" width="73" height="84" alt="" /></div>
+          <div class="ce-phone__body">
+            <small>Private cloud</small>
+            <p class="ce-phone__title">All systems secure</p>
+            <div class="ce-phone__shield"><fa-icon [icon]="icons.shield" /></div>
+            <ul><li><b></b>Firewall</li><li><b></b>Network</li><li><b></b>Backup</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="plans" aria-labelledby="pricing-heading">
     <div class="ds-container">
-      <p class="eyebrow">CloudEdge Pricing</p>
-      <h1 id="pricing-heading">Choose the Right Plan for <span>Your Private Cloud</span></h1>
-      <div class="plans-heading"><div><p class="subtitle">Compare CloudEdge plans and billing options.</p>
-      <p class="review-note">Some existing plan details and billing terms are under review.</p></div>
+      <p class="eyebrow section-eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Plans</p>
+      <h2 id="pricing-heading" class="section-heading">Choose the Right Plan for <span class="text-green">Your Private Cloud.</span></h2>
+      <div class="plans-heading"><div><p class="section-subtitle">Compare CloudEdge plans and billing options.</p>
+      <p class="review-note"><fa-icon [icon]="icons.info" aria-hidden="true" /><span><strong>Note:</strong> Some existing plan details and billing terms are under review.</span></p></div>
       <div class="billing-control">
         <span class="billing-label">Billing period</span>
         <div class="billing-toggle" role="group" aria-label="Billing period">
@@ -31,8 +80,9 @@
       </div>
     </div>
   </section>
-  <section class="custom-plan ds-container" aria-labelledby="custom-plan-heading">
-    <div class="custom-plan__intro"><p class="eyebrow">Custom</p><h2 id="custom-plan-heading">Build a plan around your needs</h2><p>Choose your resources and see an estimated monthly cost.</p></div>
+  <section class="custom-plan" id="custom-plan" aria-labelledby="custom-plan-heading">
+    <div class="ds-container">
+    <div class="custom-plan__intro"><p class="eyebrow section-eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Custom</p><h2 id="custom-plan-heading" class="section-heading">Build a Plan <span class="text-green">Around Your Needs.</span></h2><p class="section-subtitle">Choose your resources and see an estimated monthly cost.</p></div>
     <div class="custom-layout">
       <div class="custom-resources">
         <div class="custom-resources__heading"><div><h3>Configure your resources</h3><p>Adjust the resources to explore your options.</p></div><span class="preview-label">Preview</span></div>
@@ -53,8 +103,9 @@
         <div class="custom-summary__heading"><p class="eyebrow">Your configuration</p><h3 id="custom-summary-heading">Plan summary</h3></div>
         <dl><div><dt>Memory</dt><dd>{{ customRam() }} GB RAM</dd></div><div><dt>vCPU cores</dt><dd>{{ customCpu() }} cores</dd></div><div><dt>GPU VRAM</dt><dd>{{ customVram() }} GB</dd></div><div><dt>Flash storage</dt><dd>{{ customStorage() }} GB</dd></div><div><dt>Object storage</dt><dd>{{ customObjectStorage() }} GB</dd></div><div><dt>IPs</dt><dd>{{ customIps() }}</dd></div><div><dt>Bandwidth / month</dt><dd>{{ customTraffic() }} TB</dd></div><div><dt>Cortex XDR agents per VM</dt><dd>{{ customCortex() }}</dd></div><div><dt>Veeam backup per VM</dt><dd>{{ customVeeam() }}</dd></div><div><dt>Backup storage</dt><dd>{{ customBackup() }} GB</dd></div><div><dt>VPNs</dt><dd>{{ customVpn() }}</dd></div><div><dt>Palo Alto firewall</dt><dd>{{ customFirewall() ? 'Yes' : 'No' }}</dd></div></dl>
         <div class="custom-total"><span>Estimated monthly price</span><p><strong>${{ customPrice() }}</strong><span>&nbsp;/ month</span></p></div>
-        <p class="custom-note">Preview estimate based on RAM × $8 per month. Other resources are not included in the calculation yet.</p>
+        <p class="review-note custom-note"><fa-icon [icon]="icons.info" aria-hidden="true" /><span><strong>Note:</strong> Preview estimate based on RAM × $8 per month. Other resources are not included in the calculation yet.</span></p>
       </aside>
+    </div>
     </div>
   </section>
 </main>

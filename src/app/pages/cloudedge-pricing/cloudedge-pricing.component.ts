@@ -1,6 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faArrowRight, faCheck, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faCheck, faCircleCheck, faCircleInfo, faNetworkWired, faServer, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
+import { LoopVideoComponent } from '@/pages/cloudedge/loop-video/loop-video.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 
@@ -10,12 +12,17 @@ interface PricingPlan {
 }
 
 @Component({
-  imports: [FaIconComponent, SiteHeaderComponent, SiteFooterComponent],
+  imports: [FaIconComponent, NgOptimizedImage, LoopVideoComponent, SiteHeaderComponent, SiteFooterComponent],
   templateUrl: './cloudedge-pricing.component.html',
   styleUrl: './cloudedge-pricing.component.css',
 })
 export class CloudEdgePricing {
-  protected readonly icons = { arrowRight: faArrowRight, check: faCheck, circleCheck: faCircleCheck };
+  private readonly document = inject(DOCUMENT);
+  protected readonly icons = { arrowRight: faArrowRight, check: faCheck, circleCheck: faCircleCheck, info: faCircleInfo, network: faNetworkWired, server: faServer, shield: faShieldHalved };
+  protected scrollTo(id: string): void {
+    const reduced = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? true;
+    this.document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+  }
   protected readonly customRam = signal(8);
   protected readonly customCpu = signal(6);
   protected readonly customStorage = signal(80);
