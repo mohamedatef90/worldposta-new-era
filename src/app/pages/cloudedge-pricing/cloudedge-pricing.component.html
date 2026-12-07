@@ -1,0 +1,124 @@
+<app-site-header />
+<main id="main-content" class="page">
+  <section class="ce-hero" aria-labelledby="ce-hero-heading">
+    <div class="ce-hero__cloud ce-hero__cloud--one" aria-hidden="true"></div>
+    <div class="ce-hero__cloud ce-hero__cloud--two" aria-hidden="true"></div>
+
+    <div class="ce-hero__content ds-container">
+      <div class="ce-hero__copy">
+        <p class="eyebrow">CloudEdge Pricing</p>
+        <h1 id="ce-hero-heading">
+          <span class="ce-hero__blue">Private by default.</span>
+          <span class="ce-hero__green">Secured by design.</span>
+        </h1>
+        <p class="hero-lede">Run your workloads in a private cloud that belongs to you alone: dedicated resources in an isolated network, with firewall, backup and threat protection you can add as you grow.</p>
+
+        <ul class="hero-proof" aria-label="CloudEdge private cloud benefits">
+          <li><span><fa-icon [icon]="icons.server" aria-hidden="true" /></span><strong>Dedicated resources</strong></li>
+          <li><span><fa-icon [icon]="icons.network" aria-hidden="true" /></span><strong>Isolated network</strong></li>
+          <li><span><fa-icon [icon]="icons.shield" aria-hidden="true" /></span><strong>Built-in protection</strong></li>
+        </ul>
+
+        <div class="ce-hero__actions">
+          <button type="button" class="hero-primary" (click)="scrollTo('plans')">View plans <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></button>
+          <button type="button" class="hero-secondary" (click)="scrollTo('custom-plan')">Build a custom plan</button>
+        </div>
+      </div>
+
+      <div class="ce-hero__visual">
+        <div class="ce-console">
+          <div class="ce-console__chrome" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <p><img ngSrc="/worldposta-assets/product-logos/cloudedge-mark.png" width="73" height="84" alt="" /><em>Private cloud</em></p>
+          </div>
+          <!-- Remotion loop: the workload slider picks a plan, then that plan's firewall stops threats at the edge and Cortex XDR (Palo Alto agent on every vm) isolates one inside. Source: tmp/ce-pricing-hero (PlanShield.tsx). -->
+          <app-loop-video class="ce-loop" name="plan-shield-loop" />
+        </div>
+
+        <div class="ce-phone" aria-hidden="true">
+          <div class="ce-phone__status"><span>9:41</span><b></b><b></b><b></b></div>
+          <div class="ce-phone__brand"><img ngSrc="/worldposta-assets/product-logos/cloudedge-mark.png" width="73" height="84" alt="" /></div>
+          <div class="ce-phone__body">
+            <small>Private cloud</small>
+            <p class="ce-phone__title">All systems secure</p>
+            <div class="ce-phone__shield"><fa-icon [icon]="icons.shield" /></div>
+            <ul><li><b></b>Firewall</li><li><b></b>Network</li><li><b></b>Backup</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="plans" aria-labelledby="pricing-heading">
+    <div class="ds-container">
+      <p class="eyebrow section-eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Plans</p>
+      <h2 id="pricing-heading" class="section-heading">Choose the Right Plan for <span class="text-green">Your Private Cloud.</span></h2>
+      <div class="plans-heading"><div><p class="section-subtitle">Compare CloudEdge plans and billing options.</p>
+      <p class="review-note"><fa-icon [icon]="icons.info" aria-hidden="true" /><span><strong>Note:</strong> Some existing plan details and billing terms are under review.</span></p></div>
+      <div class="billing-control">
+        <span class="billing-label">Billing period</span>
+        <div class="billing-toggle" role="group" aria-label="Billing period">
+          <button type="button" [attr.aria-pressed]="billing() === 'monthly'" (click)="setBilling('monthly')">Monthly</button>
+          <button type="button" [attr.aria-pressed]="billing() === 'annual'" (click)="setBilling('annual')">Annual</button>
+        </div>
+      </div>
+      </div>
+      <div class="pricing-grid">
+        @for (plan of pricingPlans; track plan.id) {
+          <article class="pricing-plan" [class.pricing-plan--featured]="plan.featured">
+            @if (plan.badge) { <span class="pricing-plan__badge"><fa-icon [icon]="icons.check" aria-hidden="true" /> {{ plan.badge }}</span> }
+            <div class="pricing-plan__head"><div><h2>{{ plan.size }}</h2><span class="plan-code">{{ plan.name }}</span>@if (plan.blurb) { <p>{{ plan.blurb }}</p> }</div></div>
+            <div class="prices">
+              <p class="pricing-plan__price"><strong>{{ billing() === 'annual' ? plan.annual : plan.monthly }}</strong><span>&nbsp;/&nbsp;month</span></p>
+              <p class="price-label">{{ billing() === 'annual' ? 'Billed annually' : 'Billed monthly' }}</p>
+            </div>
+            
+            <a class="buy" href="https://admin.worldposta.com/auth/register" target="_blank" rel="noopener noreferrer">Buy Now <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span></a>
+            <ul>@for (feature of plan.features; track feature) { <li><fa-icon [icon]="icons.circleCheck" aria-hidden="true" />{{ feature }}</li> }</ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="custom-plan" id="custom-plan" aria-labelledby="custom-plan-heading">
+    <div class="ds-container">
+    <div class="custom-plan__intro"><p class="eyebrow section-eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Custom</p><h2 id="custom-plan-heading" class="section-heading">Build a Plan <span class="text-green">Around Your Needs.</span></h2><p class="section-subtitle">Choose your resources and see an estimated monthly cost.</p></div>
+    <div class="custom-layout">
+      <div class="custom-resources">
+        <div class="custom-resources__heading"><div><h3>Configure your resources</h3><p>Adjust the resources to explore your options.</p></div><span class="preview-label">Preview</span></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-ram">Memory</label><output for="custom-ram">{{ customRam() }} <span>GB RAM</span></output></div><input id="custom-ram" type="range" min="1" max="256" step="1" [value]="customRam()" (input)="updateResource('ram', $event)" /><div class="resource__scale"><span>1 GB</span><span>256 GB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-cpu">vCPU cores</label><output for="custom-cpu">{{ customCpu() }} <span>cores</span></output></div><input id="custom-cpu" type="range" min="1" max="64" step="1" [value]="customCpu()" (input)="updateResource('cpu', $event)" /><div class="resource__scale"><span>1 core</span><span>64 cores</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-vram">GPU VRAM</label><output for="custom-vram">{{ customVram() }} <span>GB</span></output></div><input id="custom-vram" type="range" min="0" max="256" step="1" [value]="customVram()" (input)="setExtra('vram', $event)" /><div class="resource__scale"><span>0 GB</span><span>256 GB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-storage">Flash storage</label><output for="custom-storage">{{ customStorage() }} <span>GB</span></output></div><input id="custom-storage" type="range" min="10" max="2000" step="10" [value]="customStorage()" (input)="updateResource('storage', $event)" /><div class="resource__scale"><span>10 GB</span><span>2,000 GB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-object-storage">Object storage</label><output for="custom-object-storage">{{ customObjectStorage() }} <span>GB</span></output></div><input id="custom-object-storage" type="range" min="0" max="2000" step="10" [value]="customObjectStorage()" (input)="updateResource('objectStorage', $event)" /><div class="resource__scale"><span>0 GB</span><span>2,000 GB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-ips">Number of IPs</label><output for="custom-ips">{{ customIps() }} <span>IPs</span></output></div><input id="custom-ips" type="range" min="0" max="64" step="1" [value]="customIps()" (input)="setExtra('ips', $event)" /><div class="resource__scale"><span>0</span><span>64</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-traffic">Bandwidth traffic / month</label><output for="custom-traffic">{{ customTraffic() }} <span>TB</span></output></div><input id="custom-traffic" type="range" min="1" max="20" step="1" [value]="customTraffic()" (input)="updateResource('traffic', $event)" /><div class="resource__scale"><span>1 TB</span><span>20 TB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-cortex">Cortex XDR agents per VM</label><output for="custom-cortex">{{ customCortex() }} <span>agents</span></output></div><input id="custom-cortex" type="range" min="0" max="100" step="1" [value]="customCortex()" (input)="setExtra('cortex', $event)" /><div class="resource__scale"><span>0</span><span>100</span></div></div>
+
+        <div class="resource"><div class="resource__heading"><label for="custom-veeam">Advanced backup by Veeam per VM</label><output for="custom-veeam">{{ customVeeam() }} <span>VMs</span></output></div><input id="custom-veeam" type="range" min="0" max="100" step="1" [value]="customVeeam()" (input)="setExtra('veeam', $event)" /><div class="resource__scale"><span>0</span><span>100</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-backup">Backup storage</label><output for="custom-backup">{{ customBackup() }} <span>GB</span></output></div><input id="custom-backup" type="range" min="100" max="2000" step="100" [value]="customBackup()" (input)="setExtra('backup', $event)" /><div class="resource__scale"><span>100 GB</span><span>2,000 GB</span></div></div>
+        <div class="resource"><div class="resource__heading"><label for="custom-vpn">Number of VPNs</label><output for="custom-vpn">{{ customVpn() }} <span>VPNs</span></output></div><input id="custom-vpn" type="range" min="0" max="64" step="1" [value]="customVpn()" (input)="setExtra('vpn', $event)" /><div class="resource__scale"><span>0</span><span>64</span></div></div>        <div class="resource resource--number"><label for="custom-firewall">Next generation firewall by Palo Alto</label><div class="firewall-choice"><input id="custom-firewall" type="checkbox" [checked]="customFirewall()" (change)="setFirewall($event)" /><label for="custom-firewall">{{ customFirewall() ? 'Yes' : 'No' }}</label></div></div>
+      </div>
+      <aside class="custom-summary" aria-labelledby="custom-summary-heading">
+        <div class="custom-summary__heading"><p class="eyebrow">Your configuration</p><h3 id="custom-summary-heading">Plan summary</h3></div>
+        <dl><div><dt>Memory</dt><dd>{{ customRam() }} GB RAM</dd></div><div><dt>vCPU cores</dt><dd>{{ customCpu() }} cores</dd></div><div><dt>GPU VRAM</dt><dd>{{ customVram() }} GB</dd></div><div><dt>Flash storage</dt><dd>{{ customStorage() }} GB</dd></div><div><dt>Object storage</dt><dd>{{ customObjectStorage() }} GB</dd></div><div><dt>IPs</dt><dd>{{ customIps() }}</dd></div><div><dt>Bandwidth / month</dt><dd>{{ customTraffic() }} TB</dd></div><div><dt>Cortex XDR agents per VM</dt><dd>{{ customCortex() }}</dd></div><div><dt>Veeam backup per VM</dt><dd>{{ customVeeam() }}</dd></div><div><dt>Backup storage</dt><dd>{{ customBackup() }} GB</dd></div><div><dt>VPNs</dt><dd>{{ customVpn() }}</dd></div><div><dt>Palo Alto firewall</dt><dd>{{ customFirewall() ? 'Yes' : 'No' }}</dd></div></dl>
+        <div class="custom-total"><span>Estimated monthly price</span><p><strong>${{ customPrice() }}</strong><span>&nbsp;/ month</span></p></div>
+        <p class="review-note custom-note"><fa-icon [icon]="icons.info" aria-hidden="true" /><span><strong>Note:</strong> Preview estimate based on RAM × $8 per month. Other resources are not included in the calculation yet.</span></p>
+      </aside>
+    </div>
+    </div>
+  </section>
+</main>
+<app-site-footer />
+
+
+
+
+
+
+
+
+
+
+
+

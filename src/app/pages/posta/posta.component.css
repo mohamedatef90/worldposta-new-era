@@ -1540,15 +1540,6 @@ button, input, select { font-family:inherit; }
 }
 
 /* Business email comparison */
-
-/* Full Option D registration illustration uses the shared Posta component. */
-#start .signup, #get-started .signup2 { grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:clamp(28px,4vw,64px); align-items:center; }
-@media(max-width:900px) { #start .signup, #get-started .signup2 { grid-template-columns:minmax(0,1fr); } }
-/* Pricing CTA: replaces the old plan cards + comparison; full plans live on /pricing/posta-workspace */
-.pricing-cta { text-align:center; }
-.pricing-cta__mark { display:block; width:76px; height:auto; margin:0 auto var(--space-lg); }
-.pricing-cta .lede { margin-inline:auto; }
-.pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); }
 .provider-compare__intro { max-width:760px; margin-bottom:var(--space-xl); }
 .provider-compare__intro .lede { margin-bottom:0; }
 .provider-compare__footer { display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-top:var(--space-lg); }
@@ -1558,3 +1549,16 @@ button, input, select { font-family:inherit; }
 .provider-compare__sources { margin-top:var(--space-md); font-size:var(--fs-caption); }
 .provider-compare__sources a { color:var(--wp-blue); text-decoration:underline; }
 @media (max-width:640px) { .provider-compare__footer { align-items:flex-start; flex-direction:column; } }
+
+/* Full Option D registration illustration uses the shared Posta component. */
+#start .signup, #get-started .signup2 { grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:clamp(28px,4vw,64px); align-items:center; }
+@media(max-width:900px) { #start .signup, #get-started .signup2 { grid-template-columns:minmax(0,1fr); } }
+/* Pricing CTA: replaces the old plan cards + comparison; full plans live on /pricing/posta-workspace */
+.pricing-cta { text-align:center; }
+.pricing-cta__mark { display:block; width:76px; height:auto; margin:0 auto var(--space-lg); }
+.pricing-cta .lede { margin-inline:auto; }
+.pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); }
+/* Secondary action: mirrors the hero secondary CTA (panel, hairline, ink). Not `.btn`, so the global filled-CTA rule leaves it alone. */
+.pricing-cta__secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:1.5px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--wp-panel); color:var(--wp-ink); font-family:var(--font-body); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); white-space:nowrap; line-height:1.2; text-decoration:none; transition:border-color .2s ease, color .2s ease; }
+.pricing-cta__secondary:hover { border-color:var(--wp-green); color:var(--wp-green); }
+.pricing-cta__secondary:focus-visible { outline:2px solid var(--wp-blue); outline-offset:3px; }

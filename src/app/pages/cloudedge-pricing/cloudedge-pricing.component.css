@@ -1,0 +1,219 @@
+:host { display:block; --ce-green-text:color-mix(in srgb,var(--color-brand-green) 60%,var(--wp-ink)); }
+*,*::before,*::after { box-sizing:border-box; }
+.page { background:var(--wp-band-from); color:var(--wp-ink); min-height:70vh; }
+.plans { padding:clamp(64px,7vw,96px) 0 100px; scroll-margin-top:72px; }
+.eyebrow { color:var(--color-text-muted); font-size:var(--fs-caption); font-weight:var(--fw-bold); letter-spacing:3px; text-transform:uppercase; }
+/* Section headings match the CloudEdge page (eyebrow rule, heading with green phrase, subtitle). */
+.section-eyebrow { display:flex; align-items:center; gap:var(--space-sm); margin:0 0 12px; line-height:1.4; }
+.eyebrow__rule { width:28px; height:1.5px; background:var(--color-text-muted); }
+.section-heading { max-width:760px; margin:0 0 var(--space-md); color:var(--wp-ink); font-family:var(--font-heading); font-size:clamp(26px, 2.8vw, 38px); font-weight:var(--fw-bold); line-height:1.18; letter-spacing:-.5px; }
+.text-green { color:var(--wp-green); font-size:.84em; white-space:nowrap; }
+@media (max-width:639px) { .text-green { white-space:normal; } }
+.section-subtitle { max-width:54ch; margin:0; color:var(--color-text-secondary); font-size:15.5px; line-height:1.5; }
+.review-note { color:var(--color-text-secondary); }
+.review-note { margin:16px 0 36px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-lg); }
+.pricing-plan { position:relative; padding:26px; border-radius:var(--radius-2xl); background:var(--wp-panel); border:1px solid var(--wp-panel-line); box-shadow:var(--shadow-sm); }
+.pricing-plan--featured { border-color:var(--color-brand-green); box-shadow:0 0 0 3px color-mix(in srgb,var(--color-brand-green) 12%,transparent),var(--shadow-md); }
+.pricing-plan__badge { position:absolute; top:-14px; left:26px; padding:5px 12px; border-radius:999px; background:var(--color-action); color:var(--wp-on-brand); font-size:11px; font-weight:var(--fw-bold); }
+.pricing-plan__head { display:flex; justify-content:space-between; gap:var(--space-sm); margin-top:var(--space-sm); }
+.pricing-plan__head h2 { margin:0; font-size:var(--fs-body-lg); }
+.pricing-plan__head p { margin:2px 0 0; font-size:var(--fs-caption); color:var(--color-text-muted); }
+.pricing-plan__discount { padding:var(--space-xs) 10px; border-radius:999px; background:color-mix(in srgb,var(--color-brand-green) 14%,transparent); color:var(--ce-green-text); font-size:11px; font-weight:var(--fw-bold); white-space:nowrap; }
+.pricing-plan__price { margin:var(--space-md) 0 0; font-size:var(--fs-h1); font-weight:var(--fw-bold); }
+.pricing-plan__price span { font-size:var(--fs-body-sm); color:var(--color-text-muted); }
+.pricing-plan__billing { font-size:var(--fs-caption); color:var(--color-text-muted); margin:0 0 var(--space-md); }
+.buy { display:flex; justify-content:center; align-items:center; gap:var(--space-sm); min-height:48px; border-radius:var(--radius-md); color:var(--primary-foreground); background:var(--color-action); font-weight:var(--fw-semibold); text-decoration:none; }
+.buy:hover { background:var(--color-action-hover); }
+ul { list-style:none; padding:0; margin:var(--space-md) 0 0; display:flex; flex-direction:column; gap:9px; }
+li { display:flex; align-items:baseline; gap:var(--space-sm); font-size:12.5px; line-height:1.5; color:var(--wp-body-strong); }
+li fa-icon { color:var(--color-brand-green); flex:0 0 auto; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:639px) { .plans { padding:56px 0 64px; } .pricing-grid { grid-template-columns:1fr; gap:32px; } }
+
+.prices { display:grid; gap:12px; margin:var(--space-md) 0; }
+.price-label { margin:0; color:var(--color-text-secondary); font-size:var(--fs-caption); }
+.price-label span { color:var(--ce-green-text); font-weight:var(--fw-bold); }
+.pricing-plan__price { margin:2px 0 0; font-size:clamp(1.7rem, 2.2vw, 2.4rem); }
+@media (max-width:1100px) { .pricing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:32px; } }
+@media (max-width:639px) { .pricing-grid { grid-template-columns:1fr; } }
+
+.billing-control { display:flex; align-items:center; gap:12px; margin:0 0 32px; }
+.billing-label { color:var(--wp-body-strong); font-size:13px; font-weight:700; }
+.billing-toggle { display:inline-flex; padding:4px; border:1px solid var(--wp-panel-line); border-radius:8px; background:var(--wp-panel); }
+.billing-toggle button { min-height:40px; padding:8px 16px; border:0; border-radius:5px; background:transparent; color:var(--wp-body-strong); font-weight:600; cursor:pointer; }
+.billing-toggle button[aria-pressed='true'] { color:var(--primary-foreground); background:var(--color-action); }
+.billing-toggle button:focus-visible { outline:2px solid var(--color-action); outline-offset:3px; }
+
+/* Match the billing controls and price hierarchy used on Posta pricing. */
+.plans-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:32px; }
+/* Review notice: icon + label + tint so it does not rely on colour alone. */
+.review-note { display:inline-flex; align-items:flex-start; gap:10px; max-width:76ch; margin:14px 0 0; padding:10px 14px; border:1px solid color-mix(in srgb, var(--wp-tone-sky) 35%, transparent); border-radius:12px; background:color-mix(in srgb, var(--wp-tone-sky) 9%, var(--wp-panel)); color:var(--wp-ink); font-size:14.5px; line-height:1.5; }
+.review-note fa-icon { flex:none; margin-top:1px; color:var(--wp-tone-sky); font-size:16px; }
+.review-note strong { font-weight:var(--fw-bold); }
+.billing-control { flex-shrink:0; margin:0; }
+.billing-toggle button { font:inherit; font-weight:600; }
+.prices { display:block; margin:22px 0 20px; }
+.pricing-plan__price { margin:0; white-space:nowrap; line-height:1; }
+.pricing-plan__price strong { font-size:clamp(34px,3vw,42px); letter-spacing:-.04em; }
+.pricing-plan__price span { color:var(--wp-body); font-size:13px; font-weight:400; }
+.price-label { margin:8px 0 0; color:var(--wp-body); font-size:13px; }
+@media (max-width:700px) { .plans-heading { flex-direction:column; align-items:flex-start; } }
+
+/* Share card rows so titles, prices, and buttons line up even when copy wraps. */
+.pricing-plan { display:grid; grid-template-rows:subgrid; grid-row:span 4; row-gap:0; }
+
+/* Plans and Custom are separate bands; Custom reuses the CloudEdge "Cloud Computing" section background. */
+.plans { background:var(--wp-mist-from); }
+.custom-plan { border-top:1px solid var(--wp-panel-line); padding-block:var(--wp-section-pad); scroll-margin-top:72px; background:radial-gradient(circle at 88% 12%, var(--wp-band-glow), transparent 30%), linear-gradient(180deg, var(--color-bg-primary) 0%, var(--wp-hero-via) 100%); }
+.custom-plan__intro { max-width:700px; margin-bottom:32px; }
+.custom-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr); gap:20px; align-items:start; }
+.custom-resources,.custom-summary { min-width:0; padding:clamp(24px,3vw,36px); border:1px solid var(--wp-panel-line); border-radius:var(--radius-2xl); background:var(--wp-panel); box-shadow:var(--shadow-sm); }
+.custom-resources__heading { display:flex; align-items:start; justify-content:space-between; gap:16px; padding-bottom:4px; }
+.custom-resources__heading h3,.custom-summary h3 { margin:0; color:var(--wp-ink); font-size:20px; }
+.custom-resources__heading p { margin:6px 0 0; color:var(--color-text-secondary); font-size:14px; }
+.preview-label { flex:none; padding:5px 10px; border:1px solid var(--wp-panel-line); border-radius:100px; color:var(--color-text-secondary); font-size:12px; font-weight:700; }
+.resource { padding-top:28px; }
+.resource + .resource { margin-top:24px; border-top:1px solid var(--wp-panel-line); }
+.resource__heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
+.resource label { color:var(--wp-ink); font-weight:700; font-size:15px; }
+.resource output { min-width:108px; padding:8px 10px; border:1px solid var(--wp-panel-line); border-radius:var(--radius-md); color:var(--wp-ink); text-align:center; font-weight:700; font-variant-numeric:tabular-nums; }
+.resource output span { color:var(--color-text-secondary); font-size:12px; font-weight:500; }
+.resource input[type=range] { display:block; width:100%; margin:0; min-height:24px; accent-color:var(--color-action); cursor:pointer; }
+.resource input:focus-visible { outline:2px solid var(--color-action); outline-offset:4px; }
+.resource__scale { display:flex; justify-content:space-between; margin-top:5px; color:var(--color-text-muted); font-size:12px; }
+.custom-summary__heading .eyebrow { margin:0 0 8px; font-size:11px; letter-spacing:.12em; }
+.custom-summary dl { margin:24px 0; }
+.custom-summary dl div { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--wp-panel-line); font-size:14px; }
+.custom-summary dt { color:var(--color-text-secondary); }
+.custom-summary dd { margin:0; color:var(--wp-ink); text-align:right; font-weight:700; }
+.custom-total > span { color:var(--color-text-secondary); font-size:13px; font-weight:700; }
+.custom-total p { margin:8px 0 0; color:var(--color-text-secondary); font-size:14px; }
+.custom-total strong { color:var(--wp-ink); font-size:38px; letter-spacing:-.04em; }
+.custom-note { margin:20px 0 0; color:var(--color-text-secondary); font-size:13px; line-height:1.5; }
+@media (max-width:800px) { .custom-layout { grid-template-columns:1fr; } }
+
+/* Compact the controls into two columns while keeping the summary alongside. */
+.custom-resources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; row-gap:12px; padding:24px; }
+.custom-resources__heading { grid-column:1 / -1; padding:0 0 4px; }
+.resource { min-width:0; padding:12px 0 0; border-top:1px solid var(--wp-panel-line); }
+.resource + .resource { margin:0; padding-top:12px; }
+.resource__heading { margin-bottom:6px; }
+.resource output { min-width:88px; padding:5px 8px; }
+.resource__scale { margin-top:0; }
+.custom-summary { padding:24px; }
+.custom-summary dl { margin:14px 0; }
+.custom-summary dl div { padding:9px 0; }
+.custom-total strong { font-size:34px; }
+.custom-note { margin-top:12px; }
+@media (max-width:520px) { .custom-resources { grid-template-columns:1fr; } }
+
+.resource--number { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.resource--number > label { line-height:1.35; }
+.resource--number input[type=number] { width:100px; min-height:40px; padding:6px 10px; border:1px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--color-bg-primary); color:var(--wp-ink); font:inherit; }
+.resource--number small { color:var(--color-text-secondary); font-size:12px; line-height:1.4; }
+.resource__number-group { display:flex; flex-wrap:wrap; gap:12px; }
+.resource__number-group label { display:flex; align-items:center; gap:8px; color:var(--color-text-secondary); font-size:12px; }
+.resource__number-group input[type=number] { width:72px; }
+.firewall-choice { display:flex; align-items:center; gap:8px; min-height:40px; color:var(--wp-ink); }
+.firewall-choice input { width:20px; height:20px; accent-color:var(--color-action); }
+@media (min-width:801px) { .custom-summary { position:sticky; top:88px; } }
+
+.backup-control { display:flex; align-items:center; gap:8px; }
+.backup-control button { width:40px; min-height:40px; border:1px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--color-bg-primary); color:var(--wp-ink); font-size:22px; line-height:1; cursor:pointer; }
+.backup-control button:hover { border-color:var(--color-action); }
+.backup-control button:focus-visible { outline:2px solid var(--color-action); outline-offset:3px; }
+
+/* Give the plan tier the leading position and keep the CE code secondary. */
+.pricing-plan__head h2 { font-size:22px; line-height:1.2; letter-spacing:-.02em; }
+.plan-code { display:inline-block; margin-top:8px; color:var(--color-text-secondary); font-size:12px; font-weight:700; line-height:1.3; }
+.pricing-plan__head p { margin-top:8px; line-height:1.4; }
+
+/* Hero: same gradient, clouds and type scale as the Posta pricing and home heroes. */
+.ce-hero { position:relative; min-height:600px; padding-top:80px; overflow:clip; isolation:isolate; background:linear-gradient(125deg, var(--wp-hero-from) 8%, var(--wp-hero-via) 61%, var(--wp-hero-to)); }
+.ce-hero::after { position:absolute; z-index:-1; inset:38% 0 0; background:linear-gradient(180deg, transparent, var(--wp-hero-veil)); content:''; }
+.ce-hero__cloud { position:absolute; z-index:-1; border-radius:var(--radius-full); background:radial-gradient(circle at 60% 30%, var(--wp-cloud-core), var(--wp-cloud-edge) 42%, transparent 70%); filter:blur(2px); opacity:.72; }
+.ce-hero__cloud--one { width:510px; height:360px; top:70px; right:-105px; }
+.ce-hero__cloud--two { width:300px; height:210px; left:38%; bottom:var(--space-lg); opacity:.48; }
+.ce-hero__content { display:grid; grid-template-columns:minmax(0,.9fr) minmax(500px,1.35fr); gap:var(--space-xl); align-items:center; padding-top:var(--space-xl); padding-bottom:var(--wp-section-pad); }
+.ce-hero__copy { max-width:540px; padding-top:var(--space-md); }
+.ce-hero .eyebrow { margin:0 0 12px; }
+.ce-hero h1 { margin:0; color:var(--wp-ink); font-family:var(--font-heading); font-size:clamp(40px,3.6vw,54px); font-weight:var(--fw-bold); letter-spacing:-2px; line-height:1.04; }
+.ce-hero h1 span { display:block; white-space:nowrap; }
+.ce-hero__blue { color:var(--wp-blue); }
+.ce-hero__green { color:var(--wp-green); }
+.hero-lede { max-width:480px; margin:var(--space-md) 0 20px; color:var(--color-text-secondary); font-size:17px; font-weight:var(--fw-medium); line-height:1.5; }
+.hero-proof { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-sm); margin:0 0 var(--space-lg); padding:0; list-style:none; }
+.hero-proof li { display:flex; align-items:center; gap:var(--space-sm); color:var(--wp-ink); font-size:var(--fs-caption); line-height:1.2; }
+.hero-proof li > span { display:grid; flex:0 0 36px; width:36px; height:36px; place-items:center; border-radius:var(--radius-lg); color:var(--wp-tone-sky); background:color-mix(in srgb, var(--wp-tone-sky) var(--wp-tone-fill), transparent); }
+.hero-proof li:nth-child(2) > span { color:var(--wp-tone-teal); background:color-mix(in srgb, var(--wp-tone-teal) var(--wp-tone-fill), transparent); }
+.hero-proof li:nth-child(3) > span { color:var(--wp-tone-green); background:color-mix(in srgb, var(--wp-tone-green) var(--wp-tone-fill), transparent); }
+.ce-hero__actions { display:flex; flex-wrap:wrap; gap:var(--space-md); }
+.hero-primary,.hero-secondary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:var(--space-sm); padding:0 28px; border-radius:var(--radius-md); font:inherit; font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); cursor:pointer; }
+.hero-primary { border:0; color:var(--primary-foreground); background:var(--color-action); box-shadow:0 8px 20px color-mix(in srgb, var(--color-brand-green) 25%, transparent); transition:transform var(--duration-base) var(--ease-out),background var(--duration-fast) var(--ease-in-out); }
+.hero-primary:hover { background:var(--color-action-hover); transform:translateY(-2px); }
+.hero-secondary { border:1.5px solid var(--color-brand-green); color:var(--ce-green-text); background:transparent; }
+.hero-secondary:hover { color:var(--primary-foreground); background:var(--color-action); }
+.hero-primary:focus-visible,.hero-secondary:focus-visible { outline:2px solid var(--color-action); outline-offset:3px; }
+
+/* Visual: a private tenant behind a firewall, isolated from the public internet. */
+.ce-hero__visual { position:relative; min-width:0; padding:var(--space-md) 42px 54px var(--space-xs); }
+.ce-console { position:relative; overflow:clip; border:8px solid var(--wp-console-frame); border-radius:var(--radius-2xl); background:var(--wp-console-chrome); box-shadow:var(--wp-console-shadow); transform:perspective(1400px) rotateY(-3deg) rotateX(1deg); }
+.ce-console__chrome { display:flex; height:40px; align-items:center; gap:var(--space-sm); padding:0 var(--space-md); background:var(--wp-console-chrome); }
+.ce-console__chrome > span { width:8px; height:8px; border-radius:50%; background:var(--wp-console-dot); }
+.ce-console__chrome p { display:flex; align-items:center; gap:7px; margin:0 0 0 var(--space-sm); color:var(--color-text-primary); font-size:var(--fs-caption); font-weight:var(--fw-bold); }
+.ce-console__chrome img { width:18px; height:21px; object-fit:contain; }
+.ce-console__chrome em { color:var(--color-text-muted); font-style:normal; font-weight:var(--fw-medium); }
+
+.ce-phone { position:absolute; z-index:2; left:-18px; bottom:2px; width:112px; height:218px; overflow:hidden; padding:7px; border:5px solid var(--wp-console-frame); border-radius:21px; color:var(--wp-ink); background:var(--color-bg-primary); box-shadow:var(--shadow-xl); transform:rotate(-3deg); }
+.ce-phone::before { position:absolute; top:3px; left:50%; width:34px; height:5px; border-radius:999px; background:var(--wp-console-frame); content:''; transform:translateX(-50%); }
+.ce-phone__status { display:flex; height:14px; align-items:center; justify-content:flex-end; gap:2px; color:var(--color-text-muted); font-size:5px; }
+.ce-phone__status span { margin-right:auto; font-weight:700; }
+.ce-phone__status b { width:4px; height:4px; border-radius:50%; background:var(--color-text-muted); }
+.ce-phone__brand { display:flex; align-items:center; padding:5px 2px 7px; border-bottom:1px solid var(--wp-panel-line); }
+.ce-phone__brand img { width:13px; height:15px; object-fit:contain; }
+.ce-phone__body { display:grid; justify-items:center; padding:9px 3px 3px; text-align:center; }
+.ce-phone__body > small { color:var(--color-text-muted); font-size:5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.ce-phone__title { margin:2px 0 0; font-family:var(--font-body); font-size:9px; }
+.ce-phone__shield { display:grid; width:44px; height:44px; place-items:center; margin:9px 0; border-radius:50%; color:var(--wp-green); background:color-mix(in srgb, var(--wp-green) 12%, transparent); box-shadow:0 0 0 6px color-mix(in srgb, var(--wp-green) 6%, transparent); font-size:18px; }
+.ce-phone__body ul { display:grid; gap:4px; width:100%; margin:0; }
+.ce-phone__body li { display:flex; align-items:center; gap:4px; padding:4px 5px; border:1px solid var(--wp-panel-line); border-radius:5px; color:var(--wp-body-strong); font-size:6px; line-height:1; }
+.ce-phone__body li b { width:4px; height:4px; border-radius:50%; background:var(--wp-green); }
+
+/* The Remotion loop fills the console body; its own pause control stays in the corner. */
+.ce-loop { aspect-ratio:16 / 10; border:0; border-radius:0; background:var(--color-bg-primary); }
+
+@media (max-width:1199px) { .ce-hero__content { grid-template-columns:minmax(330px,.83fr) 1.17fr; } }
+@media (max-width:1023px) {
+  .ce-hero { min-height:unset; padding-top:72px; }
+  .ce-hero__content { grid-template-columns:1fr; }
+  .ce-hero__copy { max-width:620px; }
+  .ce-hero__visual { width:100%; max-width:740px; margin-inline:auto; padding-top:var(--space-sm); }
+}
+@media (max-width:639px) {
+  .ce-hero__content { padding:var(--space-lg) 20px 56px; }
+  .ce-hero__copy { padding-top:0; }
+  .ce-hero h1 { font-size:clamp(36px,10.4vw,46px); letter-spacing:-1.4px; line-height:1.04; }
+  .ce-hero h1 span { white-space:normal; }
+  .hero-lede { margin:14px 0 22px; font-size:var(--fs-body); line-height:1.55; }
+  .hero-proof { grid-template-columns:1fr; gap:14px; margin-bottom:var(--space-xl); }
+  .ce-hero__actions { display:grid; grid-template-columns:1fr; gap:12px; }
+  .hero-primary,.hero-secondary { width:100%; }
+  .ce-hero__visual { margin-top:var(--space-xl); padding:0 18px 46px 0; }
+  .ce-console { aspect-ratio:auto; border-width:5px; border-radius:var(--radius-xl); transform:none; }
+  .ce-console__chrome { height:32px; padding-inline:12px; }
+  .ce-phone { display:none; }
+  .ce-hero__visual { padding:0; }
+}
+@media (prefers-reduced-motion:reduce) { .ce-console { transform:none; } .hero-primary { transition:none; } }
+.plans-heading > div:first-child { flex:1 1 auto; min-width:0; }
+.review-note span { text-wrap:pretty; }
+
+/* Same notice inside the plan summary: full width of the panel. */
+.review-note.custom-note { display:flex; max-width:none; margin:16px 0 0; color:var(--wp-ink); font-size:13.5px; }
+
+/* Desktop: more air between the copy and the visual; the visual sits flush with the container's right edge. */
+@media (min-width:1024px) {
+  .ce-hero__content { column-gap:clamp(56px, 6vw, 104px); }
+  .ce-hero__visual { padding-right:0; padding-left:var(--space-lg); }
+}
