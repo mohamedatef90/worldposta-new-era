@@ -13,12 +13,13 @@ interface BackLink {
 const BACK_LINKS: Record<string, BackLink> = {
   posta: { label: 'Back to Posta Mail', path: '/posta', fragment: 'mobile-app' },
   drive: { label: 'Back to Posta Drive', path: '/drive', fragment: 'drive-mobile-app' },
+  link: { label: 'Back to Posta Link', path: '/link', fragment: 'link-mobile-app' },
 };
 
 /**
  * Mobile Apps page: every WorldPosta mobile app in one place.
  * Placeholder until the content is ready; linked from "Show all apps" on
- * /posta (?from=posta) and /drive (?from=drive).
+ * /posta (?from=posta), /drive (?from=drive) and /link (?from=link).
  */
 @Component({
   imports: [RouterLink, SiteHeaderComponent, SiteFooterComponent],

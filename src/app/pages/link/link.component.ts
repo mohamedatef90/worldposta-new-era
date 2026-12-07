@@ -11,8 +11,9 @@ import { LkTrialVisualComponent } from './visuals/lk-trial-visual.component';
 import { LkDemoVisualComponent } from './visuals/lk-demo-visual.component';
 import { LkFinalVisualComponent } from './visuals/lk-final-visual.component';
 import { PageJumpNavComponent } from '@/shared/page-jump-nav/page-jump-nav.component';
+import { LinkMobileApp } from './mobile-app/link-mobile-app.component';
 @Component({
-  imports: [NgOptimizedImage, LkDemoVisualComponent, LkFinalVisualComponent, LkTrialVisualComponent, LkWorkflowVisualComponent, LkBenefitsVisualComponent, LkHeroVisualComponent, PageJumpNavComponent, SiteFooterComponent, SiteHeaderComponent, MainNavLinksComponent],
+  imports: [LinkMobileApp, NgOptimizedImage, LkDemoVisualComponent, LkFinalVisualComponent, LkTrialVisualComponent, LkWorkflowVisualComponent, LkBenefitsVisualComponent, LkHeroVisualComponent, PageJumpNavComponent, SiteFooterComponent, SiteHeaderComponent, MainNavLinksComponent],
   templateUrl: './link.component.html',
   styleUrl: './link.component.css',
 })

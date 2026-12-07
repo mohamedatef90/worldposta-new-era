@@ -1,0 +1,63 @@
+<section class="link-mobile" id="link-mobile-app" aria-labelledby="link-mobile-title">
+  <div class="link-mobile__layout">
+    <div class="link-mobile__copy">
+      <p class="link-eyebrow"><span aria-hidden="true"></span>POSTA LINK MOBILE APP</p>
+      <p class="link-mobile__new"><span>New</span> Now on iPhone</p>
+      <h2 id="link-mobile-title">Your team chat, <span>in your pocket.</span></h2>
+      <p class="link-mobile__lead">Chat one to one, in groups and in channels. Send photos, files and voice notes, and react, reply and pin, wherever you are.</p>
+      <div class="link-mobile__stores">
+        <a class="store-btn" [href]="appStoreUrl" target="_blank" rel="noopener">
+          <fa-icon [icon]="icons.apple" aria-hidden="true" />
+          <span>Download on the<strong>App Store</strong></span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="store-btn store-btn--soon" role="link" aria-disabled="true">
+          <fa-icon [icon]="icons.googlePlay" aria-hidden="true" />
+          <span>Coming soon to<strong>Google Play</strong></span>
+          <em class="store-btn__soon">Soon</em>
+        </span>
+      </div>
+      <a class="link-mobile__all" href="/mobile-apps?from=link">Show all apps</a>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="pocket">
+        <div class="phone">
+          <div class="screen">
+            <div class="status"><b>9:41</b><i></i></div>
+
+            <div class="head">
+              <span class="head__back"><fa-icon [icon]="icons.back" /></span>
+              <span class="av av--online">JS</span>
+              <span class="head__who"><b>Jane Smith</b><small [class.typing-label]="typing()">{{ typing() ? 'typing…' : 'Active · #1002' }}</small></span>
+              <span class="head__actions"><fa-icon [icon]="icons.call" /><fa-icon [icon]="icons.video" /></span>
+            </div>
+
+            <div class="msgs">
+              @for (msg of messages(); track msg.id) {
+                <div class="msg msg--{{ msg.from }}" [class.msg--new]="msg.id === freshId()">
+                  @if (msg.from === 'jane') {
+                    <small>Jane Smith · {{ msg.time }}</small>
+                  }
+                  {{ msg.text }}
+                  @if (msg.reaction) {
+                    <span class="msg__reaction">{{ msg.reaction }}</span>
+                  }
+                </div>
+              }
+              @if (typing()) {
+                <div class="typing"><i></i><i></i><i></i></div>
+              }
+            </div>
+
+            <div class="compose">
+              <fa-icon [icon]="icons.attach" />
+              <span>Message</span>
+              <fa-icon [icon]="icons.mic" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
