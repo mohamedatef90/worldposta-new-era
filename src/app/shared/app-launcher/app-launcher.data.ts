@@ -16,8 +16,11 @@ export interface LauncherApp {
   /** Intrinsic size of `logo`; the launcher exports are 96 × 96. */
   readonly logoWidth?: number;
   readonly logoHeight?: number;
-  /** Absolute URL for another WorldPosta app, or a route on this site. */
-  readonly href: string;
+  /**
+   * Absolute URL for another WorldPosta app, or a route on this site.
+   * Omitted while an app has no public address yet: the tile shows but is not a link.
+   */
+  readonly href?: string;
 }
 
 export interface LauncherLink {
@@ -43,6 +46,7 @@ export const LAUNCHER_WORKSPACE: readonly LauncherApp[] = [
   { name: 'Posta Office', description: 'Documents, sheets and slides', logo: `${ASSETS}/posta-office.webp`, href: 'https://drive.worldposta.com/drive/my' },
   { name: 'Posta Note', description: 'Notes', logo: `${ASSETS}/posta-note.webp`, href: 'https://drive.worldposta.com/home' },
   { name: 'Posta Form', description: 'Online forms', logo: `${ASSETS}/posta-form.webp`, href: 'https://forms.worldposta.com' },
+  { name: 'Posta Studio', description: 'Posta Workspace app', logo: `${ASSETS}/posta-studio.webp` },
 ];
 
 export const LAUNCHER_LINKS: readonly LauncherLink[] = [

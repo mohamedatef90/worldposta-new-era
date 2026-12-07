@@ -74,9 +74,13 @@
       <ng-container *ngTemplateOutlet="tileBody" />
       <span class="sr-only">&nbsp;(opens in a new tab)</span>
     </a>
-  } @else {
+  } @else if (app.href) {
     <a class="app" [routerLink]="app.href" (click)="close()">
       <ng-container *ngTemplateOutlet="tileBody" />
     </a>
+  } @else {
+    <div class="app app--static">
+      <ng-container *ngTemplateOutlet="tileBody" />
+    </div>
   }
 </ng-template>
