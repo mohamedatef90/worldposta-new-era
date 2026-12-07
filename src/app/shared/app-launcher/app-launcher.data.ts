@@ -46,7 +46,7 @@ export const LAUNCHER_WORKSPACE: readonly LauncherApp[] = [
   { name: 'Posta Office', description: 'Documents, sheets and slides', logo: `${ASSETS}/posta-office.webp`, href: 'https://drive.worldposta.com/drive/my' },
   { name: 'Posta Note', description: 'Notes', logo: `${ASSETS}/posta-note.webp`, href: 'https://drive.worldposta.com/home' },
   { name: 'Posta Form', description: 'Online forms', logo: `${ASSETS}/posta-form.webp`, href: 'https://forms.worldposta.com' },
-  { name: 'Posta Studio', description: 'Posta Workspace app', logo: `${ASSETS}/posta-studio.webp` },
+  { name: 'Posta Studio', description: 'Photo and logo design', logo: `${ASSETS}/posta-studio.webp`, href: 'https://drive.worldposta.com/photo/new' },
 ];
 
 export const LAUNCHER_LINKS: readonly LauncherLink[] = [
