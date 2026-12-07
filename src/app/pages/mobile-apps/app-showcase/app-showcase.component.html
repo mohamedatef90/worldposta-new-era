@@ -1,0 +1,150 @@
+<div class="showcase">
+  <!-- ===== Phone with the iPhone / Android switch ===== -->
+  <div class="stage">
+    <div class="os-switch" role="group" [attr.aria-label]="'Choose your phone for ' + app().name">
+      <button type="button" [attr.aria-pressed]="platform() === 'ios'" (click)="setPlatform('ios')"><fa-icon [icon]="icons.apple" aria-hidden="true" />iPhone</button>
+      <button type="button" [attr.aria-pressed]="platform() === 'android'" (click)="setPlatform('android')"><fa-icon [icon]="icons.android" aria-hidden="true" />Android</button>
+    </div>
+
+    <div class="devices">
+      <!-- iPhone -->
+      <div class="device device--ios" [class.device--off]="platform() !== 'ios'" [attr.aria-hidden]="platform() !== 'ios'">
+        <div class="screen">
+          <div class="ios-home">
+            <p class="ios-home__clock">9:41</p>
+            <p class="ios-home__date">{{ homeDate }}</p>
+            <div class="ios-home__widget"><b>Up next</b><span>Client presentation · 11:00</span></div>
+            <div class="ios-home__dock">
+              @for (a of apps; track a.id) {
+                @if (a.id === app().id) {
+                  <button type="button" class="app-icon" (click)="openApp()" [attr.aria-label]="'Open ' + a.name" [attr.tabindex]="platform() === 'ios' && !appOpen() ? 0 : -1">
+                    <img [ngSrc]="a.icon" alt="" width="160" height="160" />{{ a.short }}
+                  </button>
+                } @else {
+                  <span class="app-icon app-icon--idle" aria-hidden="true"><img [ngSrc]="a.icon" alt="" width="160" height="160" />{{ a.short }}</span>
+                }
+              }
+            </div>
+          </div>
+          <div class="open open--ios" [class.open--on]="appOpen() && platform() === 'ios'" [style.transform-origin]="iconSpot() + '% 88%'">
+            <img [ngSrc]="app().screen" alt="" width="540" height="1174" />
+          </div>
+          <button type="button" class="home-bar" (click)="goHome()" aria-label="Go to the home screen" [attr.tabindex]="platform() === 'ios' && appOpen() ? 0 : -1"></button>
+        </div>
+      </div>
+
+      <!-- Android -->
+      <div class="device device--android" [class.device--off]="platform() !== 'android'" [attr.aria-hidden]="platform() !== 'android'">
+        <div class="screen">
+          <div class="and-home">
+            <div class="and-status"><span>9:41</span><span class="and-status__icons" aria-hidden="true"></span></div>
+            <div class="and-home__glance"><b>{{ homeDateShort }}</b><small>Client presentation · 11:00</small></div>
+            <div class="and-home__apps">
+              @for (a of apps; track a.id) {
+                @if (a.id === app().id) {
+                  <button type="button" class="app-icon app-icon--round" [class.app-icon--soon]="!a.googlePlay" (click)="openApp()" [attr.aria-label]="'Open ' + a.name + (a.googlePlay ? '' : ' (coming soon to Android)')" [attr.tabindex]="platform() === 'android' && !appOpen() ? 0 : -1">
+                    <img [ngSrc]="a.icon" alt="" width="160" height="160" />
+                    @if (!a.googlePlay) {
+                      <span class="app-icon__soon">Soon</span>
+                    }
+                    {{ a.short }}
+                  </button>
+                } @else {
+                  <span class="app-icon app-icon--round app-icon--idle" [class.app-icon--soon]="!a.googlePlay" aria-hidden="true">
+                    <img [ngSrc]="a.icon" alt="" width="160" height="160" />
+                    @if (!a.googlePlay) {
+                      <span class="app-icon__soon">Soon</span>
+                    }
+                    {{ a.short }}
+                  </span>
+                }
+              }
+            </div>
+            <div class="and-home__search"><fa-icon [icon]="icons.search" aria-hidden="true" /> Search</div>
+            <span class="and-home__gesture"></span>
+          </div>
+          <div class="open open--android" [class.open--on]="appOpen() && platform() === 'android'" [style.transform-origin]="iconSpot() + '% 78%'">
+            @if (comingSoonOnPhone()) {
+              <div class="soon-screen">
+                <img [ngSrc]="app().icon" alt="" width="160" height="160" />
+                <b>{{ app().name }}</b>
+                <small>Coming soon to Android</small>
+                <em>Available now on iPhone</em>
+              </div>
+            } @else {
+              <div class="and-status and-status--light"><span>9:41</span><span class="and-status__icons" aria-hidden="true"></span></div>
+              <img class="open__shifted" [ngSrc]="app().screen" alt="" width="540" height="1174" />
+            }
+          </div>
+          <button type="button" class="home-bar" (click)="goHome()" aria-label="Go to the home screen" [attr.tabindex]="platform() === 'android' && appOpen() ? 0 : -1"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Flip card ===== -->
+  <div class="details">
+    <p class="label"><span aria-hidden="true"></span>{{ app().name }}</p>
+    <div class="card" [class.card--flipped]="flipped()">
+      <div class="card__inner">
+        <article class="card__face" [attr.aria-hidden]="flipped()">
+          <div class="card__head">
+            <img class="card__icon" [ngSrc]="app().icon" alt="" width="160" height="160" />
+            <div><h2>{{ app().name }}</h2><small>Free</small></div>
+          </div>
+          <div class="platforms">
+            <span class="platforms__on"><fa-icon [icon]="icons.check" aria-hidden="true" />iPhone</span>
+            <span [class.platforms__on]="!!app().googlePlay"><fa-icon [icon]="app().googlePlay ? icons.check : icons.soon" aria-hidden="true" />Android{{ app().googlePlay ? '' : ' · soon' }}</span>
+          </div>
+          <p class="card__text">{{ app().description }}</p>
+          <ul class="features">
+            @for (f of app().features; track f) {
+              <li>{{ f }}</li>
+            }
+          </ul>
+          <div class="card__actions">
+            <a class="store-btn" [href]="app().appStore.url" target="_blank" rel="noopener">
+              <fa-icon [icon]="icons.apple" aria-hidden="true" /><span>Download on the<strong>App Store</strong></span><span class="sr-only">(opens in a new tab)</span>
+            </a>
+            @if (app().googlePlay; as play) {
+              <a class="store-btn" [href]="play.url" target="_blank" rel="noopener">
+                <fa-icon [icon]="icons.googlePlay" aria-hidden="true" /><span>Get it on<strong>Google Play</strong></span><span class="sr-only">(opens in a new tab)</span>
+              </a>
+            } @else {
+              <span class="store-btn store-btn--soon" role="link" aria-disabled="true">
+                <fa-icon [icon]="icons.googlePlay" aria-hidden="true" /><span>Coming soon to<strong>Google Play</strong></span><em>Soon</em>
+              </span>
+            }
+            <button type="button" class="flip-btn" (click)="toggleFlip()" [attr.aria-label]="'Show the QR codes for ' + app().name"><fa-icon [icon]="icons.qr" aria-hidden="true" />Scan QR</button>
+          </div>
+          <a class="more" [href]="app().page">Learn more about {{ app().name }} <fa-icon [icon]="icons.more" aria-hidden="true" /></a>
+        </article>
+
+        <article class="card__face card__face--back" [attr.aria-hidden]="!flipped()">
+          <img class="card__icon" [ngSrc]="app().icon" alt="" width="160" height="160" />
+          <h2>{{ app().name }}</h2>
+          <p>Scan with your phone camera to download {{ app().name }}.</p>
+          <div class="qrs">
+            <figure class="qrs__item">
+              <span class="qr" role="img" [attr.aria-label]="'QR code for ' + app().name + ' on the App Store'">
+                <svg [attr.viewBox]="'0 0 ' + app().appStore.qr.size + ' ' + app().appStore.qr.size" shape-rendering="crispEdges" aria-hidden="true"><path [attr.d]="app().appStore.qr.path" /></svg>
+              </span>
+              <figcaption><fa-icon [icon]="icons.apple" aria-hidden="true" />App Store</figcaption>
+            </figure>
+            <figure class="qrs__item">
+              @if (app().googlePlay; as play) {
+                <span class="qr" role="img" [attr.aria-label]="'QR code for ' + app().name + ' on Google Play'">
+                  <svg [attr.viewBox]="'0 0 ' + play.qr.size + ' ' + play.qr.size" shape-rendering="crispEdges" aria-hidden="true"><path [attr.d]="play.qr.path" /></svg>
+                </span>
+              } @else {
+                <span class="qr qr--soon"><fa-icon [icon]="icons.soon" aria-hidden="true" />Coming soon</span>
+              }
+              <figcaption><fa-icon [icon]="icons.googlePlay" aria-hidden="true" />Google Play</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="flip-btn" (click)="toggleFlip()"><fa-icon [icon]="icons.flipBack" aria-hidden="true" />Back</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>

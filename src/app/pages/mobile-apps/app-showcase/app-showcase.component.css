@@ -1,0 +1,160 @@
+:host { display:block; }
+*, *::before, *::after { box-sizing:border-box; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0, 0, 0, 0); white-space:nowrap; border:0; }
+
+/* ---------- Section: phone beside its flip card; flips sides with [reverse] ---------- */
+.showcase { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(24px, 4vw, 56px); align-items:center; }
+/* Line up with the hero: the first column starts at its left edge, the second ends at its right edge */
+.stage { justify-self:start; width:min(100%, 330px); }
+.details { justify-self:end; width:100%; max-width:520px; }
+:host([data-reverse='true']) .stage { justify-self:end; }
+:host([data-reverse='true']) .details { justify-self:start; }
+:host([data-reverse='true']) .showcase { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }
+:host([data-reverse='true']) .stage { order:2; }
+.label { display:flex; align-items:center; gap:12px; margin:0 0 16px; color:var(--wp-green-ink); font-size:13px; font-weight:var(--fw-bold); letter-spacing:.06em; text-transform:uppercase; }
+.label span { width:36px; height:2px; background:var(--color-action); }
+
+/* ---------- Phone + switch ---------- */
+.stage { position:relative; display:grid; justify-items:center; gap:22px; }
+.stage::before { content:''; position:absolute; top:55%; left:50%; width:min(100%, 520px); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--wp-green) 22%, transparent), transparent 62%); pointer-events:none; }
+.os-switch { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; padding:4px; border:1px solid var(--color-border); border-radius:999px; background:var(--color-bg-secondary); }
+.os-switch button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:120px; min-height:42px; border:0; border-radius:999px; background:transparent; color:var(--color-text-secondary); font:var(--fw-semibold) 14px var(--font-body); cursor:pointer; transition:background .3s ease, color .3s ease; }
+.os-switch button[aria-pressed='true'] { background:var(--color-bg-primary); color:var(--color-text-primary); box-shadow:0 2px 8px rgba(0, 0, 0, .3); }
+.os-switch button:focus-visible { outline:3px solid var(--wp-blue); outline-offset:2px; }
+
+.devices { position:relative; display:grid; width:clamp(190px, 74%, 244px); perspective:1400px; }
+.device { container-type:inline-size; grid-area:1 / 1; position:relative; transition:opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.device--off { opacity:0; transform:rotateY(70deg) scale(.92); pointer-events:none; }
+.device .screen { position:relative; width:100%; height:100%; overflow:hidden; font-size:4.1cqw; line-height:1.25; }
+/* The devices stay dark and the app screens light in both site themes, like real phones. */
+.device--ios { aspect-ratio:9 / 19.5; padding:1.6%; border-radius:16% / 7.4%; background:#0b0e12; box-shadow:0 0 0 1.5px #3b4654, 0 30px 70px -20px rgba(0, 0, 0, .55); }
+.device--ios::after { content:''; position:absolute; z-index:9; top:3.6%; left:50%; width:30%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:#000; }
+.device--ios .screen { border-radius:13.5% / 6.2%; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.device--android { aspect-ratio:9 / 20; padding:1.6%; border-radius:11% / 5%; background:linear-gradient(160deg, #2a2f36, #14181d); box-shadow:0 0 0 1.5px #454d57, 0 30px 70px -20px rgba(0, 0, 0, .55); }
+.device--android::after { content:''; position:absolute; z-index:9; top:3%; left:50%; width:4.6%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:#000; box-shadow:0 0 0 2px #1a1d21; }
+.device--android::before { content:''; position:absolute; right:-1.6%; top:22%; width:1.4%; height:14%; border-radius:0 4px 4px 0; background:#3a4048; }
+.device--android .screen { border-radius:8.6% / 3.9%; font-family:Roboto, 'Segoe UI', sans-serif; }
+
+/* iOS home screen */
+.ios-home { position:absolute; inset:0; display:flex; flex-direction:column; color:#fff; background:radial-gradient(120% 80% at 20% 0%, #4f8a2f 0, #1f3d2a 40%, #0d1a17 80%); }
+.ios-home p { margin:0; color:#fff; }
+.ios-home__clock { margin-top:22%!important; text-align:center; font:600 3.5em / 1 -apple-system, 'Segoe UI', sans-serif; letter-spacing:-.02em; }
+.ios-home__date { margin-top:.3em!important; text-align:center; font-size:.85em; opacity:.85; }
+.ios-home__widget { margin:9% 7% 0; padding:.8em 1em; border-radius:1.2em; background:rgba(255, 255, 255, .14); font-size:.85em; }
+.ios-home__widget b { display:block; font-size:.8em; letter-spacing:.04em; opacity:.8; text-transform:uppercase; }
+.ios-home__dock { display:grid; grid-template-columns:repeat(3, 1fr); gap:.4em; margin:auto 5% 6%; padding:.9em .6em; border-radius:1.6em; background:rgba(255, 255, 255, .16); }
+.home-bar { position:absolute; z-index:8; left:32%; right:32%; bottom:1%; height:1.4em; padding:0; border:0; background:none; cursor:pointer; }
+.home-bar::after { content:''; position:absolute; left:6%; right:6%; top:50%; height:.32em; transform:translateY(-50%); border-radius:9em; background:rgba(255, 255, 255, .75); }
+.open--on ~ .home-bar::after { background:rgba(15, 23, 42, .45); }
+.home-bar:focus-visible { outline:2px solid var(--wp-blue); outline-offset:2px; border-radius:9em; }
+
+/* Android home screen */
+.and-home { position:absolute; inset:0; display:flex; flex-direction:column; color:#fff; background:radial-gradient(130% 90% at 80% 0%, #2f6f5a 0, #18352c 45%, #0b1714 85%); }
+.and-status { display:flex; justify-content:space-between; padding:1.1em 1.4em 0; font-size:.8em; font-weight:500; }
+.and-status__icons { width:3.2em; height:.7em; border-radius:.2em; background:linear-gradient(90deg, currentColor 0 30%, transparent 30% 40%, currentColor 40% 65%, transparent 65% 75%, currentColor 75%); opacity:.9; }
+.and-status--light { position:absolute; z-index:2; left:0; right:0; top:0; padding-bottom:.4em; background:#fff; color:#1d232b; }
+.and-home__glance { margin:14% 7% 0; }
+.and-home__glance b { display:block; font:400 1.55em / 1.15 Roboto, sans-serif; }
+.and-home__glance small { display:block; margin-top:.35em; font-size:.85em; opacity:.85; }
+.and-home__apps { display:grid; grid-template-columns:repeat(3, 1fr); gap:.4em; margin:auto 6% 0; }
+.and-home__search { display:flex; align-items:center; gap:.6em; margin:6% 6% 0; padding:.85em 1.1em; border-radius:9em; background:rgba(255, 255, 255, .88); color:#3c4043; font-size:.85em; }
+.and-home__gesture { display:block; width:24%; height:.32em; margin:6% auto 3%; border-radius:9em; background:rgba(255, 255, 255, .75); }
+
+/* App icons on the home screens */
+.app-icon { position:relative; display:grid; justify-items:center; gap:.35em; padding:0; border:0; background:none; color:#fff; font:inherit; font-size:.76em; cursor:pointer; }
+.app-icon img { width:3.8em; height:3.8em; border-radius:.95em; box-shadow:0 .3em .8em rgba(0, 0, 0, .3); transition:transform .2s ease; }
+.app-icon--round img { border-radius:50%; background:#fff; padding:.2em; }
+.app-icon:hover img { transform:scale(1.08); }
+.app-icon:focus-visible { outline:none; }
+.app-icon:focus-visible img, .app-icon--on img { box-shadow:0 0 0 .2em rgba(255, 255, 255, .9), 0 .3em .8em rgba(0, 0, 0, .3); }
+.app-icon--soon img { opacity:.55; filter:grayscale(.4); }
+.app-icon__soon { position:absolute; top:-.5em; right:-.1em; padding:.15em .45em; border-radius:9em; background:var(--wp-green); color:#0f1318; font:700 .62em / 1.2 var(--font-heading); text-transform:uppercase; }
+
+/* The app opening from its icon */
+.open { position:absolute; z-index:5; inset:0; overflow:hidden; background:#fff; opacity:0; transform:scale(.14); border-radius:30%; pointer-events:none; transition:transform .5s cubic-bezier(.2, .8, .2, 1), opacity .35s ease, border-radius .5s ease; }
+.open--on { opacity:1; transform:none; border-radius:0; }
+.open img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:top; }
+.open img.open__shifted { top:-5%; height:105%; }
+.soon-screen { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6em; padding:0 12%; background:#f6f7f6; color:#1d232b; text-align:center; }
+.soon-screen img { position:static; width:5em; height:5em; border-radius:1.2em; box-shadow:0 .4em 1em rgba(0, 0, 0, .15); }
+.soon-screen b { font-size:1.15em; }
+.soon-screen small { color:#6b7280; font-size:.82em; }
+.soon-screen em { margin-top:.4em; padding:.35em .9em; border-radius:9em; background:#e5f3dc; color:#3b6e22; font-size:.78em; font-style:normal; font-weight:600; }
+
+/* ---------- Flip card ---------- */
+.card { perspective:1400px; width:100%; max-width:520px; }
+.card__inner { position:relative; display:grid; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.2, .8, .2, 1); }
+.card--flipped .card__inner { transform:rotateY(180deg); }
+.card__face { --ds-gradient:linear-gradient(var(--color-action), var(--color-action)); grid-area:1 / 1; position:relative; display:flex; flex-direction:column; padding:22px; overflow:hidden; border:1.5px solid transparent; border-radius:var(--radius-lg, 12px); background:linear-gradient(var(--color-bg-secondary), var(--color-bg-secondary)) padding-box, var(--ds-gradient) border-box; box-shadow:var(--shadow-md); backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:box-shadow .2s ease, transform .2s ease; }
+.card__face--back::before { content:''; position:absolute; inset:0 0 auto; height:6px; background:var(--ds-gradient); }
+.card:not(.card--flipped) .card__face:hover { box-shadow:var(--shadow-xl); transform:translateY(-2px); }
+.card__face--back { align-items:center; justify-content:center; text-align:center; transform:rotateY(180deg); }
+.card__head { display:flex; align-items:center; gap:14px; margin:-22px -22px 18px; padding:18px 22px; background:var(--ds-gradient); }
+.card .card__head h2 { color:#fff; }
+.card__icon { width:52px; height:52px; border-radius:13px; background:#fff; box-shadow:0 6px 16px rgba(0, 0, 0, .25); }
+.card h2 { margin:0; color:var(--color-text-primary); font-family:var(--font-heading); font-size:22px; font-weight:var(--fw-bold); }
+.card__head small { display:inline-block; margin-top:4px; padding:2px 10px; border:1px solid rgba(255, 255, 255, .45); border-radius:999px; background:rgba(255, 255, 255, .18); color:#fff; font-size:12px; font-weight:var(--fw-bold); letter-spacing:.02em; }
+.platforms { display:flex; flex-wrap:wrap; gap:8px; }
+.platforms span { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border:1px solid color-mix(in srgb, var(--wp-tone-amber) 45%, transparent); border-radius:999px; background:color-mix(in srgb, var(--wp-tone-amber) 14%, transparent); color:var(--wp-tone-amber); font-size:12.5px; font-weight:var(--fw-semibold); }
+.platforms .platforms__on { border-color:color-mix(in srgb, var(--color-brand-green) 50%, transparent); background:color-mix(in srgb, var(--color-brand-green) 16%, transparent); color:var(--wp-green-ink); }
+.platforms .platforms__on fa-icon { color:inherit; }
+.card__text { margin:16px 0; color:var(--color-text-primary); font-size:15.5px; line-height:1.6; opacity:.88; }
+.features { display:grid; gap:10px; margin:0 0 20px; padding:14px 16px; border:1px solid transparent; border-radius:var(--radius-md, 8px); background:linear-gradient(var(--color-bg-tertiary), var(--color-bg-tertiary)) padding-box, color-mix(in srgb, var(--color-action) 45%, transparent) border-box; list-style:none; }
+.features li { display:flex; gap:10px; color:var(--color-text-primary); font-size:14.5px; }
+.features li::before { content:''; flex:none; width:18px; height:18px; margin-top:2px; border-radius:50%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center / 12px no-repeat, linear-gradient(var(--color-action), var(--color-action)); }
+.card__actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; }
+.store-btn { position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 12px; border:1px solid #3a4350; border-radius:12px; background:#000; color:#fff; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
+.store-btn fa-icon { font-size:18px; }
+.store-btn > span:not(.sr-only) { display:grid; font-size:9px; line-height:1.15; white-space:nowrap; }
+.store-btn strong { font-family:var(--font-heading); font-size:13.5px; font-weight:var(--fw-semibold); }
+a.store-btn:hover { border-color:var(--wp-green); transform:translateY(-2px); }
+a.store-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px; }
+.store-btn--soon { border-style:dashed; border-color:var(--wp-panel-line); background:var(--wp-panel); color:var(--color-text-muted); cursor:not-allowed; }
+.store-btn--soon strong { color:var(--wp-body); }
+.store-btn--soon em { position:absolute; top:-9px; right:-8px; padding:4px 7px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); font:var(--fw-bold) 10px / 1 var(--font-heading); font-style:normal; letter-spacing:.04em; text-transform:uppercase; }
+.flip-btn { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1.5px solid var(--color-brand-green); border-radius:var(--radius-md, 8px); background:transparent; color:var(--wp-green-ink); font:var(--fw-semibold) 13px var(--font-body); cursor:pointer; transition:background .2s ease, color .2s ease; }
+.flip-btn:hover { background:linear-gradient(var(--color-action), var(--color-action)); border-color:transparent; color:#fff; }
+.flip-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:2px; }
+.more { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:10px; color:var(--color-brand-green); font-size:15px; font-weight:var(--fw-semibold); text-decoration:none; }
+.more:hover { text-decoration:underline; text-underline-offset:4px; }
+.qrs { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:2px 0 14px; }
+.qrs__item { display:grid; justify-items:center; gap:10px; margin:0; }
+.qrs__item figcaption { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:var(--color-bg-tertiary); color:var(--color-text-primary); font-size:14px; font-weight:var(--fw-semibold); }
+.qr { display:block; width:150px; height:150px; padding:11px; border:2px solid transparent; border-radius:14px; background:linear-gradient(#fff, #fff) padding-box, linear-gradient(var(--color-action), var(--color-action)) border-box; color:#0f1318; }
+.qr svg { display:block; width:100%; height:100%; fill:currentColor; }
+.qr--soon { display:grid; place-content:center; justify-items:center; gap:8px; padding:16px; box-shadow:none; border:1px dashed color-mix(in srgb, var(--wp-tone-amber) 55%, transparent); background:color-mix(in srgb, var(--wp-tone-amber) 10%, var(--color-bg-primary)); color:var(--wp-tone-amber); font-size:14px; font-weight:var(--fw-semibold); line-height:1.4; }
+.qr--soon fa-icon { color:inherit; font-size:28px; }
+.card__face--back h2 { margin:10px 0 6px; }
+.card__face--back .card__icon { margin-top:8px; }
+.card__face--back p { margin:0 0 16px; color:var(--color-text-secondary); font-size:14px; }
+.for-os { display:inline-flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--color-text-muted); font-size:13px; }
+
+/* ---------- Light theme: light phones ---------- */
+:host-context([data-theme='light']) .device--ios { background:linear-gradient(160deg, #f4f5f7, #d9dde2); box-shadow:0 0 0 1.5px #c4cad1, 0 30px 60px -24px rgba(15, 23, 42, .28); }
+:host-context([data-theme='light']) .device--android { background:linear-gradient(160deg, #f7f8f9, #dde1e5); box-shadow:0 0 0 1.5px #c4cad1, 0 30px 60px -24px rgba(15, 23, 42, .28); }
+:host-context([data-theme='light']) .device--android::before { background:#c4cad1; }
+:host-context([data-theme='light']) .device--android::after { box-shadow:0 0 0 2px #e5e7eb; }
+:host-context([data-theme='light']) .ios-home { color:#14301f; background:radial-gradient(120% 80% at 20% 0%, #cfe8bd 0, #e8f3df 45%, #f6faf2 85%); }
+:host-context([data-theme='light']) .ios-home p { color:#14301f; }
+:host-context([data-theme='light']) .ios-home__widget, :host-context([data-theme='light']) .ios-home__dock { background:rgba(255, 255, 255, .7); box-shadow:0 2px 10px rgba(15, 23, 42, .06); }
+:host-context([data-theme='light']) .and-home { color:#123528; background:radial-gradient(130% 90% at 80% 0%, #c6e6d8 0, #e4f2ec 45%, #f5faf8 85%); }
+:host-context([data-theme='light']) .and-home__search { background:#fff; box-shadow:0 2px 10px rgba(15, 23, 42, .08); }
+:host-context([data-theme='light']) .app-icon { color:#1d232b; }
+:host-context([data-theme='light']) .app-icon--round img { box-shadow:0 .2em .6em rgba(15, 23, 42, .15); }
+:host-context([data-theme='light']) .home-bar::after, :host-context([data-theme='light']) .and-home__gesture { background:rgba(15, 23, 42, .35); }
+:host-context([data-theme='light']) .stage::before { background:radial-gradient(circle, color-mix(in srgb, var(--wp-green) 16%, transparent), transparent 62%); }
+:host-context([data-theme='light']) .card__face { box-shadow:0 1px 2px rgba(15, 23, 42, .06), 0 12px 28px -18px rgba(15, 23, 42, .22); }
+
+@media (max-width:900px) {
+  .stage, .details, :host([data-reverse='true']) .stage, :host([data-reverse='true']) .details { justify-self:center; }
+  .showcase, :host([data-reverse='true']) .showcase { grid-template-columns:minmax(0, 1fr); }
+  :host([data-reverse='true']) .stage { order:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .card__face, .flip-btn { transition:none; }
+  .device, .open, .card__inner, .store-btn, .app-icon img, .os-switch button { transition:none; }
+}
+
+/* The other Posta apps on the home screen are shown, not clickable, in each section */
+.app-icon--idle { cursor:default; }
+.app-icon--idle:hover img { transform:none; }

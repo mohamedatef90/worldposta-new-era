@@ -1,7 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
+import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
+import { MobileAppShowcase } from './app-showcase/app-showcase.component';
+import { MobileAppsLock } from './hero-lock/hero-lock.component';
+import { POSTA_APPS } from './mobile-apps.data';
 
 interface BackLink {
   readonly label: string;
@@ -17,31 +22,17 @@ const BACK_LINKS: Record<string, BackLink> = {
 };
 
 /**
- * Mobile Apps page: every WorldPosta mobile app in one place.
- * Placeholder until the content is ready; linked from "Show all apps" on
- * /posta (?from=posta), /drive (?from=drive) and /link (?from=link).
+ * Mobile Apps page: Posta Mail, Posta Drive and Posta Link, one section each,
+ * one after another. Reached from "Show all apps" on /posta, /drive and /link.
  */
 @Component({
-  imports: [RouterLink, SiteHeaderComponent, SiteFooterComponent],
-  template: `
-    <app-site-header />
-    <main id="main-content" class="mobile-apps">
-      <div>
-        <h1>Mobile Apps</h1>
-        <p>This page is in preparation.</p>
-        <a [routerLink]="back.path" [fragment]="back.fragment">{{ back.label }}</a>
-      </div>
-    </main>
-    <app-site-footer />
-  `,
-  styles: `
-    .mobile-apps { min-height: 60vh; display: flex; align-items: center; padding: 140px max(24px, 8vw) 80px; color: var(--color-text-primary); }
-    h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin: 0 0 1rem; }
-    p { color: var(--color-text-secondary); margin: 0 0 1.5rem; }
-    a { color: var(--color-brand-green); font-weight: 600; }
-  `,
+  imports: [FaIconComponent, MobileAppShowcase, MobileAppsLock, RouterLink, SiteFooterComponent, SiteHeaderComponent],
+  templateUrl: './mobile-apps.component.html',
+  styleUrl: './mobile-apps.component.css',
 })
 export class MobileApps {
-  private readonly from = inject(ActivatedRoute).snapshot.queryParamMap.get('from') ?? 'posta';
-  protected readonly back = BACK_LINKS[this.from] ?? BACK_LINKS['posta'];
+  private readonly from = inject(ActivatedRoute).snapshot.queryParamMap.get('from');
+  protected readonly back = this.from ? BACK_LINKS[this.from] ?? null : null;
+  protected readonly apps = POSTA_APPS;
+  protected readonly icons = { back: faArrowLeft };
 }
