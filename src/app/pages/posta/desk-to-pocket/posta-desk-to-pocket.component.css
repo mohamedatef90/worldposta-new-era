@@ -1,0 +1,73 @@
+:host { display:block; }
+*, *::before, *::after { box-sizing:border-box; }
+
+.stage { position:relative; display:flex; justify-content:center; padding:24px 0 8px; }
+.stage::before { content:''; position:absolute; top:50%; left:50%; width:min(86%, 440px); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--wp-green) 22%, transparent), transparent 65%); pointer-events:none; }
+
+/* Dashed flight path */
+.trail { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.trail path { fill:none; stroke:color-mix(in srgb, var(--wp-green) 50%, transparent); stroke-width:1.5; stroke-dasharray:4 7; }
+
+/* ---------- The device (stays dark in both themes) ---------- */
+.pocket { position:relative; z-index:1; width:clamp(200px, 40%, 244px); }
+.phone { container-type:inline-size; position:relative; aspect-ratio:9 / 19.5; padding:3.2%; border-radius:16% / 7.4%; background:#0b0e12; box-shadow:0 0 0 1.5px #3b4654, 0 30px 70px -20px rgba(0, 0, 0, .55), 0 0 60px -10px color-mix(in srgb, var(--wp-green) 30%, transparent); }
+.phone::after { content:''; position:absolute; z-index:3; top:3.6%; left:50%; width:30%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:#000; }
+
+.badge { position:absolute; z-index:4; top:-8px; right:-8px; min-width:28px; height:28px; padding:0 8px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); box-shadow:0 0 0 4px var(--color-bg-primary); font:var(--fw-bold) 13px / 28px var(--font-heading); text-align:center; transition:transform .25s ease; }
+.badge--pop { transform:scale(1.25); }
+
+/* ---------- Recreated Posta iOS inbox (light, like the real app) ---------- */
+.screen {
+  position:relative; display:flex; flex-direction:column; width:100%; height:100%; overflow:hidden;
+  border-radius:13.5% / 6.2%; background:#fff; color:#111;
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:4.1cqw; line-height:1.25;
+}
+.status { display:flex; justify-content:space-between; align-items:center; padding:1.15em 1.7em .3em; font-size:1em; }
+.status b { font-weight:600; }
+.status__icons { display:flex; gap:.3em; align-items:center; }
+.status__icons i { width:.9em; height:.6em; border-radius:.15em; background:#111; }
+.status__icons .status__battery { width:1.6em; background:#3aa757; }
+
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:.5em 1em .2em; }
+.pill { display:inline-flex; align-items:center; gap:.45em; padding:.35em .8em; border-radius:99em; background:#f2f4f2; color:#3a8a3f; font-size:.95em; box-shadow:0 1px 3px rgba(0, 0, 0, .08); }
+.pill--round { padding:.45em .55em; color:#111; }
+
+.title { padding:.15em 1em .5em; }
+.title b { display:block; font-size:2.1em; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+.title small { color:#777; font-size:.75em; }
+
+.list { flex:1; margin:0; padding:0 .6em 0 .3em; overflow:hidden; list-style:none; }
+.row { position:relative; display:grid; grid-template-columns:2.2em minmax(0, 1fr); gap:.6em; padding:.55em .4em .55em 1em; border-bottom:1px solid #eef0ee; border-radius:.5em; }
+.row--unread::before { content:''; position:absolute; top:1.35em; left:.25em; width:.45em; height:.45em; border-radius:50%; background:#3aa757; }
+.row__avatar { display:grid; place-items:center; width:2.2em; height:2.2em; margin-top:.15em; border-radius:50%; color:#fff; font-size:.95em; font-weight:700; }
+.row__body { display:grid; min-width:0; }
+.row__top { display:flex; justify-content:space-between; gap:.4em; }
+.row__top b { overflow:hidden; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+.row__top time { flex:none; color:#888; font-size:.8em; }
+.row__top time fa-icon { font-size:.8em; }
+.row__subject, .row__preview { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.row__subject { font-size:.92em; }
+.row__preview { color:#888; font-size:.85em; }
+
+/* The new mail slides in at the top and pushes the rest down */
+.row--new { animation:row-in .7s cubic-bezier(.2, .9, .3, 1) both, row-glow 2.4s ease-out .2s both; }
+@keyframes row-in {
+  from { max-height:0; padding-block:0; opacity:0; transform:translateY(-60%) scale(.96); }
+  to   { max-height:6em; opacity:1; transform:none; }
+}
+@keyframes row-glow {
+  from { background:color-mix(in srgb, #3aa757 22%, #fff); }
+  to   { background:transparent; }
+}
+
+.dock { position:absolute; left:.8em; right:.8em; bottom:1.4em; display:flex; gap:.6em; align-items:center; }
+.dock__search { flex:1; display:flex; align-items:center; gap:.5em; padding:.65em 1em; border-radius:99em; background:rgba(242, 244, 242, .95); color:#666; box-shadow:0 2px 8px rgba(0, 0, 0, .1); }
+.dock__compose { display:grid; place-items:center; width:2.5em; height:2.5em; border-radius:50%; background:#f2f4f2; color:#3a8a3f; box-shadow:0 2px 8px rgba(0, 0, 0, .1); }
+
+.envelope { position:absolute; z-index:5; top:0; left:0; display:grid; place-items:center; width:30px; height:30px; color:var(--wp-green); font-size:24px; opacity:0; pointer-events:none; filter:drop-shadow(0 0 10px color-mix(in srgb, var(--wp-green) 80%, transparent)); will-change:transform; }
+
+@media (prefers-reduced-motion:reduce) {
+  .badge { transition:none; }
+  .row--new { animation:none; }
+  .envelope { display:none; }
+}

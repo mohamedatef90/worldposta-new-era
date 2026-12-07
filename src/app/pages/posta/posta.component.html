@@ -395,6 +395,31 @@
     </div>
   </section>
 
+  <!-- ================= POSTA MOBILE APP (desk to pocket) ================= -->
+  <section class="section section--panel" id="mobile-app" aria-labelledby="mobile-app-heading">
+    <div class="ds-container mobile-app">
+      <div class="mobile-app__copy" appReveal>
+        <p class="mobile-app__new"><span>New</span> Now on iPhone</p>
+        <h2 class="h2" id="mobile-app-heading">Same Posta. <span class="text-green hero-palette-green">Now in your pocket.</span></h2>
+        <p class="lede">Everything in your Posta mailbox follows you from the desk to your phone: mail, calendar invites and contacts, kept in sync.</p>
+        <div class="mobile-app__stores">
+          <a class="store-btn" href="https://apps.apple.com/eg/app/posta-email/id6835133419" target="_blank" rel="noopener">
+            <fa-icon [icon]="icons.apple" aria-hidden="true" />
+            <span>Download on the<strong>App Store</strong></span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          <span class="store-btn store-btn--soon" role="link" aria-disabled="true">
+            <fa-icon [icon]="icons.googlePlay" aria-hidden="true" />
+            <span>Coming soon to<strong>Google Play</strong></span>
+            <em class="store-btn__soon">Soon</em>
+          </span>
+        </div>
+        <a class="btn btn--primary mobile-app__all" href="/mobile-apps?from=posta">Show all apps</a>
+      </div>
+      <app-posta-desk-to-pocket class="mobile-app__visual" appReveal />
+    </div>
+  </section>
+
   <!-- ================= 10. COMPLIANCE ================= -->
   <section class="section section--mist" id="compliance" aria-labelledby="compliance-heading">
     <div class="ds-container">

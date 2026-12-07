@@ -76,7 +76,8 @@ import {
   faUsers,
   faVideo,
 } from '@fortawesome/free-solid-svg-icons';
-import { faGoogle } from '@fortawesome/free-brands-svg-icons';
+import { faApple, faGoogle, faGooglePlay } from '@fortawesome/free-brands-svg-icons';
+import { PostaDeskToPocket } from './desk-to-pocket/posta-desk-to-pocket.component';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
@@ -135,7 +136,7 @@ interface ResourceCard {
  * sections below are specific to Posta and own their content + CSS.
  */
 @Component({
-  imports: [PostaRegistrationSteps, PageJumpNavComponent, EcosystemTabsComponent, FaIconComponent, NgOptimizedImage, ProviderCompareComponent, RevealDirective, SiteFooterComponent, SiteHeaderComponent],
+  imports: [PostaDeskToPocket, PostaRegistrationSteps, PageJumpNavComponent, EcosystemTabsComponent, FaIconComponent, NgOptimizedImage, ProviderCompareComponent, RevealDirective, SiteFooterComponent, SiteHeaderComponent],
   // Plain `href="#id"` anchors resolve against `<base href="/">`, not this
   // route, so a bare click would navigate back to "/" instead of scrolling.
   host: {
@@ -156,6 +157,8 @@ export class PostaComponent {
   protected readonly catalogue = POSTA_CATALOGUE;
 
   protected readonly icons = {
+    apple: faApple,
+    googlePlay: faGooglePlay,
     arrowRight: faArrowRight,
     award: faAward,
     bolt: faBolt,

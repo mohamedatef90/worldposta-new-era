@@ -1,0 +1,86 @@
+:host { display:block; }
+*, *::before, *::after { box-sizing:border-box; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0, 0, 0, 0); white-space:nowrap; border:0; }
+
+/* ---------- Section (matches the other Drive sections) ---------- */
+.drive-mobile { padding-block:var(--wp-section-pad); background:var(--color-bg-primary); color:var(--color-text-primary); overflow:hidden; }
+.drive-mobile__layout { width:min(1460px, 91%); margin:auto; display:grid; grid-template-columns:minmax(0, 6fr) minmax(0, 5fr); gap:clamp(24px, 4vw, 56px); align-items:center; }
+.process-eyebrow { display:flex; gap:14px; align-items:center; margin:0 0 18px; color:var(--color-text-secondary); font-size:13px; font-weight:var(--fw-bold); }
+.process-eyebrow span { width:36px; height:2px; background:var(--color-action); }
+.drive-mobile__new { display:inline-flex; align-items:center; gap:10px; margin:0 0 20px; padding:6px 14px 6px 6px; border:1px solid color-mix(in srgb, var(--wp-green) 35%, transparent); border-radius:999px; background:color-mix(in srgb, var(--wp-green) 10%, transparent); color:var(--wp-ink); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); }
+.drive-mobile__new span { padding:2px 10px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); font-size:12px; font-weight:var(--fw-bold); letter-spacing:.03em; text-transform:uppercase; }
+.drive-mobile h2 { margin:0 0 18px; color:var(--wp-ink); font-family:var(--font-heading); font-size:clamp(32px, 3.2vw, 50px); font-weight:var(--fw-bold); line-height:1.08; letter-spacing:-.035em; }
+.drive-mobile h2 span { color:var(--wp-green); }
+.drive-mobile__lead { max-width:48ch; margin:0 0 28px; color:var(--wp-body); font-size:18px; line-height:1.6; }
+
+.drive-mobile__stores { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.store-btn { display:inline-flex; align-items:center; gap:8px; width:146px; min-height:42px; padding:4px 12px; border:1px solid #3a4350; border-radius:12px; background:#000; color:#fff; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
+.store-btn fa-icon { font-size:18px; }
+.store-btn > span:not(.sr-only) { display:grid; font-size:9px; line-height:1.15; white-space:nowrap; }
+.store-btn strong { font-family:var(--font-heading); font-size:13.5px; font-weight:var(--fw-semibold); }
+.store-btn:hover { border-color:var(--wp-green); transform:translateY(-2px); }
+.store-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px; }
+/* "Show all apps": same look as the design system's primary button */
+.drive-mobile__all { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:var(--space-md); padding:0 28px; border-radius:var(--radius-md); background:var(--color-action); color:var(--primary-foreground, white); box-shadow:0 8px 20px color-mix(in srgb, var(--color-brand-green) 25%, transparent); font-size:15px; font-weight:var(--fw-semibold); text-decoration:none; transition:transform .2s ease, background .2s ease; }
+.drive-mobile__all:hover { background:var(--color-action-hover); transform:translateY(-2px); }
+.drive-mobile__all:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px; }
+
+/* ---------- Visual ---------- */
+.stage { position:relative; display:flex; justify-content:center; padding:28px 0 10px; }
+.stage::before { content:''; position:absolute; top:50%; left:50%; width:min(88%, 440px); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--wp-green) 20%, transparent), transparent 65%); pointer-events:none; }
+
+.orb { position:absolute; z-index:2; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--tone); color:#fff; box-shadow:0 0 0 3px var(--color-bg-primary), 0 10px 24px rgba(0, 0, 0, .35); font:var(--fw-bold) 14px var(--font-heading); transition:opacity .3s ease, transform .3s ease; }
+.orb--used { opacity:.25; transform:scale(.85); }
+.orb--1 { left:6%; top:16%; } .orb--2 { left:0; top:52%; } .orb--3 { right:2%; top:30%; } .orb--4 { right:6%; top:70%; }
+.orb--flyer { z-index:8; top:0; left:0; opacity:0; pointer-events:none; will-change:transform; transition:none; }
+[data-tone='blue']  { --tone:var(--wp-blue); }
+[data-tone='pink']  { --tone:var(--wp-tone-pink); }
+[data-tone='amber'] { --tone:var(--wp-tone-amber); }
+[data-tone='teal']  { --tone:var(--wp-tone-teal); }
+[data-tone='green'] { --tone:var(--color-action); }
+
+/* The device stays dark and the app screen light in both themes, like the real app */
+.pocket { position:relative; z-index:1; width:clamp(200px, 40%, 244px); }
+.phone { container-type:inline-size; position:relative; aspect-ratio:9 / 19.5; padding:3.2%; border-radius:16% / 7.4%; background:#0b0e12; box-shadow:0 0 0 1.5px #3b4654, 0 30px 70px -20px rgba(0, 0, 0, .55), 0 0 60px -10px color-mix(in srgb, var(--wp-green) 30%, transparent); }
+.phone::after { content:''; position:absolute; z-index:6; top:3.6%; left:50%; width:30%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:#000; }
+.screen { position:relative; display:flex; flex-direction:column; width:100%; height:100%; overflow:hidden; border-radius:13.5% / 6.2%; background:#f6f7f6; color:#1d232b; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:4.1cqw; line-height:1.25; }
+.status { display:flex; justify-content:space-between; align-items:center; padding:1.15em 1.7em .2em; }
+.status b { font-weight:600; }
+.status i { display:flex; gap:.3em; }
+.status i::before, .status i::after { content:''; width:.9em; height:.6em; border-radius:.15em; background:#1d232b; }
+.status i::after { width:1.6em; background:#3aa757; }
+.bar { display:flex; align-items:center; gap:.9em; padding:.55em 1.1em; color:#4a5361; }
+.bar__sp { flex:1; }
+.bar__bell { position:relative; }
+.bar__bell::after { content:'2'; position:absolute; top:-.55em; right:-.6em; width:1.2em; height:1.2em; border-radius:50%; background:#e5484d; color:#fff; font:700 .6em / 1.2em sans-serif; text-align:center; }
+.bar__me { display:grid; place-items:center; width:1.7em; height:1.7em; border-radius:50%; background:#4f8a2f; color:#fff; font-size:.85em; font-weight:700; }
+.crumb { padding:.2em 1.1em .5em; color:#4f8a2f; font-size:.9em; }
+.crumb b { color:#1d232b; font-weight:600; }
+
+.sheet { position:absolute; left:0; right:0; bottom:0; top:22%; padding:1em 1em 0; border-radius:1.2em 1.2em 0 0; background:#fff; box-shadow:0 -6px 20px rgba(0, 0, 0, .12); }
+.sheet::before { content:''; display:block; width:3em; height:.3em; margin:0 auto .9em; border-radius:9em; background:#d5d8dc; }
+.sheet__title { display:flex; gap:.5em; align-items:center; margin:0 0 .7em; color:#1d232b; font-size:.95em; font-weight:600; }
+.sheet__title fa-icon { color:#4f8a2f; }
+.sheet__field { display:flex; gap:.5em; align-items:center; margin-bottom:.8em; padding:.6em .7em; border:1px solid #e1e4e7; border-radius:.5em; color:#9aa1aa; font-size:.85em; }
+.sheet__label { margin:0; padding:0 0 .4em; color:#4f8a2f; font-size:.72em; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.people { margin:0; padding:0; list-style:none; }
+.people li { display:grid; grid-template-columns:2.2em minmax(0, 1fr) auto; gap:.6em; align-items:center; padding:.45em 0; border-bottom:1px solid #f0f1f2; font-size:.9em; }
+.people__new { animation:join .6s cubic-bezier(.2, .9, .3, 1) both, glow 2s ease-out .2s both; }
+@keyframes join { from { max-height:0; padding-block:0; opacity:0; transform:translateY(-60%) scale(.96); } to { max-height:4em; opacity:1; transform:none; } }
+@keyframes glow { from { background:#e5f3dc; } to { background:transparent; } }
+.av { display:grid; place-items:center; width:2.2em; height:2.2em; border-radius:50%; background:var(--tone); color:#fff; font-size:.78em; font-weight:700; }
+.role { color:#4f8a2f; font-size:.78em; font-weight:600; }
+.role--owner { color:#8a929c; }
+.sheet__link { display:flex; justify-content:center; gap:.5em; align-items:center; margin-top:.9em; padding:.65em; border:1px solid #cfe3c3; border-radius:.6em; color:#4f8a2f; font-size:.88em; font-weight:600; transition:background .3s ease, color .3s ease; }
+.sheet__link--done { border-color:#4f8a2f; background:#4f8a2f; color:#fff; }
+
+@media (max-width:1023px) {
+  .drive-mobile__layout { grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width:600px) {
+  .orb:not(.orb--flyer) { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .people__new { animation:none; }
+  .orb, .store-btn, .drive-mobile__all, .sheet__link { transition:none; }
+}

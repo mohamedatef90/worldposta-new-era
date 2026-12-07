@@ -1562,3 +1562,23 @@ button, input, select { font-family:inherit; }
 .pricing-cta__secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:1.5px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--wp-panel); color:var(--wp-ink); font-family:var(--font-body); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); white-space:nowrap; line-height:1.2; text-decoration:none; transition:border-color .2s ease, color .2s ease; }
 .pricing-cta__secondary:hover { border-color:var(--wp-green); color:var(--wp-green); }
 .pricing-cta__secondary:focus-visible { outline:2px solid var(--wp-blue); outline-offset:3px; }
+
+/* ================= POSTA MOBILE APP (desk to pocket) ================= */
+.mobile-app { display:grid; grid-template-columns:minmax(0, 6fr) minmax(0, 5fr); gap:clamp(24px, 4vw, 56px); align-items:center; }
+.mobile-app__new { display:inline-flex; align-items:center; gap:10px; margin:0 0 var(--space-lg); padding:6px 14px 6px 6px; border:1px solid color-mix(in srgb, var(--wp-green) 35%, transparent); border-radius:999px; background:color-mix(in srgb, var(--wp-green) 10%, transparent); color:var(--wp-ink); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); }
+.mobile-app__new span { padding:2px 10px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); font-size:12px; font-weight:var(--fw-bold); letter-spacing:.03em; text-transform:uppercase; }
+.mobile-app__stores { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.store-btn { position:relative; display:inline-flex; align-items:center; gap:7px; width:136px; min-height:42px; padding:4px 10px; border:1px solid #3a4350; border-radius:12px; background:#000; color:#fff; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
+.store-btn fa-icon { font-size:18px; }
+.store-btn > span { display:grid; font-size:9px; line-height:1.15; white-space:nowrap; }
+.store-btn strong { font-family:var(--font-heading); font-size:13px; font-weight:var(--fw-semibold); }
+.store-btn:hover { border-color:var(--wp-green); transform:translateY(-2px); }
+.store-btn:focus-visible { outline:2px solid var(--wp-blue); outline-offset:3px; }
+.store-btn--soon { border-style:dashed; background:var(--wp-panel); color:var(--color-text-muted); border-color:var(--wp-panel-line); cursor:not-allowed; }
+.store-btn--soon:hover { border-color:var(--wp-panel-line); transform:none; }
+.store-btn--soon strong { color:var(--wp-body); }
+.store-btn__soon { position:absolute; top:-9px; right:-8px; padding:4px 7px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); font:var(--fw-bold) 10px / 1 var(--font-heading); font-style:normal; letter-spacing:.04em; text-transform:uppercase; }
+.mobile-app__all { min-height:52px; margin-top:var(--space-md); padding:0 28px; font-size:15px; }
+@media (max-width:1023px) {
+  .mobile-app { grid-template-columns:minmax(0, 1fr); }
+}

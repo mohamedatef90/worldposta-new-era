@@ -1,0 +1,63 @@
+<section class="drive-mobile" id="drive-mobile-app" aria-labelledby="drive-mobile-title">
+  <div class="drive-mobile__layout">
+    <div class="drive-mobile__copy">
+      <p class="process-eyebrow"><span aria-hidden="true"></span>POSTA DRIVE MOBILE APP</p>
+      <p class="drive-mobile__new"><span>New</span> Now on iPhone &amp; Android</p>
+      <h2 id="drive-mobile-title">Share with your team <span>in seconds.</span></h2>
+      <p class="drive-mobile__lead">Share files with colleagues, partners or a link, and choose view, comment or edit access, right from your phone.</p>
+      <div class="drive-mobile__stores">
+        <a class="store-btn" [href]="appStoreUrl" target="_blank" rel="noopener">
+          <fa-icon [icon]="icons.apple" aria-hidden="true" />
+          <span>Download on the<strong>App Store</strong></span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <a class="store-btn" [href]="googlePlayUrl" target="_blank" rel="noopener">
+          <fa-icon [icon]="icons.googlePlay" aria-hidden="true" />
+          <span>Get it on<strong>Google Play</strong></span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+      <a class="drive-mobile__all" href="/mobile-apps?from=drive">Show all apps</a>
+    </div>
+
+    <div class="stage" #stage aria-hidden="true">
+      @for (person of people; track person.initials; let i = $index) {
+        <span class="orb orb--{{ i + 1 }}" #orb [attr.data-tone]="person.tone" [class.orb--used]="joined() > i">{{ person.initials }}</span>
+      }
+
+      <div class="pocket">
+        <div class="phone">
+          <div class="screen">
+            <div class="status"><b>9:41</b><i></i></div>
+            <div class="bar">
+              <fa-icon [icon]="icons.bars" /><fa-icon [icon]="icons.search" />
+              <span class="bar__sp"></span>
+              <fa-icon [icon]="icons.refresh" /><span class="bar__bell"><fa-icon [icon]="icons.bell" /></span><fa-icon [icon]="icons.gear" />
+              <span class="bar__me">J</span>
+            </div>
+            <div class="crumb">My Files › <b>Projects</b></div>
+
+            <div class="sheet">
+              <p class="sheet__title"><fa-icon [icon]="icons.share" /> Share “Q4 Budget.xlsx”</p>
+              <div class="sheet__field"><fa-icon [icon]="icons.addPerson" /> Search people or type an email…</div>
+              <p class="sheet__label">People with access</p>
+              <ul class="people" #list>
+                <li><span class="av" data-tone="green">JD</span><span>John Doe</span><span class="role role--owner">Owner</span></li>
+                @for (person of people; track person.initials; let i = $index) {
+                  @if (joined() > i) {
+                    <li class="people__new"><span class="av" [attr.data-tone]="person.tone">{{ person.initials }}</span><span>{{ person.name }}</span><span class="role">{{ person.role }} ▾</span></li>
+                  }
+                }
+              </ul>
+              <div class="sheet__link" [class.sheet__link--done]="linkCopied()">
+                <fa-icon [icon]="icons.link" /> {{ linkCopied() ? 'Link copied' : 'Create public link' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <span class="orb orb--flyer" #flyer [attr.data-tone]="flying().tone">{{ flying().initials }}</span>
+    </div>
+  </div>
+</section>

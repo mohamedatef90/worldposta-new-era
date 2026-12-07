@@ -4,7 +4,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
-  faGears, faHandshake, faHeadset, faLayerGroup, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
+  faGears, faHandshake, faHeadset, faLayerGroup, faMobileScreen, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
   faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
 
@@ -68,6 +68,7 @@ export class MainNavLinksComponent {
       ] }],
     },
     { id: 'posta-gate', label: 'Posta Gate', icon: faShieldHalved, tagline: 'Email Gateway & Security', href: '/posta-gate-security' },
+    { id: 'mobile-apps', label: 'Mobile Apps', icon: faMobileScreen, tagline: 'WorldPosta on your phone', href: '/mobile-apps' },
     {
       id: 'service-provider', label: 'Service Provider', icon: faHandshake, tagline: 'Managed Services & Support',
       intro: 'Managed IT, security and migration from WPSYS, plus the platform service providers run their email business on.',

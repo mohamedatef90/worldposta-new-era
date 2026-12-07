@@ -1,0 +1,45 @@
+<div class="stage" #stage aria-hidden="true">
+  <svg class="trail" focusable="false">
+    <path [attr.d]="trail()" />
+  </svg>
+
+  <!-- Posta on iPhone: a live, recreated inbox -->
+  <div class="pocket">
+    <span class="badge" [class.badge--pop]="badgePop()">{{ unread() }}</span>
+    <div class="phone">
+      <div class="screen">
+        <div class="status"><b>9:41</b><span class="status__icons"><i></i><i></i><i class="status__battery"></i></span></div>
+
+        <div class="topbar">
+          <span class="pill pill--round"><fa-icon [icon]="icons.back" /></span>
+          <span class="pill">Select <fa-icon [icon]="icons.more" /></span>
+        </div>
+
+        <div class="title">
+          <b>Inbox</b>
+          <small>{{ unread() }} Unread</small>
+        </div>
+
+        <ul class="list" #target>
+          @for (mail of inbox(); track mail.id) {
+            <li class="row" [class.row--new]="mail.id === freshId()" [class.row--unread]="mail.unread">
+              <span class="row__avatar" [style.background]="mail.color">{{ mail.initials }}</span>
+              <span class="row__body">
+                <span class="row__top"><b>{{ mail.sender }}</b><time>{{ mail.time }} <fa-icon [icon]="icons.chevron" /></time></span>
+                <span class="row__subject">{{ mail.subject }}</span>
+                <span class="row__preview">{{ mail.preview }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+
+        <div class="dock">
+          <span class="dock__search"><fa-icon [icon]="icons.search" /> Search</span>
+          <span class="dock__compose"><fa-icon [icon]="icons.compose" /></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span class="envelope" #envelope><fa-icon [icon]="icons.envelope" /></span>
+</div>
