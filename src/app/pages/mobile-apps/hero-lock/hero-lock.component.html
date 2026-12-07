@@ -1,0 +1,36 @@
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- The three apps around the phone, sending their updates in -->
+@for (a of apps; track a.id) {
+  <div class="badge" [class]="'badge badge--' + a.id" [class.badge--sending]="flight()?.app === a.id" #badge aria-hidden="true">
+    <span class="badge__icon"><img [src]="a.icon" width="44" height="44" alt="" /></span>
+    <span class="badge__text"><b>{{ a.name }}</b><small>{{ kind[a.id].label }}</small></span>
+  </div>
+}
+
+@if (flight(); as f) {
+  @for (k of [f.key]; track k) {
+    <span class="flight" [class]="'flight flight--' + f.app" [style.--dx]="f.dx + 'px'" [style.--dy]="f.dy + 'px'" aria-hidden="true">{{ f.kind }}</span>
+  }
+}
+
+<div class="phone" role="img" aria-label="iPhone lock screen where Posta Mail, Posta Drive and Posta Link updates land as notifications">
+  <div class="screen" aria-hidden="true">
+    <div class="status"><span>WorldPosta</span><span class="status__icons"><i></i><i></i><i></i><b></b></span></div>
+    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <p class="date">Monday, 7 December</p>
+    <p class="time">9:41</p>
+    <ul class="notes" #target>
+      @for (n of notifications(); track n.key) {
+        <li class="note">
+          <img [src]="n.app.icon" width="30" height="30" alt="" />
+          <div>
+            <p class="note__head"><b>{{ n.app.name }}</b><small>now</small></p>
+            <p class="note__msg">{{ n.message }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+    <span class="home-bar"></span>
+  </div>
+</div>

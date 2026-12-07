@@ -13,7 +13,6 @@ import {
   faChevronLeft,
   faChevronRight,
   faEllipsis,
-  faEnvelope,
   faMagnifyingGlass,
   faPenToSquare,
 } from '@fortawesome/free-solid-svg-icons';
@@ -31,16 +30,18 @@ interface InboxMail {
 
 type MailSeed = Omit<InboxMail, 'id' | 'time' | 'unread'>;
 
-interface Point {
-  x: number;
-  y: number;
+interface Banner {
+  readonly key: number;
+  readonly mail: MailSeed;
+  readonly leaving: boolean;
 }
 
 const VISIBLE_ROWS = 8;
 
 /**
- * Posta on iPhone, live: mail flies in and lands at the top of a recreated
- * Posta inbox, pushing the older messages down. Decorative: the section
+ * Posta on iPhone, live: a notification banner drops from the top of the
+ * screen, then the mail lands at the top of a recreated Posta inbox, pushing
+ * the older messages down. Decorative: the section
  * around it carries the message in text. All names are fictional.
  */
 @Component({
@@ -54,14 +55,11 @@ export class PostaDeskToPocket {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
-  private readonly target = viewChild.required<ElementRef<HTMLElement>>('target');
-  private readonly envelope = viewChild.required<ElementRef<HTMLElement>>('envelope');
 
   protected readonly icons = {
     back: faChevronLeft,
     chevron: faChevronRight,
     more: faEllipsis,
-    envelope: faEnvelope,
     search: faMagnifyingGlass,
     compose: faPenToSquare,
   };
@@ -90,31 +88,18 @@ export class PostaDeskToPocket {
   protected readonly freshId = signal(0);
   protected readonly unread = signal(4);
   protected readonly badgePop = signal(false);
-  protected readonly trail = signal('');
+  protected readonly banner = signal<Banner | null>(null);
 
-  private start: Point = { x: 0, y: 0 };
-  private end: Point = { x: 0, y: 0 };
-  private control: Point = { x: 0, y: 0 };
   private next = 0;
   private nextId = 100;
   private visible = false;
   private loop?: ReturnType<typeof setInterval>;
-  private frame = 0;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
     afterNextRender(() => {
       const view = this.document.defaultView;
-      if (!view) return;
-
-      const resize = new ResizeObserver(() => this.measure());
-      resize.observe(this.stage().nativeElement);
-      this.measure();
-
-      if (view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        this.destroyRef.onDestroy(() => resize.disconnect());
-        return;
-      }
+      if (!view || view.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const onScreen = new IntersectionObserver(
         ([entry]) => {
@@ -127,7 +112,6 @@ export class PostaDeskToPocket {
       onScreen.observe(this.stage().nativeElement);
 
       this.destroyRef.onDestroy(() => {
-        resize.disconnect();
         onScreen.disconnect();
         this.pause();
       });
@@ -137,16 +121,15 @@ export class PostaDeskToPocket {
   private play(): void {
     if (this.loop) return;
     this.later(() => this.send(), 600);
-    this.loop = setInterval(() => this.send(), 3200);
+    this.loop = setInterval(() => this.send(), 3400);
   }
 
   private pause(): void {
     if (this.loop) clearInterval(this.loop);
     this.loop = undefined;
-    cancelAnimationFrame(this.frame);
     this.timers.forEach(clearTimeout);
     this.timers.clear();
-    this.envelope().nativeElement.style.opacity = '0';
+    this.banner.set(null);
   }
 
   private later(fn: () => void, ms: number): void {
@@ -157,47 +140,17 @@ export class PostaDeskToPocket {
     this.timers.add(id);
   }
 
-  /** Curve from the left of the stage into the top of the inbox list. */
-  private measure(): void {
-    const s = this.stage().nativeElement.getBoundingClientRect();
-    const p = this.target().nativeElement.getBoundingClientRect();
-    if (!s.width) return;
-    this.end = { x: p.left - s.left + p.width * 0.5, y: p.top - s.top + 14 };
-    this.start = { x: Math.max(18, this.end.x - s.width * 0.46), y: s.height * 0.66 };
-    this.control = {
-      x: (this.start.x + this.end.x) / 2 - s.width * 0.08,
-      y: Math.min(this.start.y, this.end.y) - s.height * 0.2,
-    };
-    const { start: a, control: c, end: b } = this;
-    this.trail.set(`M${a.x},${a.y} Q${c.x},${c.y} ${b.x},${b.y}`);
-  }
-
-  private pointAt(t: number): Point {
-    const u = 1 - t;
-    return {
-      x: u * u * this.start.x + 2 * u * t * this.control.x + t * t * this.end.x,
-      y: u * u * this.start.y + 2 * u * t * this.control.y + t * t * this.end.y,
-    };
-  }
-
+  /** The banner drops in from the top, stays a moment, slides back up, and the mail lands. */
   private send(): void {
     if (!this.visible) return;
-    const seed = this.incoming[this.next % this.incoming.length];
-    this.next++;
-
-    const el = this.envelope().nativeElement;
-    const began = performance.now();
-    const duration = 1200;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - began) / duration);
-      const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-      const pt = this.pointAt(eased);
-      el.style.opacity = String(t < 0.1 ? t * 10 : t > 0.9 ? (1 - t) * 10 : 1);
-      el.style.transform = `translate(${pt.x - 15}px, ${pt.y - 15}px) rotate(${(eased - 0.5) * 30}deg) scale(${1 - eased * 0.4})`;
-      if (t < 1) this.frame = requestAnimationFrame(step);
-      else this.arrive(seed);
-    };
-    this.frame = requestAnimationFrame(step);
+    const mail = this.incoming[this.next % this.incoming.length];
+    const key = ++this.next;
+    this.banner.set({ key, mail, leaving: false });
+    this.later(() => this.banner.update(b => (b?.key === key ? { ...b, leaving: true } : b)), 1500);
+    this.later(() => {
+      if (this.banner()?.key === key) this.banner.set(null);
+      this.arrive(mail);
+    }, 1850);
   }
 
   /** New mail goes to the top; everything else slides down one row. */

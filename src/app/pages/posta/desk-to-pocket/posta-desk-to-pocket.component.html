@@ -1,13 +1,19 @@
 <div class="stage" #stage aria-hidden="true">
-  <svg class="trail" focusable="false">
-    <path [attr.d]="trail()" />
-  </svg>
-
   <!-- Posta on iPhone: a live, recreated inbox -->
   <div class="pocket">
     <span class="badge" [class.badge--pop]="badgePop()">{{ unread() }}</span>
     <div class="phone">
       <div class="screen">
+        @if (banner(); as b) {
+          <div class="banner" [class.banner--out]="b.leaving">
+            <img src="/worldposta-assets/mobile-apps/icon-mail.avif" width="40" height="40" alt="" />
+            <span class="banner__body">
+              <span class="banner__top"><b>Posta</b><small>now</small></span>
+              <b class="banner__sender">{{ b.mail.sender }}</b>
+              <span class="banner__subject">{{ b.mail.subject }}</span>
+            </span>
+          </div>
+        }
         <div class="status"><b>9:41</b><span class="status__icons"><i></i><i></i><i class="status__battery"></i></span></div>
 
         <div class="topbar">
@@ -20,7 +26,7 @@
           <small>{{ unread() }} Unread</small>
         </div>
 
-        <ul class="list" #target>
+        <ul class="list">
           @for (mail of inbox(); track mail.id) {
             <li class="row" [class.row--new]="mail.id === freshId()" [class.row--unread]="mail.unread">
               <span class="row__avatar" [style.background]="mail.color">{{ mail.initials }}</span>
@@ -40,6 +46,4 @@
       </div>
     </div>
   </div>
-
-  <span class="envelope" #envelope><fa-icon [icon]="icons.envelope" /></span>
 </div>

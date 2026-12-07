@@ -1,0 +1,27 @@
+<div class="stage">
+  <div class="island" [class.island--open]="expanded()" role="status" aria-live="polite">
+    <img class="island__icon" [src]="app().icon" width="38" height="38" alt="" />
+    <div class="island__text">
+      <strong>{{ moment().title }}</strong>
+      <span>
+        {{ moment().detail }}
+        @if (moment().typing) {
+          <i class="dots" aria-hidden="true"><b></b><b></b><b></b></i>
+        }
+        <span class="sr-only">, {{ app().name }}</span>
+      </span>
+    </div>
+    <span class="island__action" [attr.aria-label]="moment().actionLabel" role="img">
+      <fa-icon [icon]="moment().action" />
+    </span>
+  </div>
+</div>
+
+<div class="apps" role="group" aria-label="Show a live moment from an app">
+  @for (a of apps; track a.id) {
+    <button type="button" class="app" [attr.aria-pressed]="selected() === a.id" (click)="pick(a.id)">
+      <img [src]="a.icon" width="40" height="40" alt="" />
+      <span>{{ a.name }}</span>
+    </button>
+  }
+</div>

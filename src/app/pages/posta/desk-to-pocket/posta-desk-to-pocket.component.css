@@ -4,16 +4,12 @@
 .stage { position:relative; display:flex; justify-content:center; padding:24px 0 8px; }
 .stage::before { content:''; position:absolute; top:50%; left:50%; width:min(86%, 440px); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--wp-green) 22%, transparent), transparent 65%); pointer-events:none; }
 
-/* Dashed flight path */
-.trail { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-.trail path { fill:none; stroke:color-mix(in srgb, var(--wp-green) 50%, transparent); stroke-width:1.5; stroke-dasharray:4 7; }
-
 /* ---------- The device (stays dark in both themes) ---------- */
 .pocket { position:relative; z-index:1; width:clamp(200px, 40%, 244px); }
 .phone { container-type:inline-size; position:relative; aspect-ratio:9 / 19.5; padding:3.2%; border-radius:16% / 7.4%; background:#0b0e12; box-shadow:0 0 0 1.5px #3b4654, 0 30px 70px -20px rgba(0, 0, 0, .55), 0 0 60px -10px color-mix(in srgb, var(--wp-green) 30%, transparent); }
 .phone::after { content:''; position:absolute; z-index:3; top:3.6%; left:50%; width:30%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:#000; }
 
-.badge { position:absolute; z-index:4; top:-8px; right:-8px; min-width:28px; height:28px; padding:0 8px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); box-shadow:0 0 0 4px var(--color-bg-primary); font:var(--fw-bold) 13px / 28px var(--font-heading); text-align:center; transition:transform .25s ease; }
+.badge { position:absolute; z-index:4; top:-8px; right:-8px; min-width:28px; height:28px; padding:0 8px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); box-shadow:0 0 0 4px var(--color-bg-primary); font:var(--fw-bold) 13px / 28px var(--font-heading); text-align:center; transition:transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .badge--pop { transform:scale(1.25); }
 
 /* ---------- Recreated Posta iOS inbox (light, like the real app) ---------- */
@@ -60,14 +56,29 @@
   to   { background:transparent; }
 }
 
+/* iOS notification banner: drops from the top of the screen */
+.banner {
+  position:absolute; z-index:4; top:2.6em; left:.55em; right:.55em; display:flex; align-items:center; gap:.65em;
+  padding:.7em .8em; border-radius:1.3em; background:rgba(246, 247, 246, .97);
+  box-shadow:0 .6em 1.6em rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .04);
+  animation:banner-in .5s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.banner--out { animation:banner-out .35s ease-in both; }
+.banner img { flex:none; width:2.4em; height:2.4em; border-radius:.6em; }
+.banner__body { display:grid; min-width:0; flex:1; line-height:1.25; }
+.banner__top { display:flex; justify-content:space-between; color:#777; font-size:.78em; }
+.banner__top small { font-size:inherit; color:inherit; }
+.banner__top b { font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+.banner__sender { overflow:hidden; font-size:.95em; text-overflow:ellipsis; white-space:nowrap; }
+.banner__subject { overflow:hidden; color:#444; font-size:.86em; text-overflow:ellipsis; white-space:nowrap; }
+@keyframes banner-in { from { opacity:0; transform:translateY(-140%); } }
+@keyframes banner-out { to { opacity:0; transform:translateY(-140%); } }
+
 .dock { position:absolute; left:.8em; right:.8em; bottom:1.4em; display:flex; gap:.6em; align-items:center; }
 .dock__search { flex:1; display:flex; align-items:center; gap:.5em; padding:.65em 1em; border-radius:99em; background:rgba(242, 244, 242, .95); color:#666; box-shadow:0 2px 8px rgba(0, 0, 0, .1); }
 .dock__compose { display:grid; place-items:center; width:2.5em; height:2.5em; border-radius:50%; background:#f2f4f2; color:#3a8a3f; box-shadow:0 2px 8px rgba(0, 0, 0, .1); }
 
-.envelope { position:absolute; z-index:5; top:0; left:0; display:grid; place-items:center; width:30px; height:30px; color:var(--wp-green); font-size:24px; opacity:0; pointer-events:none; filter:drop-shadow(0 0 10px color-mix(in srgb, var(--wp-green) 80%, transparent)); will-change:transform; }
-
 @media (prefers-reduced-motion:reduce) {
+  .row--new, .banner { animation:none; }
   .badge { transition:none; }
-  .row--new { animation:none; }
-  .envelope { display:none; }
 }

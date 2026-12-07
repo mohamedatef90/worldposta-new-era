@@ -1,0 +1,30 @@
+<app-site-header />
+<main id="main-content" class="mobile-apps">
+  <section class="hero" aria-labelledby="mobile-apps-title">
+    <div class="wrap">
+      @if (back) {
+        <a class="back" [routerLink]="back.path" [fragment]="back.fragment"><fa-icon [icon]="icons.back" aria-hidden="true" /> {{ back.label }}</a>
+      }
+      <div class="hero-grid">
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>MOBILE APPS</p>
+        <h1 id="mobile-apps-title" class="hero-palette">Mail, Files and Chat.<br><span class="hero-palette-blue">On Your Phone.</span><br><span class="hero-palette-green">Wherever You Work.</span></h1>
+        <p class="lede">Posta Mail, Posta Drive and Posta Link for iPhone and Android. Never miss a mail, a file or a message.</p>
+        <a class="btn btn--primary explore" routerLink="." fragment="mail" queryParamsHandling="preserve">Explore the apps</a>
+        <div class="trio">
+          @for (a of apps; track a.id) { <img [src]="a.icon" width="34" height="34" [alt]="a.name" /> }
+          <span>Free · One WorldPosta account</span>
+        </div>
+      </div>
+      <app-mobile-apps-lock />
+      </div>
+
+      <div class="apps">
+        @for (a of apps; track a.id) {
+          <app-mobile-app-showcase [app]="a" />
+        }
+      </div>
+    </div>
+  </section>
+</main>
+<app-site-footer />
