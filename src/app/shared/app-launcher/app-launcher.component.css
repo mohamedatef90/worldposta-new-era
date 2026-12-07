@@ -1,0 +1,111 @@
+:host { position: relative; display: inline-flex; flex: 0 0 auto; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Trigger: same 44px target and outline as the mobile menu button beside it. */
+.launcher-trigger {
+  display: inline-grid; width: 40px; height: 40px; place-items: center;
+  border: 1px solid var(--wp-panel-line); border-radius: var(--radius-md);
+  background: transparent; color: var(--color-text-primary); cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-in-out), color var(--duration-fast) var(--ease-in-out);
+}
+.launcher-trigger:hover, .launcher-trigger--open { background: color-mix(in srgb, var(--color-brand-green) 12%, transparent); color: var(--color-action); }
+.launcher-trigger:focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+
+/* Panel: anchored under the trigger's end edge on wide screens. */
+.launcher-panel {
+  position: absolute; z-index: 60; top: calc(100% + 12px); right: 0;
+  width: 384px; max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid var(--wp-panel-line); border-radius: 16px;
+  background: var(--wp-panel); color: var(--wp-ink);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--wp-ink) 16%, transparent), 0 2px 6px color-mix(in srgb, var(--wp-ink) 6%, transparent);
+  transform-origin: top right;
+  animation: launcher-in 160ms var(--ease-out);
+}
+@keyframes launcher-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.launcher-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 8px; }
+.launcher-title { margin: 0; font-size: 15px; font-weight: var(--fw-semibold); color: var(--wp-ink); }
+.launcher-close {
+  display: grid; width: 32px; height: 32px; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--color-text-secondary); cursor: pointer;
+}
+.launcher-close:hover { background: color-mix(in srgb, var(--color-brand-green) 12%, transparent); color: var(--wp-ink); }
+.launcher-close:focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+
+.launcher-group {
+  margin: 12px 4px 4px; padding-top: 12px; border-top: 1px solid var(--wp-panel-line);
+  font-size: 12px; font-weight: var(--fw-semibold); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.app-grid--portals .app-icon { width: 52px; height: 52px; }
+
+/* Tile: icon over a two-line label; the whole tile is the 44px+ target. */
+.app {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 92px; padding: 10px 4px 8px; border-radius: 12px;
+  color: var(--wp-ink); text-align: center; text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+a.app:hover { background: color-mix(in srgb, var(--color-brand-green) 10%, transparent); }
+a.app:hover .app-icon { transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--wp-ink) 12%, transparent); }
+a.app:focus-visible { outline: 2px solid var(--color-action); outline-offset: -2px; }
+
+/* Every mark sits on the same light tile in both themes. The marks are
+   navy, teal and olive; on the dark panel the navy parts would vanish. */
+.app-icon {
+  display: grid; width: 48px; height: 48px; place-items: center; flex: 0 0 auto;
+  border-radius: 14px; background: #f3f6ef;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp-ink) 6%, transparent);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.app-icon img { width: 72%; height: auto; max-height: 72%; }
+.app-icon--dashboard { background: linear-gradient(145deg, #8cbf4f, #4f7d2f); color: #fff; font-size: 20px; box-shadow: none; }
+
+.app-name { font-size: 12.5px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+
+.launcher-links {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 12px 0 0;
+  border-top: 1px solid var(--wp-panel-line); list-style: none;
+}
+.launcher-links a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 72px; padding: 8px 4px; white-space: nowrap;
+  border-radius: 12px; font-size: 12.5px; font-weight: 500; color: var(--wp-ink); text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+/* Help links get a lighter treatment than the app marks above: a tinted
+   circle with a line icon, so they read as utilities, not products. */
+.link-icon {
+  display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%;
+  font-size: 14px; color: var(--color-action);
+  background: color-mix(in srgb, var(--color-brand-green) 14%, transparent);
+  transition: background var(--duration-fast) var(--ease-in-out);
+}
+.launcher-links a:hover .link-icon { background: color-mix(in srgb, var(--color-brand-green) 22%, transparent); }
+.launcher-links a:hover { background: color-mix(in srgb, var(--color-brand-green) 10%, transparent); color: var(--color-action); }
+.launcher-links a:focus-visible { outline: 2px solid var(--color-action); outline-offset: 0; }
+
+:host-context([data-theme='dark']) .app-icon { background: #eef2ea; box-shadow: none; }
+:host-context([data-theme='dark']) .app-icon--dashboard { background: linear-gradient(145deg, #8cbf4f, #4f7d2f); }
+:host-context([data-theme='dark']) .launcher-trigger:hover,
+:host-context([data-theme='dark']) .launcher-trigger--open { color: var(--color-brand-green); }
+:host-context([data-theme='dark']) .launcher-links a:hover { color: var(--color-brand-green); }
+:host-context([data-theme='dark']) .link-icon { color: #b5dc8c; background: rgba(140, 191, 79, 0.18); }
+
+/* Touch screens: 44px trigger, and the panel spans the viewport under the bar. */
+@media (max-width: 1199px) {
+  .launcher-trigger { width: 44px; height: 44px; }
+}
+@media (max-width: 639px) {
+  :host { position: static; }
+  .launcher-panel { position: fixed; top: 72px; right: 12px; left: 12px; width: auto; max-height: calc(100dvh - 88px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher-panel { animation: none; }
+  .app-icon, a.app:hover .app-icon { transition: none; transform: none; }
+}

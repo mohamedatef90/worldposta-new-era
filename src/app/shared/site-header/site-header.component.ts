@@ -1,3 +1,4 @@
+import { AppLauncherComponent } from '../app-launcher/app-launcher.component';
 import { MainNavLinksComponent } from '../main-nav-links/main-nav-links.component';
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { Component, effect, inject, input, signal, viewChild, type ElementRef } from '@angular/core';
@@ -11,7 +12,7 @@ import { ThemeService } from '@/shared/services/theme.service';
  * component, for both the desktop bar and the mobile drawer.
  */
 @Component({
-  imports: [MainNavLinksComponent, FaIconComponent, NgOptimizedImage, RouterLink],
+  imports: [AppLauncherComponent, MainNavLinksComponent, FaIconComponent, NgOptimizedImage, RouterLink],
   // Escape closes the drawer from anywhere, including from inside it. Declared
   // on `host` rather than @HostListener, per the project conventions.
   host: {
@@ -48,6 +49,7 @@ export class SiteHeaderComponent {
 
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly menuPanel = viewChild<ElementRef<HTMLElement>>('menuPanel');
+  private readonly launcher = viewChild(AppLauncherComponent);
 
   constructor() {
     // Locking the body stops the page scrolling behind the open drawer; the
@@ -85,6 +87,8 @@ export class SiteHeaderComponent {
   }
 
   protected toggleMenu(): void {
+    // One overlay at a time: opening the drawer closes the app launcher.
+    this.launcher()?.close();
     this.menuOpen.update((open) => !open);
   }
 
