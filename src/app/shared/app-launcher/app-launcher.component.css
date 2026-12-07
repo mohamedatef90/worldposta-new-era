@@ -52,6 +52,9 @@
 }
 a.app:hover { background: color-mix(in srgb, var(--color-brand-green) 10%, transparent); }
 a.app:hover .app-icon { transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--wp-ink) 12%, transparent); }
+/* An app without a public address yet: same tile, no hover, not a link. */
+.app--static { cursor: default; }
+
 a.app:focus-visible { outline: 2px solid var(--color-action); outline-offset: -2px; }
 
 /* Every mark sits on the same light tile in both themes. The marks are
