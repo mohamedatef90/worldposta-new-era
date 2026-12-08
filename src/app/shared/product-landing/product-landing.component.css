@@ -138,9 +138,9 @@
 .pl-duo__card h3 { font-size: 22px; line-height: 1.25; font-weight: var(--fw-bold); color: var(--wp-ink); margin: 0 0 10px; }
 .pl-duo__card > p { font-size: 15px; line-height: 1.55; color: var(--wp-body); margin: 0 0 24px; }
 .pl-duo__visual { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-/* A mock next to a taller clip fills the same height, rows centred, so neither card shows a gap. */
+/* A mock next to a taller clip fills the same height; rows start at the top so there is no blank band above them. */
 .pl-duo__visual > .pl-mock-wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
-.pl-duo__visual > .pl-mock-wrap > .pl-mock { flex: 1 1 auto; align-content: center; }
+.pl-duo__visual > .pl-mock-wrap > .pl-mock { flex: 1 1 auto; align-content: start; }
 
 /* ---------- Use-case band ---------- */
 .pl-band {
@@ -268,10 +268,7 @@
   .pl-split--flip .pl-split__copy { order: 0; }
   .pl-cards, .pl-templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pl-panels { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 767px) {
-  .pl-duo { grid-template-columns: minmax(0, 1fr); }
+  .pl-panels, .pl-duo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 639px) {
   .pl-hero { padding-block: 32px 48px; }
