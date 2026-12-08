@@ -251,20 +251,12 @@ export const EDGE_IO: ProductLanding = {
         {
           title: 'Deleted it by mistake? Bring it back.',
           text: 'With versioning on, overwriting a file keeps the old copy and deleting one only hides it. Restore any earlier version whenever you need it.',
-          visual: {
-            kind: 'mock',
-            label: 'Three versions of price-list.xlsx: today’s delete marker, yesterday’s version ready to restore, and an older one.',
-            rows: [
-              { title: 'price-list.xlsx', meta: 'Deleted today, 10:42', badge: 'Delete marker', tone: 'rose' },
-              { title: 'price-list.xlsx', meta: 'Version from yesterday, 16:05', badge: 'Restore' },
-              { title: 'price-list.xlsx', meta: 'Version from 2 Dec', badge: 'Older', tone: 'muted' },
-            ],
-          },
+          visual: clip('edge-io-versions', 'The version history of price-list.xlsx: a delete marker from today above three earlier versions. Restoring yesterday’s version brings the file back as the current version.'),
         },
         {
           title: 'Locked means locked. Even for attackers.',
           text: "Object Lock keeps backups and records unchangeable for as long as you choose. In Compliance mode nobody can delete them early or shorten the lock, so stolen passwords can't destroy them.",
-          visual: clip('edge-io-protect', 'Restoring an earlier version of invoices-q4.xlsx after a delete, then locking the finance-backups bucket in Compliance mode with a 7-year retention.'),
+          visual: clip('edge-io-protect', 'Object Lock on the finance-backups bucket: Compliance mode chosen, a 7-year default retention saved, and the bucket shown as locked.'),
         },
       ],
     },

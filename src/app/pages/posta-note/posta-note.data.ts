@@ -27,6 +27,7 @@ export const POSTA_NOTE: ProductLanding = {
   sections: [
     {
       kind: 'hero',
+      logo: '/worldposta-assets/app-launcher/posta-note.webp',
       tag: 'POSTA NOTE',
       eyebrow: 'Notes & notebooks, free with Posta Drive',
       title: { lead: 'Capture every idea.', accent: 'Organise everything.' },
@@ -222,7 +223,7 @@ export const POSTA_NOTE: ProductLanding = {
         {
           title: 'Write together, live.',
           text: "Open the same page and everyone sees the changes as they're typed, with each other's cursors. Comment on any words, mention a colleague, and resolve the thread when it's done.",
-          visual: clip('posta-note-together', 'Sara and Omar editing the Launch plan page live, Sara mentions Omar in a comment, he confirms and the thread is resolved.'),
+          visual: clip('posta-note-together', 'Sarah and Oliver editing the Launch plan page live, Sarah mentions Oliver in a comment, he confirms and the thread is resolved.'),
         },
       ],
     },

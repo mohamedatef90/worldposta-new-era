@@ -34,7 +34,7 @@ export const POSTA_IDENTITY: ProductLanding = {
       primary: signUp('Get started'),
       secondary: contact('Talk to an expert'),
       chips: ['Passkeys & MFA', 'Active Directory sign-in', 'SCIM & SAML'],
-      visual: clip('posta-identity-hero', 'Signing in to WorldPosta with a passkey, no password needed, then the Users list showing sign-in sources from Active Directory, SCIM and local accounts, each with a passkey or authenticator app.'),
+      visual: clip('posta-identity-hero', 'Emma signs in on the WorldPosta sign-in page with her email and password, then lands on the WorldPosta dashboard with CloudEdge, Posta and every Posta Workspace app one click away.'),
     },
     {
       kind: 'banner',
@@ -84,19 +84,7 @@ export const POSTA_IDENTITY: ProductLanding = {
         { title: 'Self-service security', text: 'People manage their own MFA, passkeys, recovery codes and API keys, and can export a copy of their data.' },
       ],
       cta: signUp('Try the sign-in'),
-      visual: {
-        kind: 'mock',
-        label: 'The WorldPosta sign-in page: email and password, or sign in with a passkey, then a six-digit code if MFA is on.',
-        title: 'Welcome Back',
-        rows: [
-          { title: 'Sign in to your WorldPosta account.', tone: 'muted' },
-          { title: 'Email', meta: 'emma.clarke@acme.com' },
-          { title: 'Password', meta: '••••••••••••' },
-          { title: 'Remember me', tick: false },
-          { title: 'Sign in', meta: 'or Sign in with a passkey' },
-          { title: 'then, if MFA is on', badge: '4821', tone: 'blue' },
-        ],
-      },
+      visual: { kind: 'signin', label: 'Try the WorldPosta sign-in: type any email and password to open a sample WorldPosta dashboard. This is a demo and nothing you type is sent.' },
     },
     {
       kind: 'steps',

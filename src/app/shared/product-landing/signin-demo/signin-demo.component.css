@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  min-width: 0;
+  --sd-green: #4f7a2e;
+  --sd-green-text: #4f7a2e;
+}
+:host-context([data-theme='dark']) { --sd-green-text: #8cc96a; }
+
+.sd {
+  container-type: inline-size;
+  min-height: 520px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--wp-panel-line);
+  box-shadow: var(--wp-panel-shadow);
+  overflow: hidden;
+  color: var(--wp-ink);
+  background:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--sd-green) 14%, transparent), transparent 55%),
+    radial-gradient(circle at 85% 85%, color-mix(in srgb, #126ddb 10%, transparent), transparent 50%),
+    var(--wp-panel-wash, var(--wp-panel));
+}
+
+.sd-logo { display: block; height: 30px; width: auto; }
+.sd-logo--dark { display: none; }
+:host-context([data-theme='dark']) .sd-logo--light { display: none; }
+:host-context([data-theme='dark']) .sd-logo--dark { display: block; }
+
+/* ---------- Sign-in card, after the real WorldPosta page ---------- */
+.sd-login { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 22px; }
+.sd-title { margin: 14px 0 2px; font-size: 24px; font-weight: var(--fw-bold); line-height: 1.2; }
+.sd-sub { margin: 0; font-size: 14px; color: var(--wp-body); }
+.sd-card {
+  width: min(100%, 380px); margin-top: 16px; padding: 20px; display: flex; flex-direction: column;
+  border-radius: 14px; border: 1px solid var(--wp-panel-line); background: var(--wp-panel);
+  box-shadow: 0 12px 30px rgb(7 28 76 / 8%);
+}
+.sd-label { font-size: 14px; font-weight: var(--fw-semibold); margin: 0 0 6px; }
+.sd-label ~ .sd-label { margin-top: 14px; }
+.sd-input {
+  width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px;
+  border: 1px solid var(--wp-panel-line); background: var(--wp-panel-wash, var(--wp-panel)); color: var(--wp-ink);
+  font: inherit; font-size: 16px;
+}
+.sd-input::placeholder { color: var(--wp-body); opacity: .8; }
+.sd-input:focus-visible { outline: 2px solid var(--sd-green-text); outline-offset: 1px; border-color: transparent; }
+.sd-input[aria-invalid='true'] { border-color: var(--wp-tone-rose, #d61a44); }
+.sd-pass { position: relative; }
+.sd-pass .sd-input { padding-right: 48px; }
+.sd-eye {
+  position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: 44px; height: 40px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--wp-body); cursor: pointer; border-radius: 6px;
+}
+.sd-eye:focus-visible, .sd-forgot:focus-visible, .sd-btn:focus-visible, .sd-out:focus-visible { outline: 2px solid var(--sd-green-text); outline-offset: 2px; }
+.sd-forgot {
+  align-self: flex-end; margin-top: 8px; min-height: 32px; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: var(--fw-semibold); color: var(--sd-green-text);
+}
+.sd-forgot:hover { text-decoration: underline; }
+.sd-msg { min-height: 20px; margin: 2px 0 6px; font-size: 13px; line-height: 1.4; color: var(--wp-body); }
+.sd-msg.is-error { color: var(--wp-tone-rose-ink, #b0123a); }
+:host-context([data-theme='dark']) .sd-msg.is-error { color: #f47b96; }
+.sd-btn {
+  min-height: 44px; border: 0; border-radius: 8px; background: var(--sd-green); color: #fff; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: var(--fw-semibold);
+}
+.sd-btn + .sd-btn { margin-top: 10px; }
+.sd-btn:hover { background: #42681f; }
+.sd-note { margin: 12px 0 0; font-size: 13px; color: var(--wp-body); text-align: center; }
+
+/* ---------- Mini SSO dashboard ---------- */
+.sd-dash { display: flex; min-height: 520px; background: var(--wp-panel-wash, var(--wp-panel)); }
+.sd-side { display: none; width: 190px; flex: none; padding: 16px 12px; background: var(--wp-panel); border-right: 1px solid var(--wp-panel-line); }
+.sd-side .sd-logo { height: 24px; margin: 0 0 12px 6px; }
+.sd-side ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.sd-side li { padding: 6px 8px; border-radius: 6px; }
+.sd-side li.is-on { background: color-mix(in srgb, var(--sd-green) 14%, transparent); color: var(--sd-green-text); font-weight: var(--fw-bold); }
+.sd-side li.sd-group { margin-top: 10px; padding-bottom: 2px; font-size: 11px; font-weight: var(--fw-bold); letter-spacing: .05em; text-transform: uppercase; color: var(--wp-body); }
+@container (min-width: 600px) { .sd-side { display: block; } }
+
+.sd-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sd-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--wp-panel); border-bottom: 1px solid var(--wp-panel-line); }
+.sd-search { flex: 1; max-width: 240px; padding: 8px 12px; border-radius: 8px; background: var(--wp-panel-wash, var(--wp-panel)); font-size: 13px; color: var(--wp-body); }
+.sd-avatar { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sd-green); color: #fff; font-size: 13px; font-weight: var(--fw-bold); }
+.sd-out {
+  min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--wp-panel-line); background: var(--wp-panel);
+  color: var(--wp-ink); font: inherit; font-size: 13px; font-weight: var(--fw-semibold); cursor: pointer;
+}
+.sd-body { padding: 16px; }
+.sd-welcome { margin: 0; font-size: 24px; font-weight: var(--fw-bold); line-height: 1.2; outline: none; }
+.sd-welcome span { color: var(--sd-green-text); }
+.sd-status { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--wp-body); overflow-wrap: anywhere; }
+.sd-head { margin: 16px 0 8px; font-size: 11px; font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--wp-body); }
+.sd-manage, .sd-apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sd-manage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sd-apps { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.sd-manage li, .sd-apps li {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: 14px;
+  border: 1px solid var(--wp-panel-line); background: var(--wp-panel); font-size: 14px; font-weight: var(--fw-semibold);
+}
+.sd-manage li { font-size: 15px; }
+.sd-manage img, .sd-apps img { width: 28px; height: 28px; flex: none; }

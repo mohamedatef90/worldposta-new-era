@@ -31,6 +31,7 @@ export const POSTA_STUDIO: ProductLanding = {
   sections: [
     {
       kind: 'hero',
+      logo: '/worldposta-assets/app-launcher/posta-studio.webp',
       tag: 'POSTA STUDIO',
       eyebrow: 'The photo editor for Posta Drive',
       title: { lead: 'Edit every photo.', accent: 'Right where it lives.' },

@@ -25,6 +25,7 @@
 }
 .pl-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
 .pl-hero__copy, .pl-hero__visual { min-width: 0; }
+.pl-hero__logo { display: block; width: 64px; height: 64px; margin: 0 0 16px; }
 .pl-hero h1 { margin: 0 0 20px; }
 .pl-hero .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
 .pl-tag {
@@ -212,7 +213,8 @@
 .pl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
 
 /* ---------- Code sample (Edge IO) ---------- */
-.pl-code { min-width: 0; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--wp-panel-line); background: var(--wp-console-frame, #0f172a); box-shadow: var(--wp-panel-shadow); }
+/* Code always sits on a dark editor so the light text stays readable in both themes. */
+.pl-code { min-width: 0; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--wp-panel-line); background: #0f1b2d; box-shadow: var(--wp-panel-shadow); }
 .pl-code__tabs { display: flex; gap: 4px; padding: 8px; overflow-x: auto; border-bottom: 1px solid rgb(255 255 255 / .1); }
 .pl-code__tabs button {
   flex-shrink: 0; min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--radius-md);

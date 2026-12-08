@@ -74,12 +74,16 @@ export type Visual =
       readonly dir?: 'rtl' | 'ltr';
     }
   | { readonly kind: 'code'; readonly label: string; readonly tabs: readonly CodeTab[]; readonly caption: string }
-  | { readonly kind: 'pair'; readonly label: string; readonly mocks: readonly Extract<Visual, { kind: 'mock' }>[] };
+  | { readonly kind: 'pair'; readonly label: string; readonly mocks: readonly Extract<Visual, { kind: 'mock' }>[] }
+  /** A working copy of the WorldPosta sign-in page that opens a small SSO dashboard. Nothing is sent. */
+  | { readonly kind: 'signin'; readonly label: string };
 
 export type MockVisual = Extract<Visual, { kind: 'mock' }>;
 
 export interface HeroSection {
   readonly kind: 'hero';
+  /** Product logo shown above the eyebrow (Posta Workspace family pages). */
+  readonly logo?: string;
   readonly tag: string;
   readonly eyebrow: string;
   readonly title: { readonly lead: string; readonly accent: string };

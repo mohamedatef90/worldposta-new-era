@@ -10,6 +10,7 @@
         <section class="pl-hero" [attr.aria-labelledby]="uid + '-title'">
           <div class="ds-container pl-hero__grid">
             <div class="pl-hero__copy">
+              @if (s.logo) {<img class="pl-hero__logo" [src]="s.logo" width="96" height="96" alt="" />}
               <p class="eyebrow"><span class="pl-tag">{{ s.tag }}</span> {{ s.eyebrow }}</p>
               <h1 [id]="uid + '-title'" class="hero-palette">{{ s.title.lead }}<br /><span class="hero-palette-green">{{ s.title.accent }}</span></h1>
               <p class="pl-lead">{{ s.lead }}</p>
@@ -323,7 +324,7 @@
   }
 </ng-template>
 
-<!-- Visual slot: a Remotion clip, a static mock, a pair of mocks or a code sample. -->
+<!-- Visual slot: a Remotion clip, a static mock, a pair of mocks, a code sample or the sign-in demo. -->
 <ng-template #visual let-v let-priority="priority" let-small="small" let-id="id">
   @switch (v.kind) {
     @case ('clip') {
@@ -338,6 +339,9 @@
           <ng-container *ngTemplateOutlet="mockBody; context: { $implicit: m, small: false }" />
         }
       </div>
+    }
+    @case ('signin') {
+      <app-signin-demo [label]="v.label" />
     }
     @case ('code') {
       <div class="pl-code">
@@ -357,8 +361,7 @@
         </div>
         @let tab = v.tabs[selectedTab(id)];
         <div class="pl-code__panel" role="tabpanel" [id]="uid + '-panel'" [attr.aria-labelledby]="uid + '-tab-' + selectedTab(id)" tabindex="0">
-          <pre><code>@for (line of tab.lines; track $index; let li = $index) {<span class="pl-code__line" [class.is-hl]="tab.highlight.includes(li)">{{ line }}</span>
-}</code></pre>
+          <pre><code>@for (line of tab.lines; track $index; let li = $index) {<span class="pl-code__line" [class.is-hl]="tab.highlight.includes(li)">{{ line }}</span>}</code></pre>
         </div>
         <p class="pl-code__caption">{{ v.caption }}</p>
       </div>

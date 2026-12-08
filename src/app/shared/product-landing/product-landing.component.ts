@@ -7,6 +7,7 @@ import { faArrowRight, faCheck, faChevronDown } from '@fortawesome/free-solid-sv
 import { MainNavLinksComponent } from '@/shared/main-nav-links/main-nav-links.component';
 import { PageJumpNavComponent, type JumpLink } from '@/shared/page-jump-nav/page-jump-nav.component';
 import { ProductVideoComponent } from '@/shared/product-video/product-video.component';
+import { SigninDemoComponent } from './signin-demo/signin-demo.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
 import type { CodeTab, LandingLink, ProductLanding } from './product-landing.model';
@@ -27,6 +28,7 @@ let nextId = 0;
     PageJumpNavComponent,
     ProductVideoComponent,
     RouterLink,
+    SigninDemoComponent,
     SiteFooterComponent,
     SiteHeaderComponent,
   ],

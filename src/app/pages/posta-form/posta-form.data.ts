@@ -31,6 +31,7 @@ export const POSTA_FORM: ProductLanding = {
   sections: [
     {
       kind: 'hero',
+      logo: '/worldposta-assets/app-launcher/posta-form.webp',
       tag: 'FREE',
       eyebrow: 'Included with every Posta account',
       title: { lead: 'Forms people love.', accent: 'Answers you can use.' },
@@ -116,9 +117,9 @@ export const POSTA_FORM: ProductLanding = {
             kind: 'mock',
             label: 'Three new responses arriving.',
             rows: [
-              { title: 'Sara Adel', meta: 'Sales Executive · 1 file', badge: 'now' },
-              { title: 'Omar Khaled', meta: 'Cloud Engineer · 1 file', badge: '2m', tone: 'muted' },
-              { title: 'Laila Mostafa', meta: 'Customer Support', badge: '9m', tone: 'muted' },
+              { title: 'Sarah Mitchell', meta: 'Sales Executive · 1 file', badge: 'now' },
+              { title: 'Oliver King', meta: 'Cloud Engineer · 1 file', badge: '2m', tone: 'muted' },
+              { title: 'Lily Foster', meta: 'Customer Support', badge: '9m', tone: 'muted' },
             ],
           },
         },

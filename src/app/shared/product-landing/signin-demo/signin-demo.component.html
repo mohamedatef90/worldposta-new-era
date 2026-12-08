@@ -1,0 +1,110 @@
+<section class="sd" [attr.aria-label]="label()">
+  @if (!signedIn()) {
+    <div class="sd-login">
+      <img class="sd-logo sd-logo--light" src="/worldposta-assets/WP-Logo.avif" width="600" height="154" alt="WorldPosta" />
+      <img class="sd-logo sd-logo--dark" src="/worldposta-assets/WP-Logo-Light.avif" width="600" height="154" alt="WorldPosta" />
+      <p class="sd-title">Welcome Back</p>
+      <p class="sd-sub">Sign in to your WorldPosta account</p>
+
+      <form class="sd-card" novalidate (submit)="submit($event)">
+        <label class="sd-label" [for]="uid + '-email'">Email <span aria-hidden="true">*</span></label>
+        <input
+          #emailInput
+          class="sd-input"
+          [id]="uid + '-email'"
+          type="text"
+          inputmode="email"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="you@company.com"
+          required
+          [value]="email()"
+          [attr.aria-invalid]="!!error() && !email().trim()"
+          [attr.aria-describedby]="uid + '-msg'"
+          (input)="onEmail($event)"
+        />
+
+        <label class="sd-label" [for]="uid + '-pass'">Password <span aria-hidden="true">*</span></label>
+        <div class="sd-pass">
+          <input
+            class="sd-input"
+            [id]="uid + '-pass'"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="off"
+            placeholder="Any password works"
+            required
+            [value]="password()"
+            [attr.aria-invalid]="!!error() && !password()"
+            [attr.aria-describedby]="uid + '-msg'"
+            (input)="onPassword($event)"
+          />
+          <button
+            type="button"
+            class="sd-eye"
+            [attr.aria-pressed]="showPassword()"
+            aria-label="Show password"
+            (click)="showPassword.set(!showPassword())"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3" />
+              @if (showPassword()) { <path d="M3 3l18 18" /> }
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="sd-forgot" [attr.aria-expanded]="hint()" [attr.aria-controls]="uid + '-msg'" (click)="hint.set(!hint())">Forgot password?</button>
+
+        <p class="sd-msg" [id]="uid + '-msg'" aria-live="polite" [class.is-error]="!!error()">
+          @if (error()) { {{ error() }} } @else if (hint()) { In this demo any password opens the dashboard. }
+        </p>
+
+        <button type="submit" class="sd-btn">Sign in</button>
+        <button type="button" class="sd-btn" (click)="passkey()">Sign in with a passkey</button>
+      </form>
+      <p class="sd-note">Demo only. Nothing you type leaves this page.</p>
+    </div>
+  } @else {
+    <div class="sd-dash">
+      <aside class="sd-side" aria-label="Dashboard menu (demo)">
+        <img class="sd-logo sd-logo--light" src="/worldposta-assets/WP-Logo.avif" width="600" height="154" alt="WorldPosta" />
+        <img class="sd-logo sd-logo--dark" src="/worldposta-assets/WP-Logo-Light.avif" width="600" height="154" alt="WorldPosta" />
+        <ul>
+          <li class="is-on">Dashboard</li>
+          <li class="sd-group">People</li>
+          <li>User Management</li>
+          <li>Companies</li>
+          <li class="sd-group">Identity &amp; Access</li>
+          <li>Auth Sources</li>
+          <li>SCIM</li>
+          <li>OAuth Clients</li>
+          <li class="sd-group">Audit &amp; Compliance</li>
+          <li>Action Logs</li>
+        </ul>
+      </aside>
+      <div class="sd-main">
+        <div class="sd-top">
+          <span class="sd-search" aria-hidden="true">Search…</span>
+          <span class="sd-avatar" aria-hidden="true">{{ initials() }}</span>
+          <button type="button" class="sd-out" (click)="signOut()">Sign out</button>
+        </div>
+        <div class="sd-body">
+          <p class="sd-welcome" #welcome tabindex="-1">Welcome, <span>{{ name() }}!</span></p>
+          <p class="sd-status" role="status">
+            Signed in as {{ email().trim() }} {{ method() === 'passkey' ? 'with a passkey' : 'with a password' }}. One sign-in, every app below.
+          </p>
+          <p class="sd-head">Manage · Admin only</p>
+          <ul class="sd-manage">
+            <li><img src="/worldposta-assets/app-launcher/cloudedge.webp" width="96" height="96" alt="" />CloudEdge</li>
+            <li><img src="/worldposta-assets/app-launcher/posta-admin.webp" width="96" height="96" alt="" />Posta</li>
+          </ul>
+          <p class="sd-head">Your apps · Posta Workspace</p>
+          <ul class="sd-apps">
+            @for (a of apps; track a[0]) {
+              <li><img [src]="'/worldposta-assets/app-launcher/' + a[1] + '.webp'" width="96" height="96" alt="" loading="lazy" />{{ a[0] }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  }
+</section>
