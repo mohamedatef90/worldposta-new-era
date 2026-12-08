@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, type ElementRef, computed, input, signal, viewChild } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faAndroid, faApple, faGooglePlay } from '@fortawesome/free-brands-svg-icons';
 import {
@@ -55,7 +55,11 @@ export class MobileAppShowcase {
   protected readonly homeDate = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   protected readonly homeDateShort = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
+  private readonly scanBtn = viewChild.required<ElementRef<HTMLButtonElement>>('scanBtn');
+  private readonly backBtn = viewChild.required<ElementRef<HTMLButtonElement>>('backBtn');
+
   private timer?: ReturnType<typeof setTimeout>;
+  private focusFrame = 0;
 
   protected openApp(): void {
     this.appOpen.set(true);
@@ -75,7 +79,18 @@ export class MobileAppShowcase {
     if (wasOpen) this.timer = setTimeout(() => this.appOpen.set(true), 500);
   }
 
+  /** Flip the card and move focus to the button on the face that is now shown. */
   protected toggleFlip(): void {
     this.flipped.update(v => !v);
+    const target = this.flipped() ? this.backBtn() : this.scanBtn();
+    // The new face turns visible halfway through the flip (see the card CSS); keep trying each frame until it can take focus.
+    cancelAnimationFrame(this.focusFrame);
+    let tries = 60;
+    const focus = () => {
+      const el = target.nativeElement;
+      el.focus({ preventScroll: true });
+      if (el.ownerDocument.activeElement !== el && --tries > 0) this.focusFrame = requestAnimationFrame(focus);
+    };
+    this.focusFrame = requestAnimationFrame(focus);
   }
 }

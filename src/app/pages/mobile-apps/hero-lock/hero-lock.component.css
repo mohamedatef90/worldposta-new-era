@@ -1,74 +1,102 @@
-:host { position:relative; display:flex; justify-content:center; align-items:center; min-height:450px; padding-block:12px; }
+:host { --pw:clamp(200px, 46%, 252px); --ov:26px; --edge:calc(50% + var(--pw) / 2 - var(--ov)); position:relative; display:flex; justify-content:center; align-items:center; min-height:clamp(470px, 46vw, 560px); padding-block:16px; }
 *, *::before, *::after { box-sizing:border-box; }
 p { margin:0; }
 
 /* ---------- Backdrop: brand glow + ring behind the phone ---------- */
 .backdrop { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
 .backdrop::before {
-  content:''; width:min(360px, 100%); aspect-ratio:1; border-radius:50%;
+  content:''; width:min(420px, 100%); aspect-ratio:1; border-radius:50%;
   background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--color-brand-green) 45%, transparent), transparent 60%),
              radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--color-action) 30%, transparent), transparent 60%);
   filter:blur(30px); opacity:.75;
 }
 .backdrop::after {
-  content:''; position:absolute; width:min(390px, 92%); aspect-ratio:1; border-radius:50%;
+  content:''; position:absolute; width:min(460px, 96%); aspect-ratio:1; border-radius:50%;
   border:1.5px dashed color-mix(in srgb, var(--color-brand-green) 45%, transparent);
 }
 
-/* ---------- Phone frame: exactly the iPhone frame of the app sections ---------- */
+/* ---------- Phone frame: the same iPhone frame as the app sections ---------- */
 .phone {
-  container-type:inline-size; position:relative; z-index:1; width:clamp(170px, 38%, 200px); aspect-ratio:9 / 19.5;
-  padding:1.6%; border-radius:16% / 7.4%; background:#0b0e12;
-  box-shadow:0 0 0 1.5px #3b4654, 0 30px 70px -20px rgba(0, 0, 0, .55);
+  --rim:linear-gradient(145deg, #8a929e 0%, #3a404a 22%, #c3c9d1 48%, #3b414b 72%, #8f96a2 100%);
+  container-type:inline-size; position:relative; z-index:1; display:grid; width:var(--pw); aspect-ratio:9 / 19.5;
+  padding:2.8%; border:3px solid transparent; border-radius:17% / 7.9%;
+  background:linear-gradient(#030405, #030405) padding-box, var(--rim) border-box;
+  box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .06), 0 2px 0 rgba(255, 255, 255, .08), 0 40px 80px -28px rgba(0, 0, 0, .7), 0 18px 36px -18px rgba(0, 0, 0, .5);
 }
-.phone::after { content:''; position:absolute; z-index:9; top:3.6%; left:50%; width:30%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:#000; }
-:host-context([data-theme='light']) .phone { background:linear-gradient(160deg, #f4f5f7, #d9dde2); box-shadow:0 0 0 1.5px #c4cad1, 0 30px 60px -24px rgba(15, 23, 42, .28); }
+.phone::after { content:''; position:absolute; z-index:9; top:2.6%; left:50%; width:31%; height:3.2%; transform:translateX(-50%); border-radius:99px; background:radial-gradient(circle at 78% 50%, #1b2a3d 0 9%, #0a0f16 10% 14%, #000 15%); }
+.side { position:absolute; z-index:-1; width:4px; border-radius:2px; background:var(--rim); }
+.side--action { left:-6px; top:17%; height:4.5%; }
+.side--vol-up { left:-6px; top:25%; height:8.5%; }
+.side--vol-down { left:-6px; top:35.5%; height:8.5%; }
+.side--power { right:-6px; top:27%; height:13%; }
+:host-context([data-theme='light']) .phone {
+  --rim:linear-gradient(145deg, #e9e6e1 0%, #a9a49c 22%, #f6f4f0 48%, #9e998f 72%, #dcd8d1 100%);
+  box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 70px -30px rgba(15, 23, 42, .45), 0 16px 30px -18px rgba(15, 23, 42, .3);
+}
 
-/* ---------- Lock screen: same wallpaper as the iPhones in the app sections ---------- */
+/* ---------- Lock screen: a real wallpaper photo, same in both site themes ---------- */
 .screen {
-  position:relative; width:100%; height:100%; overflow:hidden; border-radius:13.5% / 6.2%;
-  background:#fff;
-  color:#14301f; text-align:center; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ink:#f4f8f1; --note-bg:rgba(22, 30, 26, .5); --note-line:rgba(255, 255, 255, .12); --note-ink:#fff; --note-msg:rgba(255, 255, 255, .8);
+  position:relative; min-height:0; overflow:hidden; border-radius:13% / 6%;
+  background:#03140a;
+  color:var(--ink); text-align:center; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
-.status { position:relative; display:flex; justify-content:space-between; align-items:center; padding:6.6% 8.5% 0; font-size:3.8cqw; font-weight:600; }
+.wall { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.status { position:relative; display:flex; justify-content:space-between; align-items:center; padding:5.2% 9% 0; font-size:3.8cqw; font-weight:600; }
 .status__icons { display:flex; gap:1.4cqw; align-items:flex-end; }
-.status__icons i { width:1.2cqw; border-radius:1px; background:#14301f; }
+.status__icons i { width:1.2cqw; border-radius:1px; background:var(--ink); }
 .status__icons i:nth-child(1) { height:1.6cqw; } .status__icons i:nth-child(2) { height:2.3cqw; } .status__icons i:nth-child(3) { height:3cqw; }
-.status__icons b { margin-left:1.4cqw; width:6.4cqw; height:3.2cqw; border:1px solid rgba(20, 48, 31, .8); border-radius:1cqw; background:linear-gradient(90deg, #14301f 75%, transparent 75%) content-box; padding:.4cqw; }
+.status__icons b { margin-left:1.4cqw; width:6.4cqw; height:3.2cqw; border:1px solid var(--ink); border-radius:1cqw; background:linear-gradient(90deg, var(--ink) 75%, transparent 75%) content-box; padding:.4cqw; }
 .lock-icon { position:relative; display:block; width:4.6cqw; margin:6% auto 0; }
-.date, .time { color:#14301f; }
+.date, .time { color:var(--ink); }
 .date { position:relative; margin-top:1.5%; font-size:4.8cqw; font-weight:600; opacity:.92; }
-.time { position:relative; font-size:25cqw; font-weight:700; line-height:1; letter-spacing:-.03em;  }
+.time { position:relative; font-size:27cqw; font-weight:700; line-height:1; letter-spacing:-.03em; text-shadow:0 2px 18px rgba(0, 0, 0, .25); }
 
 /* ---------- Notifications ---------- */
-.notes { position:absolute; left:4.5%; right:4.5%; top:45%; display:flex; flex-direction:column; gap:2.4cqw; margin:0; padding:0; list-style:none; }
+.notes { position:absolute; left:4.5%; right:4.5%; top:39%; display:flex; flex-direction:column; gap:2.4cqw; margin:0; padding:0; list-style:none; }
 .note {
   display:flex; gap:3.2cqw; align-items:center; padding:3.2cqw 3.6cqw; border-radius:5.6cqw;
-  background:#f4f6f9; color:#293c51; text-align:left;
-  box-shadow:0 0 0 1px #e3e8ee, 0 6px 14px -10px rgba(10, 20, 30, .35);
-  animation:land .6s cubic-bezier(.2, .9, .3, 1.15) both;
+  background:var(--note-bg); color:var(--note-ink); text-align:left;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 0 0 1px var(--note-line), 0 6px 14px -10px rgba(10, 20, 30, .35);
+  animation:land .7s cubic-bezier(.2, .9, .3, 1.15) both, glow 1.6s ease-out .35s;
 }
-.note:nth-child(n + 2) { animation:none; }
+/* Each position has its own animation name, so a note replays the slide every time it moves down */
+.note:nth-child(2) { animation:push-a .5s cubic-bezier(.3, .8, .3, 1); }
+.note:nth-child(3) { animation:push-b .5s cubic-bezier(.3, .8, .3, 1); }
+.note:nth-child(4) { animation:push-c .5s cubic-bezier(.3, .8, .3, 1); }
 .note:nth-child(3) { opacity:.94; } .note:nth-child(4) { opacity:.82; }
 .note img { flex:none; width:10.5cqw; height:10.5cqw; border-radius:2.6cqw; background:#fff; box-shadow:0 0 0 1px #e3e8ee; }
 .note > div { min-width:0; flex:1; }
 .note__head { margin:0; display:flex; justify-content:space-between; gap:2cqw; font-size:3.9cqw; line-height:1.25; }
-.note__head b { color:#293c51; }
-.note__head small { font-size:3.3cqw; color:var(--color-action); font-weight:600; }
-.note__msg { margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:3.7cqw; line-height:1.3; color:#44546a; }
-@keyframes land { from { opacity:0; transform:translateY(-30%) scale(.92); } }
+.note__head b { color:var(--note-ink); }
+.note__head small { font-size:3.3cqw; color:var(--note-msg); font-weight:600; }
+.note__msg { margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:3.7cqw; line-height:1.3; color:var(--note-msg); }
+@keyframes land { from { opacity:0; transform:translateY(-70%) scale(.86); } }
+@keyframes glow { from { box-shadow:0 0 0 1px var(--note-line), 0 0 0 0 rgba(124, 192, 74, .8), 0 6px 14px -10px rgba(10, 20, 30, .35); } to { box-shadow:0 0 0 1px var(--note-line), 0 0 0 9px rgba(124, 192, 74, 0), 0 6px 14px -10px rgba(10, 20, 30, .35); } }
+@keyframes push-a { from { transform:translateY(-100%); } }
+@keyframes push-b { from { transform:translateY(-100%); } }
+@keyframes push-c { from { transform:translateY(-100%); } }
 
-.home-bar { position:absolute; left:38%; right:38%; bottom:1.6%; height:1.3cqw; border-radius:9em; background:rgba(15, 23, 42, .35); }
+.home-bar { position:absolute; left:36%; right:36%; bottom:1.8%; height:1.4cqw; border-radius:9em; background:var(--ink); opacity:.8; }
+
+/* Flashlight and camera, like a real lock screen */
+.quick { position:absolute; left:11%; right:11%; bottom:6.5%; display:flex; justify-content:space-between; }
+.quick__btn { display:grid; place-items:center; width:13cqw; height:13cqw; border-radius:50%; background:var(--note-bg); color:var(--ink); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 0 0 1px var(--note-line); }
+.quick__btn svg { width:46%; height:46%; }
+/* Glass reflection */
+.screen::after { content:''; position:absolute; z-index:7; inset:0; background:linear-gradient(115deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 28%, transparent 42%); pointer-events:none; }
+
 
 /* ---------- App badges around the phone ---------- */
 .badge {
-  position:absolute; z-index:2; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 8px;
+  position:absolute; z-index:2; display:flex; width:max-content; align-items:center; gap:10px; padding:8px 14px 8px 8px;
   border-radius:16px; background:var(--color-bg-secondary); border:1px solid var(--color-border);
   box-shadow:var(--shadow-md); animation:float 6s ease-in-out infinite;
 }
-.badge--mail { left:0; top:16%; }
-.badge--drive { right:0; top:42%; animation-delay:-2s; }
-.badge--link { left:4%; bottom:14%; animation-delay:-4s; }
+.badge--mail { right:var(--edge); top:17%; }
+.badge--drive { left:var(--edge); top:44%; animation-delay:-2s; }
+.badge--link { right:calc(var(--edge) + 12px); bottom:15%; animation-delay:-4s; }
 .badge__icon { position:relative; display:grid; flex:none; }
 .badge__icon img { width:44px; height:44px; border-radius:12px; background:#fff; }
 .badge__icon::after { content:''; position:absolute; inset:-4px; border-radius:15px; border:2px solid var(--color-action); opacity:0; }
@@ -83,14 +111,14 @@ p { margin:0; }
 
 /* The chip an app sends: flies from its badge into the phone */
 .flight {
-  position:absolute; z-index:6; padding:6px 12px; border-radius:999px; white-space:nowrap;
+  position:absolute; z-index:6; padding:7px 14px; border-radius:999px; white-space:nowrap;
   background:var(--color-action); color:#fff; font-size:12px; font-weight:var(--fw-semibold);
   box-shadow:0 10px 24px -10px rgba(0, 0, 0, .5); pointer-events:none;
   animation:fly .75s cubic-bezier(.5, 0, .3, 1) forwards;
 }
-.flight--mail { left:22px; top:calc(16% + 16px); }
-.flight--drive { right:22px; top:calc(42% + 16px); }
-.flight--link { left:calc(4% + 22px); bottom:calc(14% + 16px); }
+.flight--mail { right:calc(var(--edge) + 40px); top:calc(17% + 16px); }
+.flight--drive { left:calc(var(--edge) + 40px); top:calc(44% + 16px); }
+.flight--link { right:calc(var(--edge) + 52px); bottom:calc(15% + 16px); }
 @keyframes fly {
   0% { opacity:0; transform:translate(0, 0) scale(.6); }
   15% { opacity:1; transform:translate(calc(var(--dx) * .1), calc(var(--dy) * .1 - 14px)) scale(1); }
@@ -98,8 +126,9 @@ p { margin:0; }
   100% { opacity:0; transform:translate(var(--dx), var(--dy)) scale(.5); }
 }
 
-@media (max-width:560px) {
+@media (max-width:560px), (min-width:861px) and (max-width:1100px) {
+  :host { --ov:14px; }
   .badge { padding:6px; } .badge__text { display:none; }
   .badge__icon img { width:38px; height:38px; }
 }
-@media (prefers-reduced-motion:reduce) { .note, .badge, .flight { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .note, .note:nth-child(n), .badge, .flight { animation:none; } }

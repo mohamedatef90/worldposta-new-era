@@ -9,6 +9,10 @@
     <div class="devices">
       <!-- iPhone -->
       <div class="device device--ios" [class.device--off]="platform() !== 'ios'" [attr.aria-hidden]="platform() !== 'ios'">
+        <span class="side side--action" aria-hidden="true"></span>
+        <span class="side side--vol-up" aria-hidden="true"></span>
+        <span class="side side--vol-down" aria-hidden="true"></span>
+        <span class="side side--power" aria-hidden="true"></span>
         <div class="screen">
           <div class="ios-home">
             <p class="ios-home__clock">9:41</p>
@@ -87,7 +91,7 @@
     <p class="label"><span aria-hidden="true"></span>{{ app().name }}</p>
     <div class="card" [class.card--flipped]="flipped()">
       <div class="card__inner">
-        <article class="card__face" [attr.aria-hidden]="flipped()">
+        <article class="card__face" [attr.aria-hidden]="flipped()" [inert]="flipped()">
           <div class="card__head">
             <img class="card__icon" [ngSrc]="app().icon" alt="" width="160" height="160" />
             <div><h2>{{ app().name }}</h2><small>Free</small></div>
@@ -115,12 +119,12 @@
                 <fa-icon [icon]="icons.googlePlay" aria-hidden="true" /><span>Coming soon to<strong>Google Play</strong></span><em>Soon</em>
               </span>
             }
-            <button type="button" class="flip-btn" (click)="toggleFlip()" [attr.aria-label]="'Show the QR codes for ' + app().name"><fa-icon [icon]="icons.qr" aria-hidden="true" />Scan QR</button>
+            <button #scanBtn type="button" class="flip-btn" (click)="toggleFlip()" [attr.aria-label]="'Show the QR codes for ' + app().name"><fa-icon [icon]="icons.qr" aria-hidden="true" />Scan QR</button>
           </div>
           <a class="more" [href]="app().page">Learn more about {{ app().name }} <fa-icon [icon]="icons.more" aria-hidden="true" /></a>
         </article>
 
-        <article class="card__face card__face--back" [attr.aria-hidden]="!flipped()">
+        <article class="card__face card__face--back" [attr.aria-hidden]="!flipped()" [inert]="!flipped()">
           <img class="card__icon" [ngSrc]="app().icon" alt="" width="160" height="160" />
           <h2>{{ app().name }}</h2>
           <p>Scan with your phone camera to download {{ app().name }}.</p>
@@ -142,7 +146,7 @@
               <figcaption><fa-icon [icon]="icons.googlePlay" aria-hidden="true" />Google Play</figcaption>
             </figure>
           </div>
-          <button type="button" class="flip-btn" (click)="toggleFlip()"><fa-icon [icon]="icons.flipBack" aria-hidden="true" />Back</button>
+          <button #backBtn type="button" class="flip-btn" (click)="toggleFlip()"><fa-icon [icon]="icons.flipBack" aria-hidden="true" />Back</button>
         </article>
       </div>
     </div>
