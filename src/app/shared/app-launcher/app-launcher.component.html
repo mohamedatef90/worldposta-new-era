@@ -43,6 +43,18 @@
       }
     </ul>
 
+    <p class="launcher-group launcher-group--office" id="launcher-office">
+      <img [ngSrc]="officeLogo" width="96" height="96" alt="" />
+      Posta Office
+    </p>
+    <ul class="app-grid" aria-labelledby="launcher-office">
+      @for (app of office; track app.name) {
+        <li>
+          <ng-container *ngTemplateOutlet="tile; context: { $implicit: app }" />
+        </li>
+      }
+    </ul>
+
     <ul class="launcher-links" aria-label="Account and help">
       @for (link of links; track link.name) {
         <li>

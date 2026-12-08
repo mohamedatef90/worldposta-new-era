@@ -40,6 +40,9 @@
   color: var(--color-text-secondary);
 }
 
+.launcher-group--office { display: flex; align-items: center; gap: 8px; }
+.launcher-group--office img { width: 20px; height: 20px; }
+
 .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .app-grid--portals .app-icon { width: 52px; height: 52px; }
 

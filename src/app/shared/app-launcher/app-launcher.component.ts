@@ -3,11 +3,11 @@ import { Component, ElementRef, effect, inject, output, signal, viewChild } from
 import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faGaugeHigh, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { LAUNCHER_LINKS, LAUNCHER_PORTALS, LAUNCHER_WORKSPACE, type LauncherApp } from './app-launcher.data';
+import { LAUNCHER_LINKS, LAUNCHER_OFFICE, LAUNCHER_OFFICE_LOGO, LAUNCHER_PORTALS, LAUNCHER_WORKSPACE, type LauncherApp } from './app-launcher.data';
 
 /**
  * The 9-dot app launcher beside Login: a disclosure button and a panel of
- * WorldPosta portals, Posta Workspace apps and help links.
+ * WorldPosta portals, Posta Workspace apps, Posta Office editors and help links.
  *
  * It is a disclosure, not a menu or a modal: the panel holds ordinary links,
  * so Tab moves through them in reading order, and Escape, a click outside or
@@ -36,6 +36,8 @@ export class AppLauncherComponent {
   protected readonly open = signal(false);
   protected readonly portals = LAUNCHER_PORTALS;
   protected readonly workspace = LAUNCHER_WORKSPACE;
+  protected readonly office = LAUNCHER_OFFICE;
+  protected readonly officeLogo = LAUNCHER_OFFICE_LOGO;
   protected readonly links = LAUNCHER_LINKS;
   protected readonly icons = { dashboard: faGaugeHigh, close: faXmark };
 

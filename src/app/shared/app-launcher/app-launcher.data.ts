@@ -5,7 +5,8 @@ import { faBookOpen, faCreditCard, faHeadset } from '@fortawesome/free-solid-svg
  * Apps shown in the header's app launcher.
  *
  * Order is deliberate: the four portals people sign in to every day come
- * first, then the Posta Workspace apps, then account and help links.
+ * first, then the Posta Workspace apps, then the Posta Office editors, then
+ * account and help links.
  */
 export interface LauncherApp {
   readonly name: string;
@@ -43,10 +44,19 @@ export const LAUNCHER_WORKSPACE: readonly LauncherApp[] = [
   { name: 'Posta Link', description: 'Team chat and meetings', logo: `${ASSETS}/posta-link.webp`, href: 'https://link.worldposta.com' },
   { name: 'Posta Drive', description: 'Files and sharing', logo: `${ASSETS}/posta-drive.webp`, href: 'https://drive.worldposta.com' },
   { name: 'Posta Calendar', description: 'Schedules and meetings', logo: `${ASSETS}/posta-calendar.webp`, href: 'https://drive.worldposta.com/drive/calendar' },
-  { name: 'Posta Office', description: 'Documents, sheets and slides', logo: `${ASSETS}/posta-office.webp`, href: 'https://drive.worldposta.com/drive/my' },
   { name: 'Posta Note', description: 'Notes', logo: `${ASSETS}/posta-note.webp`, href: 'https://drive.worldposta.com/home' },
   { name: 'Posta Form', description: 'Online forms', logo: `${ASSETS}/posta-form.webp`, href: 'https://forms.worldposta.com' },
   { name: 'Posta Studio', description: 'Photo and logo design', logo: `${ASSETS}/posta-studio.webp`, href: 'https://drive.worldposta.com/photo/new' },
+];
+
+/** Posta Office: its own group, headed by the Office mark, holding the three editors. */
+export const LAUNCHER_OFFICE_LOGO = `${ASSETS}/posta-office.webp`;
+const OFFICE_HREF = 'https://drive.worldposta.com/drive/my';
+
+export const LAUNCHER_OFFICE: readonly LauncherApp[] = [
+  { name: 'Posta Word', description: 'Documents', logo: `${ASSETS}/posta-word.webp`, logoWidth: 192, logoHeight: 192, href: OFFICE_HREF },
+  { name: 'Posta Excel', description: 'Spreadsheets', logo: `${ASSETS}/posta-excel.webp`, logoWidth: 192, logoHeight: 192, href: OFFICE_HREF },
+  { name: 'Posta PowerPoint', description: 'Presentations', logo: `${ASSETS}/posta-powerpoint.webp`, logoWidth: 192, logoHeight: 192, href: OFFICE_HREF },
 ];
 
 export const LAUNCHER_LINKS: readonly LauncherLink[] = [
