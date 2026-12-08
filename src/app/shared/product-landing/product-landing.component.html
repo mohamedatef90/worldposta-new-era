@@ -377,6 +377,9 @@
     @if (m.title) {
       <div class="pl-mock__title">{{ m.title }}</div>
     }
+    @if (m.collage) {
+      <div class="pl-mock__collage"><span class="is-big"></span><span></span><span></span><span></span></div>
+    }
     @for (row of m.rows; track $index) {
       <div class="pl-mock__row">
         @if (row.tick !== undefined) {

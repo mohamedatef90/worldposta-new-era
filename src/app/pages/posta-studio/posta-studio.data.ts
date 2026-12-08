@@ -219,6 +219,7 @@ export const POSTA_STUDIO: ProductLanding = {
           visual: {
             kind: 'mock',
             label: 'Collage settings: the layout One large, the rest beside it, in Square or Tall shape.',
+            collage: true,
             rows: [{ title: 'One large, the rest beside it', tick: true }],
             tags: ['Square (1:1)', 'Tall (9:16)'],
           },

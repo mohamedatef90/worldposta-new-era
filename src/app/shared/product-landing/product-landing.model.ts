@@ -68,6 +68,8 @@ export type Visual =
       readonly title?: string;
       readonly rows: readonly MockRow[];
       readonly tags?: readonly string[];
+      /** Draw a collage preview (one large picture, three beside it) above the rows. */
+      readonly collage?: boolean;
       readonly lang?: string;
       readonly dir?: 'rtl' | 'ltr';
     }
