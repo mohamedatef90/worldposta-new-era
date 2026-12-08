@@ -1,0 +1,298 @@
+import {
+  faBullhorn,
+  faCalendarDays,
+  faCropSimple,
+  faEyeSlash,
+  faFileShield,
+  faFolderOpen,
+  faHouse,
+  faLayerGroup,
+  faMobileScreen,
+  faPalette,
+  faScrewdriverWrench,
+  faShieldHalved,
+  faShop,
+  faSliders,
+  faClockRotateLeft,
+  faWandMagicSparkles,
+  faImages,
+} from '@fortawesome/free-solid-svg-icons';
+import { clip, contact, signUp, type ProductLanding } from '@/shared/product-landing/product-landing.model';
+
+/**
+ * Posta Studio page. Copy is the CEO's text, used as written; the only change
+ * is the product name, Posta Photo → Posta Studio.
+ */
+export const POSTA_STUDIO: ProductLanding = {
+  slug: 'posta-studio',
+  product: 'Posta Studio',
+  description:
+    'Edit pictures right in Posta Drive: crop, adjust, retouch, add text and watermarks, redact and batch 100 pictures at once. Free with your Posta account.',
+  sections: [
+    {
+      kind: 'hero',
+      tag: 'POSTA STUDIO',
+      eyebrow: 'The photo editor for Posta Drive',
+      title: { lead: 'Edit every photo.', accent: 'Right where it lives.' },
+      lead: "Click a picture in Posta Drive and it opens in Posta Studio. Crop, fix the light, retouch, add text and watermarks, hide what shouldn't be seen, and save straight back to Drive. No downloads, no uploads, no extra software.",
+      primary: signUp('Start editing'),
+      secondary: contact('Talk to an expert'),
+      chips: ['Free with your Posta account', 'Saves back to Drive', '100 pictures at once'],
+      visual: clip('posta-studio-hero', 'Posta Studio editing mug-front.jpg: a crop, then exposure, contrast and warmth sliders, and the picture is saved to Drive as version 2.'),
+    },
+    {
+      kind: 'banner',
+      title: 'Your pictures are in Drive? Click and edit.',
+      text: 'No downloading, no re-uploading, no copies scattered across laptops. Posta Studio opens the picture from Drive and saves it back, with Drive keeping every earlier version.',
+      link: { label: 'See how it works', href: '#how' },
+    },
+    {
+      kind: 'jump',
+      links: [
+        { label: 'Benefits', href: '#benefits' },
+        { label: 'Editing', href: '#edit' },
+        { label: 'How it works', href: '#how' },
+        { label: 'All features', href: '#features' },
+        { label: 'Batch & collage', href: '#many' },
+        { label: 'Privacy', href: '#privacy' },
+        { label: 'FAQ', href: '#faq' },
+        signUp('Get started'),
+      ],
+    },
+    {
+      kind: 'cards',
+      id: 'benefits',
+      eyebrow: 'Posta Studio',
+      heading: { lead: 'Everything your team does to pictures.', accent: 'No other editor needed.', br: true },
+      intro: 'From a quick crop for social media to a full catalogue of product shots, Posta Studio covers the everyday work in one place, in the browser.',
+      items: [
+        { icon: faFolderOpen, title: 'Edit without leaving Drive', text: 'Open a picture from Drive, edit it, and save it back as a new version or a copy. Posta Studio keeps no copy of its own.' },
+        { icon: faSliders, title: 'Professional tools, made simple', text: 'Curves, colour mixer, local adjustments, layers with blend modes, selections and retouching, all with clear labels.' },
+        { icon: faImages, title: '100 pictures in one go', text: 'Resize, convert and compress a whole folder, add your look and watermark, and save your settings as a recipe.' },
+        { icon: faEyeSlash, title: 'Privacy built in', text: 'Redactions are burned into the pixels, and saving a copy removes the location and camera details.' },
+        { icon: faClockRotateLeft, title: 'Never lose your work', text: "Nothing changes until you save. Unsaved edits are kept as drafts, and a colleague's newer version is never overwritten." },
+        { icon: faMobileScreen, title: 'Computer, tablet or phone', text: "Works in Chrome, Edge, Firefox and Safari. Install it as an app and share pictures to it from your phone's gallery." },
+      ],
+    },
+    {
+      kind: 'split',
+      id: 'edit',
+      eyebrow: 'Editing',
+      heading: { lead: 'From flat to finished', accent: 'in a few clicks.', br: true },
+      intro: 'Start with Auto, then fine-tune. Hold Compare to see the original at any time.',
+      points: [
+        { title: 'Light and colour', text: 'Exposure, highlights, shadows, temperature, vibrance, a tone curve, a colour mixer and one-click white balance.' },
+        { title: 'Fix just one area', text: 'Brighten a dark doorway or deepen a sky with brush, radial and linear masks.' },
+        { title: '24 filters and your own LUTs', text: 'From Vivid to Teal & orange, with a strength slider, or import a .cube colour look file.' },
+        { title: 'Remove distractions', text: 'Spot heal dust and blemishes in one click, or heal and clone away bigger things.' },
+      ],
+      cta: signUp('Try the editor'),
+      visual: clip('posta-studio-compare', 'The original picture next to the edited copy, stepping through the filters Vivid, Golden, Teal & orange, Moody and Vintage.'),
+    },
+    {
+      kind: 'steps',
+      id: 'how',
+      eyebrow: 'Posta Studio',
+      heading: { lead: 'From Drive to done,', accent: 'in four steps.' },
+      intro: 'Here is how Posta Studio works:',
+      items: [
+        {
+          title: 'Open a picture',
+          text: 'Click it in Drive, choose Open with → Posta Studio, pick it from the home page, or share it from your phone.',
+          mock: {
+            kind: 'mock',
+            label: 'Where to open a picture from: recent pictures, My Drive or your computer.',
+            rows: [
+              { title: 'Recent', badge: '24', tone: 'muted' },
+              { title: 'My Drive' },
+              { title: 'Choose from computer' },
+            ],
+          },
+        },
+        {
+          title: 'Edit',
+          text: 'Crop, adjust, retouch, add text, logos and marks. Every change can be undone, and History takes you back to any step.',
+          mock: {
+            kind: 'mock',
+            label: 'Edit history: a crop for an Instagram post, an adjustment and a watermark.',
+            rows: [
+              { title: 'Crop · Instagram post (1:1)' },
+              { title: 'Adjust', badge: 'Changed' },
+              { title: 'Watermark · Bottom right' },
+            ],
+          },
+        },
+        {
+          title: 'Save back to Drive',
+          text: 'Save as a new version, or save a copy without the location. Saving carries on in the background while you keep working.',
+          mock: {
+            kind: 'mock',
+            label: 'Save options: a new version in Drive, an edited copy, or an export at 480 KB.',
+            rows: [
+              { title: 'Save as new version', badge: 'Drive', tone: 'blue' },
+              { title: 'Save as a copy (edited)' },
+              { title: 'Export · 480 KB at quality 82' },
+            ],
+          },
+        },
+        {
+          title: 'Reuse your style',
+          text: 'Save your colour work as a look, then apply it with your watermark to a whole batch of pictures.',
+          mock: {
+            kind: 'mock',
+            label: 'A saved look, a saved recipe and a finished batch of 48 pictures.',
+            rows: [
+              { title: 'My looks · Warm evening', badge: 'Use', tone: 'blue' },
+              { title: 'Recipe · Listing photos', badge: 'Saved' },
+              { title: 'Batch · 48 of 48 done', tick: true },
+            ],
+          },
+        },
+      ],
+      cta: signUp('Start editing'),
+      note: 'Already using Posta Drive? Click any picture to open it in Posta Studio.',
+    },
+    {
+      kind: 'features',
+      id: 'features',
+      eyebrow: 'Full feature list',
+      heading: { lead: 'All the tools you need,', accent: 'in one place.' },
+      cta: signUp('Get started'),
+      note: 'Opens JPEG, PNG, WebP, GIF, TIFF, BMP, AVIF, HEIC and Photoshop PSD.',
+      groups: [
+        {
+          title: 'Fix & frame',
+          icon: faCropSimple,
+          items: [
+            { title: 'Crop for every channel', text: 'Ready sizes for Instagram, stories, Facebook and X covers, LinkedIn banners, YouTube thumbnails and A4.' },
+            { title: 'Straighten & perspective', text: 'Draw a level line, and make leaning buildings and photographed documents stand square.' },
+            { title: 'Resize & print size', text: 'Pixels, percent, cm or inches, quick sizes, and the print resolution recorded in the file.' },
+            { title: 'Canvas, border & corners', text: 'Add space or a border, make it square for marketplaces, and round the corners.' },
+          ],
+        },
+        {
+          title: 'Light & colour',
+          icon: faPalette,
+          items: [
+            { title: 'Adjust & Auto', text: 'Light, colour, detail and effects sliders, Auto and one-click white balance.' },
+            { title: 'Curves & colour mixer', text: 'A tone curve per channel and hue, saturation and lightness for eight colours.' },
+            { title: 'Filters & LUTs', text: '24 filters with a strength slider, plus your own 3D .cube colour looks.' },
+            { title: 'Local adjustments', text: 'Change just one area with brush, radial or linear masks, up to 10 per picture.' },
+          ],
+        },
+        {
+          title: 'Retouch & create',
+          icon: faWandMagicSparkles,
+          items: [
+            { title: 'Spot heal, heal & clone', text: 'Remove dust, blemishes and small distractions, or copy one area over another.' },
+            { title: 'Text', text: '20 fonts including office look-alikes and Arabic fonts, with outline, shadow and background box.' },
+            { title: 'Mark up, numbers & stickers', text: 'Arrows, shapes, highlighter, numbered steps and stickers for screenshots and reports.' },
+            { title: 'Layers, selections & masks', text: 'Place logos and pictures, 16 blend modes, lasso, magic wand and select by colour.' },
+          ],
+        },
+        {
+          title: 'Protect & deliver',
+          icon: faShieldHalved,
+          items: [
+            { title: 'Redact for good', text: 'Solid box, pixelate or blur, removed from the pixels of the saved file.' },
+            { title: 'Photo details & location', text: 'See camera, date and location. Copies and downloads leave them out.' },
+            { title: 'Watermark', text: 'Text or logo, in one place or repeated across the picture, remembered for next time.' },
+            { title: 'Export to a file size', text: 'JPEG, PNG or WebP by quality, or the best quality that fits under a size you set.' },
+          ],
+        },
+      ],
+    },
+    {
+      kind: 'duo',
+      id: 'many',
+      eyebrow: 'Batch & collage',
+      heading: { lead: 'One picture or a hundred.', accent: 'Same quality, a fraction of the time.', br: true },
+      cards: [
+        {
+          title: 'Batch a whole folder in one go.',
+          text: 'Resize, convert and compress up to 100 pictures, add your saved look and watermark, and save new copies or new versions. Keep the settings as a recipe for next time.',
+          visual: clip('posta-studio-batch', 'A batch with the Web shop recipe: resize to 1600 px on the long side, a Bright look and an ACME logo watermark, with 8 of 8 new copies saved to Drive.'),
+        },
+        {
+          title: 'Collages in seconds.',
+          text: 'Pick 2 to 9 pictures, choose one of 8 layouts and a shape for the feed or a story, set spacing, corners and background, and save it to Drive.',
+          visual: {
+            kind: 'mock',
+            label: 'Collage settings: the layout One large, the rest beside it, in Square or Tall shape.',
+            rows: [{ title: 'One large, the rest beside it', tick: true }],
+            tags: ['Square (1:1)', 'Tall (9:16)'],
+          },
+        },
+      ],
+    },
+    {
+      kind: 'split',
+      id: 'privacy',
+      flip: true,
+      eyebrow: 'Privacy & safety',
+      heading: { lead: 'Share the picture.', accent: "Not what's hidden in it.", br: true },
+      intro: "Photos carry more than you see. Posta Studio shows you what's there and makes it easy to share safely.",
+      points: [
+        { title: "Redaction that can't be undone", text: 'Hide names, faces, number plates and signatures. What you hide is removed from the saved pixels, with no hidden preview left behind.' },
+        { title: 'Location and camera details', text: 'See exactly what the file holds. Save a copy or download, and the location and camera details are left out.' },
+        { title: 'Your pictures stay in your Drive', text: 'Editing happens in your browser and saves straight back to Drive, using your own Drive permissions.' },
+        { title: "Nobody's work gets overwritten", text: 'If a colleague saved a newer version while you were editing, Posta Studio stops and offers to save a copy instead.' },
+      ],
+      cta: signUp('Get started'),
+      visual: clip('posta-studio-redact', 'Redacting a staff ID card: the photo is blurred, the ID number and address are covered with solid boxes, and the copy is saved without the location.'),
+    },
+    {
+      kind: 'uses',
+      id: 'uses',
+      eyebrow: 'Posta Studio',
+      heading: { lead: 'Made for the pictures', accent: 'your business runs on.' },
+      intro: 'Whatever your team photographs, Posta Studio gets it ready to share.',
+      items: [
+        { icon: faBullhorn, title: 'Marketing & social', text: 'Posts, stories, banners and thumbnails at the right size, every time.', bullets: ['Sizes for every channel', 'Text with 20 fonts', 'Saved looks'] },
+        { icon: faShop, title: 'Online shops', text: 'Consistent product shots for your catalogue and marketplaces.', bullets: ['Batch 100 pictures', 'Make it square', 'Target file size'] },
+        { icon: faHouse, title: 'Property & real estate', text: 'Straight walls, bright rooms and branded listing photos.', bullets: ['Perspective fix', 'Logo watermark', 'Location removed on copy'] },
+        { icon: faScrewdriverWrench, title: 'Support & documentation', text: 'Screenshots with arrows, numbered steps and highlights.', bullets: ['Arrows & shapes', 'Numbered steps', 'Blur private data'] },
+        { icon: faFileShield, title: 'HR, legal & finance', text: 'Share scans and photos with personal details safely hidden.', bullets: ['Solid-box redaction', 'Photo details check', 'Square up documents'] },
+        { icon: faCalendarDays, title: 'Events & teams', text: 'Turn a day of photos into a finished set and a collage.', bullets: ['Share from your phone', 'Collages', 'Spot heal'] },
+      ],
+      band: {
+        heading: { lead: 'Give your team', accent: 'Posta Studio today.' },
+        text: 'Free with your Posta account. Your pictures stay in your Drive.',
+        cta: signUp('Get started'),
+        note: { before: 'Or', link: contact('talk to us'), after: "about your team's pictures." },
+      },
+    },
+    {
+      kind: 'faq',
+      id: 'faq',
+      eyebrow: 'FAQ',
+      heading: { lead: 'Questions?', accent: 'We have answers.' },
+      items: [
+        { q: 'What is Posta Studio?', a: "Posta Studio is WorldPosta's photo editor for Posta Drive. It opens pictures from Drive in your browser, gives you the tools to crop, adjust, retouch, annotate, watermark and redact them, and saves them back to Drive." },
+        { q: 'How much does it cost?', a: 'Posta Studio is free with your Posta account. Your administrator decides who can open, save and run batches.' },
+        { q: 'Does Posta Studio keep a copy of my pictures?', a: 'No. Your pictures stay in your Drive. Posta Studio edits them in your browser and saves them straight back, using your own Drive permissions.' },
+        { q: 'Which formats can I open and save?', a: 'It opens JPEG, PNG, WebP, GIF, TIFF, BMP, AVIF, HEIC (in Safari on Apple devices), Photoshop PSD (8-bit RGB or greyscale) and its own project files. It saves JPEG, PNG and WebP. HEIC and AVIF are saved as JPEG copies, and TIFF, BMP and GIF as PNG copies.' },
+        { q: 'Can I go back to the original?', a: "Yes. Nothing changes in Drive until you save, and Save as new version keeps the earlier versions in Drive's history. Save as a copy leaves the original untouched." },
+        { q: 'How do I share a photo without its location?', a: 'Choose Save as a copy, or Export and Download to this device. Both leave out the camera, location and other details.' },
+        { q: 'Can I edit many pictures at once?', a: 'Yes. Resize, convert and compress up to 100 pictures in a batch, add a saved look and watermark, and keep the settings as a recipe. Your organisation sets a daily limit on batch saves.' },
+        { q: 'Does it work on my phone?', a: 'Yes. Posta Studio works in the browser on phones and tablets, with the tools along the bottom of the screen. Install it as an app to share pictures to it from your gallery.' },
+      ],
+    },
+    {
+      kind: 'final',
+      eyebrow: 'Posta Studio',
+      heading: { lead: 'Better pictures.', accent: 'Without leaving Drive.', br: true },
+      text: 'Crop, adjust, retouch, watermark and redact your pictures, and batch a hundred at a time, free with your Posta account.',
+      primary: signUp('Start editing'),
+      secondary: contact('Talk to an expert'),
+      note: { before: 'Already a Posta Drive user? Right-click a picture and choose Open with → Posta Studio.' },
+      checks: [
+        'Opens and saves in Posta Drive',
+        'Adjust, retouch, text & layers',
+        'Batch 100 pictures & collages',
+        'Redaction & location control',
+        'Free with your Posta account',
+      ],
+    },
+  ],
+};

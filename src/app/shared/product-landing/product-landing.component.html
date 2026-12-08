@@ -1,0 +1,402 @@
+@let p = page();
+<app-site-header #header [solid]="true">
+  <app-main-nav-links nav-links />
+  <app-main-nav-links mobile-nav-links [mobile]="true" (linkClick)="header.closeMenu()" />
+</app-site-header>
+<main id="main-content" tabindex="-1" class="pl">
+  @for (s of p.sections; track $index) {
+    @switch (s.kind) {
+      @case ('hero') {
+        <section class="pl-hero" [attr.aria-labelledby]="uid + '-title'">
+          <div class="ds-container pl-hero__grid">
+            <div class="pl-hero__copy">
+              <p class="eyebrow"><span class="pl-tag">{{ s.tag }}</span> {{ s.eyebrow }}</p>
+              <h1 [id]="uid + '-title'" class="hero-palette">{{ s.title.lead }}<br /><span class="hero-palette-green">{{ s.title.accent }}</span></h1>
+              <p class="pl-lead">{{ s.lead }}</p>
+              <div class="pl-actions">
+                <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.primary, cls: 'primary-cta', arrow: true }" />
+                <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.secondary, cls: 'secondary-cta' }" />
+              </div>
+              <ul class="pl-chips" [attr.aria-label]="p.product + ' at a glance'">
+                @for (chip of s.chips; track chip) {
+                  <li><fa-icon [icon]="icons.check" aria-hidden="true" />{{ chip }}</li>
+                }
+              </ul>
+            </div>
+            <div class="pl-hero__visual">
+              <ng-container *ngTemplateOutlet="visual; context: { $implicit: s.visual, priority: true }" />
+            </div>
+          </div>
+        </section>
+      }
+      @case ('banner') {
+        <aside class="pl-banner" [attr.aria-labelledby]="uid + '-banner'">
+          <div class="ds-container">
+            <div class="pl-banner__inner">
+              <div>
+                <h2 [id]="uid + '-banner'">{{ s.title }}</h2>
+                <p>{{ s.text }}</p>
+              </div>
+              <a class="pl-text-link" [routerLink]="routePath(s.link)" [fragment]="routeFragment(s.link)">{{ s.link.label }} <fa-icon [icon]="icons.arrow" aria-hidden="true" /></a>
+            </div>
+          </div>
+        </aside>
+      }
+      @case ('jump') {
+        <nav appPageJumpNav [links]="jumpLinks()"></nav>
+      }
+      @case ('cards') {
+        <section class="pl-section" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <header class="pl-head pl-head--center">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              <p>{{ s.intro }}</p>
+            </header>
+            <ul class="pl-cards">
+              @for (item of s.items; track item.title) {
+                <li class="pl-card">
+                  <span class="pl-icon"><fa-icon [icon]="item.icon" aria-hidden="true" /></span>
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.text }}</p>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+      }
+      @case ('split') {
+        <section class="pl-section pl-section--tint" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container pl-split" [class.pl-split--flip]="s.flip">
+            <div class="pl-split__copy">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              <p class="pl-split__intro">{{ s.intro }}</p>
+              @if (s.points) {
+                <ul class="pl-points">
+                  @for (point of s.points; track point.title) {
+                    <li>
+                      <span class="pl-tick" aria-hidden="true"><fa-icon [icon]="icons.check" /></span>
+                      <div><strong>{{ point.title }}</strong><span>{{ point.text }}</span></div>
+                    </li>
+                  }
+                </ul>
+              }
+              @if (s.chips) {
+                <ul class="pl-tags">
+                  @for (chip of s.chips; track chip) {
+                    <li>{{ chip }}</li>
+                  }
+                </ul>
+              }
+              <div class="pl-actions">
+                <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.cta, cls: 'primary-cta', arrow: true }" />
+              </div>
+            </div>
+            <div class="pl-split__visual">
+              <ng-container *ngTemplateOutlet="visual; context: { $implicit: s.visual, id: s.id }" />
+            </div>
+          </div>
+        </section>
+      }
+      @case ('steps') {
+        <section class="pl-section" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <header class="pl-head pl-head--center">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              <p>{{ s.intro }}</p>
+            </header>
+            <ol class="pl-steps">
+              @for (step of s.items; track step.title; let i = $index) {
+                <li>
+                  <span class="pl-step__no" aria-hidden="true">{{ i + 1 }}</span>
+                  <h3>{{ step.title }}</h3>
+                  <p>{{ step.text }}</p>
+                  <ng-container *ngTemplateOutlet="visual; context: { $implicit: step.mock, small: true }" />
+                </li>
+              }
+            </ol>
+            <div class="pl-after">
+              <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.cta, cls: 'primary-cta', arrow: true }" />
+              <p class="pl-note">{{ s.note }}</p>
+            </div>
+          </div>
+        </section>
+      }
+      @case ('features') {
+        <section class="pl-section pl-section--tint" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <div class="pl-features__head">
+              <header class="pl-head">
+                <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+                <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              </header>
+              <div class="pl-features__cta">
+                <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.cta, cls: 'primary-cta', arrow: true }" />
+                <p class="pl-note">{{ s.note }}</p>
+              </div>
+            </div>
+            <div class="pl-groups">
+              @for (group of s.groups; track group.title) {
+                <div class="pl-group">
+                  <h3><span class="pl-icon pl-icon--sm"><fa-icon [icon]="group.icon" aria-hidden="true" /></span>{{ group.title }}</h3>
+                  <ul>
+                    @for (item of group.items; track item.title) {
+                      <li>
+                        <h4>{{ item.title }}</h4>
+                        <p>{{ item.text }}</p>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+      @case ('duo') {
+        <section class="pl-section" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <header class="pl-head pl-head--center">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+            </header>
+            <div class="pl-duo">
+              @for (card of s.cards; track card.title) {
+                <article class="pl-duo__card">
+                  <h3>{{ card.title }}</h3>
+                  <p>{{ card.text }}</p>
+                  <div class="pl-duo__visual">
+                    <ng-container *ngTemplateOutlet="visual; context: { $implicit: card.visual }" />
+                  </div>
+                </article>
+              }
+            </div>
+          </div>
+        </section>
+      }
+      @case ('uses') {
+        <section class="pl-section" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <header class="pl-head pl-head--center">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              <p>{{ s.intro }}</p>
+            </header>
+            <ul class="pl-cards">
+              @for (item of s.items; track item.title) {
+                <li class="pl-card">
+                  <span class="pl-icon pl-icon--blue"><fa-icon [icon]="item.icon" aria-hidden="true" /></span>
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.text }}</p>
+                  <ul class="pl-mini-checks">
+                    @for (b of item.bullets; track b) {
+                      <li><fa-icon [icon]="icons.check" aria-hidden="true" />{{ b }}</li>
+                    }
+                  </ul>
+                </li>
+              }
+            </ul>
+            <div class="pl-band">
+              <div>
+                <h2 class="pl-band__title"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.band.heading }" /></h2>
+                <p>{{ s.band.text }}</p>
+              </div>
+              <div class="pl-band__cta">
+                <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.band.cta, cls: 'primary-cta', arrow: true }" />
+                <p class="pl-note"><ng-container *ngTemplateOutlet="note; context: { $implicit: s.band.note }" /></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+      @case ('panels') {
+        <section class="pl-section pl-section--tint" [id]="sectionId(s.id)" [attr.aria-label]="s.panels[0].title">
+          <div class="ds-container pl-panels">
+            @for (panel of s.panels; track panel.title) {
+              <article class="pl-panel">
+                <h3>{{ panel.title }}</h3>
+                <p>{{ panel.text }}</p>
+                @if (panel.points) {
+                  <ul class="pl-points pl-points--grid">
+                    @for (point of panel.points; track point.title) {
+                      <li>
+                        <span class="pl-tick" aria-hidden="true"><fa-icon [icon]="icons.check" /></span>
+                        <div><strong>{{ point.title }}</strong><span>{{ point.text }}</span></div>
+                      </li>
+                    }
+                  </ul>
+                }
+                @if (panel.visual) {
+                  <ng-container *ngTemplateOutlet="visual; context: { $implicit: panel.visual }" />
+                }
+              </article>
+            }
+          </div>
+        </section>
+      }
+      @case ('templates') {
+        <section class="pl-section pl-section--tint" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container">
+            <header class="pl-head pl-head--center">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+              <p>{{ s.intro }}</p>
+            </header>
+            <ul class="pl-templates">
+              @for (t of s.items; track t.en) {
+                <li>
+                  <span class="pl-icon pl-icon--sm"><fa-icon [icon]="t.icon" aria-hidden="true" /></span>
+                  <span class="pl-templates__names"><strong>{{ t.en }}</strong><span lang="ar" dir="rtl">{{ t.ar }}</span></span>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+      }
+      @case ('faq') {
+        <section class="pl-section pl-section--tint" [id]="sectionId(s.id)" [attr.aria-labelledby]="sectionId(s.id) + '-title'">
+          <div class="ds-container pl-faq">
+            <header class="pl-head">
+              <p class="process-eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+              <h2 [id]="sectionId(s.id) + '-title'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+            </header>
+            <div class="pl-faq__list">
+              @for (item of s.items; track item.q) {
+                <details>
+                  <summary>{{ item.q }}<fa-icon [icon]="icons.chevron" aria-hidden="true" /></summary>
+                  <p>{{ item.a }}</p>
+                </details>
+              }
+            </div>
+          </div>
+        </section>
+      }
+      @case ('final') {
+        <section class="pl-section" [attr.aria-labelledby]="uid + '-final'">
+          <div class="ds-container">
+            <div class="pl-final">
+              <div class="pl-final__copy">
+                <p class="process-eyebrow pl-final__eyebrow"><span aria-hidden="true"></span>{{ s.eyebrow }}</p>
+                <h2 [id]="uid + '-final'"><ng-container *ngTemplateOutlet="heading; context: { $implicit: s.heading }" /></h2>
+                <p>{{ s.text }}</p>
+                <div class="pl-actions">
+                  <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.primary, cls: 'primary-cta', arrow: true }" />
+                  <ng-container *ngTemplateOutlet="cta; context: { $implicit: s.secondary, cls: 'secondary-cta' }" />
+                </div>
+                <p class="pl-note"><ng-container *ngTemplateOutlet="note; context: { $implicit: s.note }" /></p>
+              </div>
+              <ul class="pl-final__checks">
+                @for (c of s.checks; track c) {
+                  <li><span class="pl-tick" aria-hidden="true"><fa-icon [icon]="icons.check" /></span>{{ c }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+      }
+    }
+  }
+</main>
+<app-site-footer />
+
+<!-- Heading: lead, then the green accent, on a new line when `br` is set. -->
+<ng-template #heading let-h>{{ h.lead }}@if (h.accent) {@if (h.br) {<br />} @else {{{ ' ' }}}<span>{{ h.accent }}</span>}</ng-template>
+
+<!-- Line of text with an optional inline link. -->
+<ng-template #note let-n>{{ n.before }}@if (n.link) {{{ ' ' }}<ng-container *ngTemplateOutlet="inline; context: { $implicit: n.link }" />}@if (n.after) {{{ ' ' + n.after }}}</ng-template>
+<ng-template #inline let-link>
+  @if (link.external) {
+    <a class="pl-inline-link" [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}<span class="sr-only"> (opens in a new tab)</span></a>
+  } @else {
+    <a class="pl-inline-link" [routerLink]="routePath(link)" [fragment]="routeFragment(link)">{{ link.label }}</a>
+  }
+</ng-template>
+
+<!-- Call-to-action button. -->
+<ng-template #cta let-link let-cls="cls" let-arrow="arrow">
+  @if (link.external) {
+    <a [class]="cls" [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}@if (arrow) {<fa-icon [icon]="icons.arrow" aria-hidden="true" />}<span class="sr-only"> (opens in a new tab)</span></a>
+  } @else {
+    <a [class]="cls" [routerLink]="routePath(link)" [fragment]="routeFragment(link)">{{ link.label }}@if (arrow) {<fa-icon [icon]="icons.arrow" aria-hidden="true" />}</a>
+  }
+</ng-template>
+
+<!-- Visual slot: a Remotion clip, a static mock, a pair of mocks or a code sample. -->
+<ng-template #visual let-v let-priority="priority" let-small="small" let-id="id">
+  @switch (v.kind) {
+    @case ('clip') {
+      <div class="pl-frame"><app-product-video [clip]="v.clip" [priority]="!!priority" /></div>
+    }
+    @case ('mock') {
+      <ng-container *ngTemplateOutlet="mock; context: { $implicit: v, small: small }" />
+    }
+    @case ('pair') {
+      <div class="pl-pair" role="img" [attr.aria-label]="v.label">
+        @for (m of v.mocks; track $index) {
+          <ng-container *ngTemplateOutlet="mockBody; context: { $implicit: m, small: false }" />
+        }
+      </div>
+    }
+    @case ('code') {
+      <div class="pl-code">
+        <div class="pl-code__tabs" role="tablist" [attr.aria-label]="v.label">
+          @for (tab of v.tabs; track tab.label; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              [id]="uid + '-tab-' + i"
+              [attr.aria-selected]="selectedTab(id) === i"
+              [attr.aria-controls]="uid + '-panel'"
+              [attr.tabindex]="selectedTab(id) === i ? 0 : -1"
+              (click)="selectTab(id, i)"
+              (keydown)="onTabKey($event, id, v.tabs)"
+            >{{ tab.label }}</button>
+          }
+        </div>
+        @let tab = v.tabs[selectedTab(id)];
+        <div class="pl-code__panel" role="tabpanel" [id]="uid + '-panel'" [attr.aria-labelledby]="uid + '-tab-' + selectedTab(id)" tabindex="0">
+          <pre><code>@for (line of tab.lines; track $index; let li = $index) {<span class="pl-code__line" [class.is-hl]="tab.highlight.includes(li)">{{ line }}</span>
+}</code></pre>
+        </div>
+        <p class="pl-code__caption">{{ v.caption }}</p>
+      </div>
+    }
+  }
+</ng-template>
+
+<ng-template #mock let-m let-small="small">
+  <div class="pl-mock-wrap" role="img" [attr.aria-label]="m.label">
+    <ng-container *ngTemplateOutlet="mockBody; context: { $implicit: m, small: small }" />
+  </div>
+</ng-template>
+
+<ng-template #mockBody let-m let-small="small">
+  <div class="pl-mock" [class.pl-mock--small]="small" aria-hidden="true" [attr.lang]="m.lang ?? null" [attr.dir]="m.dir ?? null">
+    @if (m.title) {
+      <div class="pl-mock__title">{{ m.title }}</div>
+    }
+    @for (row of m.rows; track $index) {
+      <div class="pl-mock__row">
+        @if (row.tick !== undefined) {
+          <span class="pl-mock__tick" [class.is-on]="row.tick"></span>
+        }
+        <span class="pl-mock__text"><span class="pl-mock__name">{{ row.title }}</span>@if (row.meta) {<span class="pl-mock__meta">{{ row.meta }}</span>}</span>
+        @if (row.badge) {
+          <span class="pl-mock__badge" [attr.data-tone]="row.tone ?? 'green'">{{ row.badge }}</span>
+        }
+        @if (row.toggle !== undefined) {
+          <span class="pl-mock__switch" [class.is-on]="row.toggle"></span>
+        }
+      </div>
+    }
+    @if (m.tags) {
+      <div class="pl-mock__tags">
+        @for (tag of m.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+    }
+  </div>
+</ng-template>

@@ -40,6 +40,8 @@ export class SiteFooterComponent {
   protected readonly columns: readonly FooterColumn[] = [
     { title: 'Cloud & Operations', links: [
       { label: 'CloudEdge', href: '/cloudedge' },
+      { label: 'Edge IO', href: '/edge-io' },
+      { label: 'Posta Identity', href: '/posta-identity' },
       { label: 'SAP Cloud Operations', href: '/sap' },
       { label: 'SAP Basis Operations', href: '/sap-basis-operations' },
       { label: 'Seamless Migration', href: '/seamless-migration' },
@@ -50,6 +52,9 @@ export class SiteFooterComponent {
       { label: 'Posta Mail', href: '/posta' },
       { label: 'Posta Link', href: '/link' },
       { label: 'Posta Drive', href: '/drive' },
+      { label: 'Posta Form', href: '/posta-form' },
+      { label: 'Posta Note', href: '/posta-note' },
+      { label: 'Posta Studio', href: '/posta-studio' },
       { label: 'Posta Portal', href: '/posta-portal' },
     ] },
     { title: 'Explore WorldPosta', links: [

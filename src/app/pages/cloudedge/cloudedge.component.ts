@@ -173,8 +173,8 @@ export class CloudEdgeComponent {
   protected readonly ecosystemTiles: readonly EcosystemTile[] = [
     { label: 'Database as a Service', href: '#cloud-computing', colorClass: 'tile--sky', icon: faDatabase },
     { label: 'Kubernetes as a Service', href: '#cloud-computing', colorClass: 'tile--green', icon: faDharmachakra },
-    { label: 'Object Storage as a Service', href: '#cloud-computing', colorClass: 'tile--purple', icon: faCloud },
-    { label: 'Posta Identity as a Service', href: '#zero-trust', colorClass: 'tile--green', icon: faUser },
+    { label: 'Object Storage as a Service', href: '/edge-io', colorClass: 'tile--purple', icon: faCloud },
+    { label: 'Posta Identity as a Service', href: '/posta-identity', colorClass: 'tile--green', icon: faUser },
     { label: 'Backup as a Service', href: '#expert-support', colorClass: 'tile--sky', icon: faClockRotateLeft },
     { label: 'Veeam Cloud Connect', href: 'https://www.worldposta.com/veeam-cloud-connect', colorClass: 'tile--amber', icon: faCloudArrowUp },
     { label: 'SAP Cloud Solutions', href: '/sap', colorClass: 'tile--sky', logo: '/worldposta-assets/brand-logos/partners/sap.svg' },

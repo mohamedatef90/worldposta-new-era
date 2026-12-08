@@ -1,0 +1,10 @@
+<img [ngSrc]="poster()" [width]="clip().width" [height]="clip().height" alt="" [priority]="priority()" />
+@if (playing()) {
+  <!-- Keyed on the source so a theme switch builds a fresh video element. -->
+  @for (src of [mp4()]; track src) {
+    <video #video [poster]="poster()" [muted]="true" muted loop playsinline autoplay preload="none" aria-hidden="true" tabindex="-1">
+      <source [src]="webm()" type="video/webm" />
+      <source [src]="src" type="video/mp4" (error)="onError()" />
+    </video>
+  }
+}

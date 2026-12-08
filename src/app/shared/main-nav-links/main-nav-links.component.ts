@@ -5,7 +5,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faMobileScreen, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
-  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield,
+  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage,
 } from '@fortawesome/free-solid-svg-icons';
 
 interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
@@ -26,7 +26,7 @@ interface NavMenu {
  * Primary navigation, shared by the desktop bar and the mobile drawer.
  *
  * Follows the official sitemap. Items without a built page stay hidden until they ship:
- * Kubernetes, DBaaS, Posta Identity, Object Storage, Backup and Veeam (CloudEdge); Partner;
+ * Kubernetes, DBaaS, Backup and Veeam (CloudEdge); Partner;
  * Mission & Vision, Customer List, Our Impact, Leadership Team (About Us); Resources;
  * Help Center, Submit a Ticket, Contact Support, FAQs (Support).
  *
@@ -55,6 +55,8 @@ export class MainNavLinksComponent {
       groups: [{ title: 'Cloud services', items: [
         { name: 'Cloud Computing', description: 'Scalable IaaS, private cloud and Zero Trust', href: '/cloudedge', icon: faServer },
         { name: 'SAP Cloud Solutions', description: 'Managed SAP hosting, security and operations', href: '/sap', icon: faLayerGroup },
+        { name: 'Edge IO', description: 'S3-compatible object storage', href: '/edge-io', icon: faBucket },
+        { name: 'Posta Identity', description: 'Single sign-on, MFA and user management', href: '/posta-identity', icon: faFingerprint },
       ] }],
     },
     {
@@ -65,6 +67,9 @@ export class MainNavLinksComponent {
         { name: 'Posta Mail', description: 'Secure business email on your own domain', href: '/posta', icon: faEnvelopeOpenText },
         { name: 'Posta Drive', description: 'Files, sharing and team collaboration', href: '/drive', icon: faFolderOpen },
         { name: 'Posta Link', description: 'Team chat and video meetings', href: '/link', icon: faComments },
+        { name: 'Posta Form', description: 'Forms, surveys and quizzes', href: '/posta-form', icon: faClipboardList },
+        { name: 'Posta Note', description: 'Notes, checklists and notebooks', href: '/posta-note', icon: faNoteSticky },
+        { name: 'Posta Studio', description: 'Photo editor for Posta Drive', href: '/posta-studio', icon: faImage },
       ] }],
     },
     { id: 'posta-gate', label: 'Posta Gate', icon: faShieldHalved, tagline: 'Email Gateway & Security', href: '/posta-gate-security' },

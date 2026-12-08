@@ -29,7 +29,7 @@ export class PostaPricing {
     { name: 'Posta Drive', image: '/worldposta-assets/product-logos/posta-drive.png', width: 440, height: 318 },
     { name: 'Posta Link', image: '/worldposta-assets/product-logos/posta-link.png', width: 439, height: 419 },
     { name: 'Posta Calendar', image: '/worldposta-assets/product-logos/posta-calendar.png', width: 416, height: 421 },
-    { name: 'Posta Notes', image: '/worldposta-assets/product-logos/posta-note.png', width: 440, height: 414 },
+    { name: 'Posta Note', image: '/worldposta-assets/product-logos/posta-note.png', width: 440, height: 414 },
     { name: 'Office online', image: '/worldposta-assets/product-logos/posta-office.png', width: 420, height: 421 },
     { name: 'Posta Form', image: '/worldposta-assets/product-logos/posta-form.png', width: 126, height: 160 },
   ] as const;
@@ -56,7 +56,7 @@ export class PostaPricing {
       { label: 'Posta Drive storage', icon: faCloud, values: ['2 GB', '100 GB', '1 TB', '5 TB'] },
       { label: 'Office online', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
       { label: 'Document sharing', icon: faShare, values: ['Included', 'Included', 'Included', 'Included'] },
-      { label: 'Posta Notes', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
+      { label: 'Posta Note', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
       { label: 'Posta Form', icon: faFileLines, values: ['Included', 'Included', 'Included', 'Included'] },
     ] },
     { title: 'Chat and meetings', rows: [
