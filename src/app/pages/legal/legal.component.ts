@@ -36,15 +36,31 @@ export class LegalPage {
       const sections = this.doc.sections
         .map((s) => document.getElementById(s.id))
         .filter((el): el is HTMLElement => !!el);
+      // Track every section inside the reading band, not only the ones that
+      // just changed, and pick the first in page order. Above the first
+      // section (the intro) the first entry stays marked.
+      const inBand = new Set<string>();
+      const pick = () => {
+        const first = sections[0];
+        if (!first || first.getBoundingClientRect().top > innerHeight * 0.4) return this.active.set(this.doc.sections[0].id);
+        const hit = sections.find((el) => inBand.has(el.id));
+        if (hit) this.active.set(hit.id);
+      };
       const observer = new IntersectionObserver(
         (entries) => {
-          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible[0]) this.active.set(visible[0].target.id);
+          for (const e of entries) e.isIntersecting ? inBand.add(e.target.id) : inBand.delete(e.target.id);
+          pick();
         },
         { rootMargin: '-110px 0px -60% 0px' },
       );
       sections.forEach((el) => observer.observe(el));
-      destroyRef.onDestroy(() => observer.disconnect());
+      // The observer does not fire when the reader scrolls back into the intro.
+      const onScroll = () => pick();
+      addEventListener('scroll', onScroll, { passive: true });
+      destroyRef.onDestroy(() => {
+        observer.disconnect();
+        removeEventListener('scroll', onScroll);
+      });
     });
   }
 

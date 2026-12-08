@@ -1,5 +1,5 @@
 <app-site-header [solid]="true" />
-<main>
+<main id="main-content" tabindex="-1">
   <section class="lg-hero" aria-labelledby="lg-title">
     <div class="lg-wrap">
       <nav class="lg-crumbs" aria-label="Breadcrumb">
@@ -13,7 +13,8 @@
     </div>
   </section>
 
-  <div class="lg-wrap lg-layout">
+  <!-- One wrapper section, so the site reveal effect fades the body in once instead of shifting each policy section (which threw anchor jumps off by 40px). -->
+  <section class="lg-wrap lg-layout">
     <aside class="lg-aside">
       <details class="lg-toc" [open]="wide()">
         <summary [attr.tabindex]="wide() ? -1 : null">On this page</summary>
@@ -55,7 +56,7 @@
         </section>
       }
     </article>
-  </div>
+  </section>
 </main>
 <app-site-footer />
 
