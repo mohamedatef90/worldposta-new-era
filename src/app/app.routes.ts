@@ -24,6 +24,8 @@ export const routes: Routes = [
   { path: 'sap', loadComponent: () => import('./pages/sap/sap.component').then(m => m.Sap), title: 'SAP Cloud Operations | WorldPosta' },
   { path: 'seamless-migration', loadComponent: () => import('./pages/seamless-migration/seamless-migration.component').then(m => m.SeamlessMigration), title: 'Seamless Migration | WorldPosta' },
   { path: 'mobile-apps', loadComponent: () => import('./pages/mobile-apps/mobile-apps.component').then(m => m.MobileApps), title: 'Mobile Apps | WorldPosta' },
+  { path: 'privacy-policy', loadComponent: () => import('./pages/legal/legal.component').then(m => m.LegalPage), data: { doc: 'privacy' }, title: 'Privacy Policy | WorldPosta' },
+  { path: 'terms', loadComponent: () => import('./pages/legal/legal.component').then(m => m.LegalPage), data: { doc: 'terms' }, title: 'Terms of Service | WorldPosta' },
   { path: 'cloudspace', loadComponent: () => import('./pages/cloudspace/cloudspace.component').then(m => m.CloudSpace), title: 'CloudSpace — Collaboration & Productivity | WorldPosta' },
   {
     path: '',

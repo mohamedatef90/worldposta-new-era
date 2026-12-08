@@ -1,0 +1,74 @@
+<app-site-header [solid]="true" />
+<main>
+  <section class="lg-hero" aria-labelledby="lg-title">
+    <div class="lg-wrap">
+      <nav class="lg-crumbs" aria-label="Breadcrumb">
+        <ol><li><a routerLink="/">Home</a></li><li aria-current="page">{{ doc.crumb }}</li></ol>
+      </nav>
+      <p class="lg-eyebrow"><span aria-hidden="true"></span>{{ doc.eyebrow }}</p>
+      <h1 id="lg-title">{{ doc.title }}</h1>
+      @if (doc.effective) {
+        <p class="lg-effective">Effective {{ doc.effective }}</p>
+      }
+    </div>
+  </section>
+
+  <div class="lg-wrap lg-layout">
+    <aside class="lg-aside">
+      <details class="lg-toc" [open]="wide()">
+        <summary [attr.tabindex]="wide() ? -1 : null">On this page</summary>
+        <nav aria-label="On this page">
+          <ol>
+            @for (s of doc.sections; track s.id; let i = $index) {
+              <li>
+                <a [routerLink]="[]" [fragment]="s.id" [class.is-active]="active() === s.id" [attr.aria-current]="active() === s.id ? 'true' : null">
+                  <span class="lg-num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ s.title }}
+                </a>
+              </li>
+            }
+          </ol>
+        </nav>
+      </details>
+    </aside>
+
+    <article class="lg-body">
+      <div class="lg-lead">
+        @for (para of doc.lead; track $index) {
+          <p><ng-container *ngTemplateOutlet="inline; context: { $implicit: para }" /></p>
+        }
+      </div>
+
+      @for (s of doc.sections; track s.id; let i = $index) {
+        <section class="lg-section" [id]="s.id" [attr.aria-labelledby]="s.id + '-title'">
+          <h2 [id]="s.id + '-title'"><span class="lg-num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ s.title }}</h2>
+          @for (b of s.blocks; track $index) {
+            @switch (b.kind) {
+              @case ('h') { <h3>{{ b.text }}</h3> }
+              @case ('p') { <p><ng-container *ngTemplateOutlet="inline; context: { $implicit: b.text }" /></p> }
+              @case ('ul') {
+                <ul>
+                  @for (item of b.items; track item) { <li>{{ item }}</li> }
+                </ul>
+              }
+            }
+          }
+        </section>
+      }
+    </article>
+  </div>
+</main>
+<app-site-footer />
+
+<ng-template #inline let-parts>
+  @for (part of parts; track $index) {
+    @if (isLink(part)) {
+      @if (isRoute(part.href)) {
+        <a [routerLink]="part.href">{{ part.text }}</a>
+      } @else if (isExternal(part.href)) {
+        <a [href]="part.href" target="_blank" rel="noopener noreferrer">{{ part.text }}<span class="sr-only"> (opens in a new tab)</span></a>
+      } @else {
+        <a [href]="part.href">{{ part.text }}</a>
+      }
+    } @else {{{ part }}}
+  }
+</ng-template>
