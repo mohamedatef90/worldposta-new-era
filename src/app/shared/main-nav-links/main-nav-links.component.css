@@ -36,8 +36,12 @@
 .mega-item:hover .item-arrow,.mega-item:focus-visible .item-arrow{opacity:1;transform:none}
 @keyframes mega-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.mega{animation:none}.chevron,.item-arrow,.mega-overview fa-icon{transition:none}}
-/* Tight desktop widths: drop the tab icons so all six tabs keep one line. */
-@media(min-width:1200px) and (max-width:1379px){.tab-icon{display:none}.nav-tab{padding-inline:10px}}
+/* Tight desktop widths: the bar holds eight tabs, so below 1680px the tab
+   icons go and the padding tightens, keeping every tab on one line and clear
+   of the logo and the header controls. */
+@media(min-width:1200px) and (max-width:1679px){.tab-icon{display:none}.nav-tab{padding-inline:9px}}
+@media(min-width:1200px) and (max-width:1365px){.nav-tab{padding-inline:6px;font-size:13.5px}}
+@media(min-width:1200px) and (max-width:1279px){.nav-tab{padding-inline:5px;font-size:13px}}
 
 /* Mobile drawer: an accordion, same data. */
 .is-mobile{width:100%}
