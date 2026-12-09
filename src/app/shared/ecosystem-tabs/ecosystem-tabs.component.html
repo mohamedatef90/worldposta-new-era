@@ -32,8 +32,8 @@
         <div class="tabs-sidebar__inner">
         @if (homeMode()) {
           <div class="home-categories" role="group" aria-label="Service category">
-            <button type="button" [class.active]="homeCategory() === 'cloud-infrastructure'" [attr.aria-pressed]="homeCategory() === 'cloud-infrastructure'" (click)="selectCategory('cloud-infrastructure')">CloudEdge</button>
-            <button type="button" [class.active]="homeCategory() === 'collaboration'" [attr.aria-pressed]="homeCategory() === 'collaboration'" (click)="selectCategory('collaboration')">Posta Workspace</button>
+            <button type="button" [class.active]="homeCategory() === 'cloud-infrastructure'" [attr.aria-pressed]="homeCategory() === 'cloud-infrastructure'" (click)="selectCategory('cloud-infrastructure')"><img src="/worldposta-assets/app-launcher/cloudedge.webp" width="20" height="20" alt="" />CloudEdge</button>
+            <button type="button" [class.active]="homeCategory() === 'collaboration'" [class.home-categories__hint]="!workspaceSeen()" [attr.aria-pressed]="homeCategory() === 'collaboration'" (click)="selectCategory('collaboration')"><img src="/worldposta-assets/app-launcher/posta-admin.webp" width="20" height="20" alt="" />Posta Workspace</button>
           </div>
         }
         @for (group of visibleGroups(); track group.id) {
