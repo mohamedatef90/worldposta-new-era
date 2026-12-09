@@ -76,7 +76,9 @@ export type Visual =
   | { readonly kind: 'code'; readonly label: string; readonly tabs: readonly CodeTab[]; readonly caption: string }
   | { readonly kind: 'pair'; readonly label: string; readonly mocks: readonly Extract<Visual, { kind: 'mock' }>[] }
   /** A working copy of the WorldPosta sign-in page that opens a small SSO dashboard. Nothing is sent. */
-  | { readonly kind: 'signin'; readonly label: string };
+  | { readonly kind: 'signin'; readonly label: string }
+  /** Posta Studio: one photo, every tool, saved back to Drive. Animated. */
+  | { readonly kind: 'studio-tools'; readonly label: string };
 
 export type MockVisual = Extract<Visual, { kind: 'mock' }>;
 

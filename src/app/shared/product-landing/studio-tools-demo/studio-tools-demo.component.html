@@ -1,0 +1,43 @@
+<div class="sd" role="img" [attr.aria-label]="label()">
+  <div class="win" aria-hidden="true">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <img src="/worldposta-assets/app-launcher/posta-studio.webp" width="16" height="16" alt="" />
+      <b>Posta Studio</b> <small>/ mug-front.jpg</small>
+      <span class="av">WP</span>
+    </div>
+    <div class="body">
+      <div class="tools">
+        @for (t of tools; track t.id; let i = $index) {
+          <span [class.on]="step() === i">{{ t.glyph }}</span>
+        }
+      </div>
+      <div class="canvas">
+        <div class="pic">
+          <img class="photo" [class.photo--raw]="!edited()" [class.photo--zoom]="zoomed()" src="/worldposta-assets/product-photos/studio/mug.webp" width="640" height="480" alt="" />
+          <span class="stain" [class.stain--gone]="stainGone()"></span>
+          <span class="brush" [class.brush--on]="brush()" [class.brush--move]="stainGone()"></span>
+          <span class="tag" [class.tag--hidden]="blurred()">LOT 4471</span>
+          <span class="redact" [class.redact--on]="redactBox()"></span>
+          <span class="txt">{{ text() }}</span>
+          <span class="wm" [class.wm--on]="watermark()">WORLDPOSTA</span>
+          <span class="crop" [class.crop--on]="cropOn()" [class.crop--tight]="cropTight()"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="ptag">{{ step() >= 0 && step() < 6 ? tools[step()].label : 'Adjust' }}</span>
+        <div class="sl"><span>Exposure<em>{{ edited() ? '+18' : '0' }}</em></span><b><i [style.width.%]="edited() ? 72 : 50"></i></b></div>
+        <div class="sl"><span>Contrast<em>{{ edited() ? '+12' : '0' }}</em></span><b><i [style.width.%]="edited() ? 64 : 50"></i></b></div>
+        <div class="sl"><span>Warmth<em>{{ edited() ? '+8' : '0' }}</em></span><b><i [style.width.%]="edited() ? 60 : 50"></i></b></div>
+        <span class="save" [class.save--press]="pressing()">Save to Drive</span>
+      </div>
+    </div>
+    <span class="toast" [class.toast--on]="toast()">✓ Saved to Posta Drive as <b>version 2</b></span>
+  </div>
+  <div class="steps" aria-hidden="true">
+    @for (t of tools; track t.id; let i = $index) {
+      <span [class.on]="step() === i">{{ t.label }}</span>
+    }
+    <span [class.on]="step() === 6">Saved to Drive</span>
+  </div>
+</div>
