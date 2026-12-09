@@ -1139,3 +1139,12 @@ main section.os :is(.os-green-text,.s2-num,.s2-quote figcaption span,.s2-kicker 
 
 
 
+
+/* What We Believe: text sits under the heading, like Our Vision */
+.os-stack{max-width:760px;margin-bottom:32px}
+.os-stack .os-lead{margin-top:16px}
+.os-stack .os-lead + .os-lead{margin-top:10px}
+/* Our Services: heading and text on the left, framed image on the right at the same size as Our Vision */
+.s2-split--media{align-items:center}
+.s2-split--media > div > p + p{margin-top:14px !important}
+.s2-framed img{object-position:center}

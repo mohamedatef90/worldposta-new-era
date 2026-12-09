@@ -1403,7 +1403,6 @@ button, input, select { font-family:inherit; }
 .compliance-visual img { display:block; width:100%; height:auto; mix-blend-mode:multiply;
   -webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 50%, var(--wp-black) 62%, transparent 100%);
   mask-image:radial-gradient(ellipse 62% 70% at 50% 50%, var(--wp-black) 62%, transparent 100%); }
-[data-theme='dark'] .compliance-visual img { mix-blend-mode:normal; opacity:.92; }
 @media (max-width:900px) {
 .compliance-visual { width:100%; max-width:520px; margin:var(--space-md) auto 0; }
 }
@@ -1414,6 +1413,12 @@ button, input, select { font-family:inherit; }
 .compliance-visual img {
   -webkit-mask-image:radial-gradient(ellipse 58% 64% at 52% 52%, var(--wp-black) 55%, transparent 98%) !important;
   mask-image:radial-gradient(ellipse 58% 64% at 52% 52%, var(--wp-black) 55%, transparent 98%) !important; }
+/* Dark theme: the photo has a white background, so show it as a clean photo card instead of blending it into the page */
+:host-context([data-theme='dark']) .compliance-visual img {
+  mix-blend-mode:normal; aspect-ratio:4 / 3; object-fit:cover; object-position:78% 40%;
+  border:1px solid var(--color-border); border-radius:var(--radius-xl, 16px); box-shadow:0 24px 50px -28px rgba(0, 0, 0, .7);
+  -webkit-mask-image:none !important; mask-image:none !important; }
+:host-context([data-theme='dark']) .compliance-visual { max-width:440px; }
 #start .note-strip > li { align-items:center; }
 #start .perk-row { gap:36px; }
 #start .perk-row li { justify-items:start; text-align:left; }
