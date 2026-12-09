@@ -231,3 +231,7 @@
 :is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support,.contact) a{min-height:48px;padding:12px 24px;gap:16px;font-size:14px;font-weight:var(--fw-semibold,600);display:inline-flex;align-items:center;justify-content:center}
 .consultation-form button,.final-form button{min-height:52px;padding:12px 24px;gap:16px;font-size:16px;font-weight:var(--fw-semibold,600)}
 @media(max-width:760px){.hero .actions a{width:100%}:is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support) a{width:100%}}
+
+/* Dark mode: the white 3D illustrations are re-rendered as night scenes (same image, colors kept) instead of white boxes */
+:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.95);mix-blend-mode:normal}
+:host-context([data-theme='dark']) :is(.ms-art,.fa2-art) img{border-radius:inherit}

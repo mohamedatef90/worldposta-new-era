@@ -454,3 +454,10 @@ main .portal-contact-art img{
 @media(max-width:640px){.pf-panel{padding:var(--space-lg)}.pf-list{grid-template-columns:minmax(0,1fr)}.pf-title{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.pf-rail button{transition:none}}
 .portal-contact-cta .portal-contact-submit{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;margin-top:var(--space-md)}
+
+/* Dark mode: tone down the bright admin screenshots */
+:host-context([data-theme='dark']) :is(.hero-shell,.hero-phone,.portal-brand-screen) img{filter:brightness(.9)}
+
+/* Dark mode: White-label preview shows the admin console in dark theme; the brand tint and logo stay live */
+:host-context([data-theme='dark']) .portal-brand-screen img{filter:invert(.9) hue-rotate(180deg) saturate(1.1)}
+:host-context([data-theme='dark']) .portal-brand-logo{background:#1a1a1a;color:#e5e7eb;border-right-color:#333}

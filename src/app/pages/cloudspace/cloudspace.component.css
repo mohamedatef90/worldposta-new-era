@@ -550,3 +550,6 @@ main .datasheet-card{padding-left:clamp(18px,2.4vw,32px);padding-right:clamp(18p
 .ecosystem-tool .mark{width:47px;height:47px;object-fit:contain;margin-bottom:12px}
 @media(max-width:600px){.cs-hero .hero .tool-list .mark{width:40px;height:40px}}
 .cs-cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.cs-cta-actions .button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* Dark mode: the Connect mockup sits on its own soft light card (multiply on a dark page made it muddy) */
+:host-context([data-theme='dark']) .connect-artwork{background:linear-gradient(160deg,#f6f9fc,#e6edf5);border-radius:22px;overflow:hidden;filter:brightness(.93);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}

@@ -288,3 +288,6 @@
 .trial-signup-layout .trial-perks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .trial-signup-layout .link-trial-cta{order:2}
 @media(max-width:560px){.trial-signup-layout .trial-perks{grid-template-columns:1fr}}
+
+/* Dark mode: soften the white team cards so they don't glare */
+:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:brightness(.9) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
