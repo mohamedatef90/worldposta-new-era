@@ -160,12 +160,15 @@ export class EcosystemTabsComponent {
 
   protected readonly tabGroups = computed(() => this.catalogue().groups);
   protected readonly homeCategory = signal('cloud-infrastructure');
+  /** The Posta Workspace tab pulses until the visitor opens it once. */
+  protected readonly workspaceSeen = signal(false);
   protected readonly visibleGroups = computed(() => this.homeMode()
     ? this.tabGroups().filter(group => group.id === this.homeCategory() || group.id === 'management')
     : this.tabGroups());
 
   protected selectCategory(id: string): void {
     this.homeCategory.set(id);
+    if (id === 'collaboration') this.workspaceSeen.set(true);
     const first = this.tabGroups().find(group => group.id === id)?.items[0];
     if (first) {
       this.activeTabId.set(first.id);

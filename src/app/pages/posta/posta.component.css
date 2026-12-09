@@ -1567,6 +1567,10 @@ button, input, select { font-family:inherit; }
 .mobile-app { display:grid; grid-template-columns:minmax(0, 6fr) minmax(0, 5fr); gap:clamp(24px, 4vw, 56px); align-items:center; }
 .mobile-app__new { display:inline-flex; align-items:center; gap:10px; margin:0 0 var(--space-lg); padding:6px 14px 6px 6px; border:1px solid color-mix(in srgb, var(--wp-green) 35%, transparent); border-radius:999px; background:color-mix(in srgb, var(--wp-green) 10%, transparent); color:var(--wp-ink); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); }
 .mobile-app__new span { padding:2px 10px; border-radius:999px; background:var(--wp-green); color:var(--color-bg-primary); font-size:12px; font-weight:var(--fw-bold); letter-spacing:.03em; text-transform:uppercase; }
+.mobile-app__features { display:grid; gap:12px; margin:0 0 var(--space-lg); padding:0; list-style:none; }
+.mobile-app__features li { display:flex; align-items:center; gap:12px; color:var(--color-text-primary); font-size:16px; font-weight:var(--fw-semibold); }
+.mobile-app__features li::before { content:''; flex:none; width:22px; height:22px; border-radius:50%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center / 13px no-repeat, var(--color-action); }
+.mobile-app__download { margin:0 0 12px; color:var(--color-text-secondary); font-size:14px; font-weight:var(--fw-bold); letter-spacing:.02em; }
 .mobile-app__stores { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 .store-btn { position:relative; display:inline-flex; align-items:center; gap:7px; width:136px; min-height:42px; padding:4px 10px; border:1px solid #3a4350; border-radius:12px; background:#000; color:#fff; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
 .store-btn fa-icon { font-size:18px; }
