@@ -80,7 +80,7 @@
         @for (industry of automationIndustries; track industry.title) {
           <article [class]="'industry-card tone-' + industry.tone">
             <div class="industry-photo"><img [ngSrc]="'/worldposta-assets/it-automation-industry-' + industry.id + '.avif'" width="960" height="600" [alt]="industry.alt" /><span class="industry-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path [attr.d]="industry.icon" /></svg></span></div>
-            <div class="industry-card-copy"><h3>{{ industry.title }}</h3><p>{{ industry.description }}</p><a href="/wpsys" [attr.aria-label]="'Read more about IT solutions for ' + industry.title">Read more <span aria-hidden="true">→</span></a></div>
+            <div class="industry-card-copy"><h3>{{ industry.title }}</h3><p>{{ industry.description }}</p></div>
           </article>
         }
       </div>
