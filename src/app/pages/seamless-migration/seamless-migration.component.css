@@ -217,3 +217,21 @@
 .mp-top .mp-head{max-width:none;margin:0}
 .mp-top .mp-art{max-width:none;margin:0}
 @media(max-width:1100px){.mp-top{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}}
+
+/* Hero typography and left edge in line with the rest of the page (and the other product heroes) */
+@media (min-width:1101px){ .hero{ padding-left:3.8%; } .challenge{ padding-left:3.8%; padding-right:3.8%; } }
+.lead{ font-size:17px; line-height:1.35; font-weight:var(--fw-medium,500); max-width:565px; }
+.hero .copy .eyebrow{ margin-bottom:24px; }
+.hero .copy h1{ margin-bottom:15px; }
+.benefits strong{ font-size:15px; font-weight:var(--fw-bold); text-transform:none; line-height:1.3; letter-spacing:normal; }
+
+/* Buttons: match the site-wide button size used on the other pages (ds-btn) */
+.hero .actions{gap:var(--space-md)}
+.hero .actions a{flex:0 0 auto;width:auto;min-height:48px;padding:12px 28px;gap:10px;font-size:15px;font-weight:var(--fw-semibold,600)}
+:is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support,.contact) a{min-height:48px;padding:12px 24px;gap:16px;font-size:14px;font-weight:var(--fw-semibold,600);display:inline-flex;align-items:center;justify-content:center}
+.consultation-form button,.final-form button{min-height:52px;padding:12px 24px;gap:16px;font-size:16px;font-weight:var(--fw-semibold,600)}
+@media(max-width:760px){.hero .actions a{width:100%}:is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support) a{width:100%}}
+
+/* Dark mode: the white 3D illustrations are re-rendered as night scenes (same image, colors kept) instead of white boxes */
+:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.95);mix-blend-mode:normal}
+:host-context([data-theme='dark']) :is(.ms-art,.fa2-art) img{border-radius:inherit}

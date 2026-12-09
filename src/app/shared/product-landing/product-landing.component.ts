@@ -11,7 +11,7 @@ import { SigninDemoComponent } from './signin-demo/signin-demo.component';
 import { StudioToolsDemoComponent } from './studio-tools-demo/studio-tools-demo.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
-import type { CodeTab, LandingLink, ProductLanding } from './product-landing.model';
+import { CONTACT, SIGN_UP, type CodeTab, type LandingLink, type ProductLanding } from './product-landing.model';
 
 let nextId = 0;
 
@@ -50,7 +50,12 @@ export class ProductLandingComponent {
   protected readonly jumpLinks = computed<readonly JumpLink[]>(() => {
     const p = this.page();
     const jump = p.sections.find((s) => s.kind === 'jump');
-    return (jump?.links ?? []).map((l) => ({ label: l.label, href: this.anchor(l.href) }));
+    // In-page menu: sign-up and contact links go to the page's own "get started" section, not away from the page.
+    const hasFinal = p.sections.some((s) => s.kind === 'final');
+    return (jump?.links ?? []).map((l) => ({
+      label: l.label,
+      href: hasFinal && (l.href === SIGN_UP || l.href === CONTACT) ? this.anchor('#get-started') : this.anchor(l.href),
+    }));
   });
 
   constructor() {

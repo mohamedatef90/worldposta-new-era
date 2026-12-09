@@ -69,9 +69,9 @@
         <h2 id="ecosystem-heading" class="ecosystem-strip__heading">Cloud Services &amp; <span>Solutions</span></h2>
         <p class="ecosystem-strip__subtitle">Extend your cloud with managed services built for your business.</p>
       </div>
-      <nav class="ecosystem-strip__tiles" aria-label="Cloud services and solutions">
+      <ul class="ecosystem-strip__tiles" aria-label="Cloud services and solutions">
         @for (tile of ecosystemTiles; track tile.label) {
-          <a class="ecosystem-tile" [class]="tile.colorClass" [href]="tile.href" [attr.aria-label]="tile.label + ' service'">
+          <li class="ecosystem-tile" [class]="tile.colorClass">
             <span class="ecosystem-tile__icon">
               @if (tile.logo) {
                 <img [ngSrc]="tile.logo" width="28" height="14" alt="" />
@@ -79,13 +79,10 @@
                 <fa-icon [icon]="tile.icon!" aria-hidden="true" />
               }
             </span>
-            <span class="ecosystem-tile__label">
-              {{ tile.label }}
-              <fa-icon class="ecosystem-tile__chevron" [icon]="icons.chevronRight" aria-hidden="true" />
-            </span>
-          </a>
+            <span class="ecosystem-tile__label">{{ tile.label }}</span>
+          </li>
         }
-      </nav>
+      </ul>
     </div>
   </section>
 
