@@ -39,7 +39,7 @@ export const POSTA_STUDIO: ProductLanding = {
       primary: signUp('Start editing'),
       secondary: contact('Talk to an expert'),
       chips: ['Free with your Posta account', 'Saves back to Drive', '100 pictures at once'],
-      visual: clip('posta-studio-hero', 'Posta Studio editing mug-front.jpg: a crop, then exposure, contrast and warmth sliders, and the picture is saved to Drive as version 2.'),
+      visual: { kind: 'studio-tools', label: 'Posta Studio editing mug-front.jpg with every tool in turn: crop, light, retouch, text, watermark and hiding a label, then saving it back to Posta Drive as version 2.' },
     },
     {
       kind: 'banner',
