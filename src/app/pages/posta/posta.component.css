@@ -1591,3 +1591,26 @@ button, input, select { font-family:inherit; }
 @media (max-width:1023px) {
   .mobile-app { grid-template-columns:minmax(0, 1fr); }
 }
+
+/* Dark mode hero: the mail window had a light halo (shadows are mixed from the light ink color in dark mode).
+   Real dark shadows, a thin cool border and a soft blue glow instead. Light mode untouched. */
+:host-context([data-theme='dark']) .hero-mail{
+  border-color:rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.35),0 40px 90px -24px rgba(0,0,0,.85),0 0 90px -20px rgba(18,109,219,.28)}
+:host-context([data-theme='dark']) .hero .floating-card{box-shadow:0 16px 36px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+/* Dark mode: the woman's white laptop read as a white block; a dark-mode copy of the photo has a space-gray laptop */
+:host-context([data-theme='dark']) .hero-man{content:url('/worldposta-assets/posta/hero-woman-dark.avif')}
+
+/* Dark mode, Compliance & Trust photo: evening tone + soft blue/green light so it sits in the dark page (light mode untouched) */
+:host-context([data-theme='dark']) .compliance-visual{position:relative;border-radius:var(--radius-xl,16px)}
+:host-context([data-theme='dark']) .compliance-visual img{filter:brightness(.82) saturate(.92) contrast(1.05);border-color:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 34px 70px -30px rgba(0,0,0,.85),0 0 80px -24px rgba(18,109,219,.3)}
+:host-context([data-theme='dark']) .compliance-visual::after{content:'';position:absolute;inset:0;border-radius:var(--radius-xl,16px);pointer-events:none;background:linear-gradient(210deg,rgba(18,109,219,.16),transparent 45%),linear-gradient(0deg,rgba(11,16,22,.45),transparent 40%),linear-gradient(90deg,rgba(103,154,65,.1),transparent 35%)}
+
+/* Dark mode, Posta Hybrid: the bright office photo becomes an evening scene that melts into the page,
+   and the cards get real dark shadows (light mode untouched) */
+:host-context([data-theme='dark']) .hb-scene img{filter:brightness(.66) saturate(.85) contrast(1.06)}
+:host-context([data-theme='dark']) .hb-pillars li{box-shadow:0 10px 24px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.08) !important}
+:host-context([data-theme='dark']) .hb-root{border-color:rgba(255,255,255,.09) !important;box-shadow:0 22px 44px -20px rgba(0,0,0,.85),0 0 40px -12px rgba(18,109,219,.3),inset 0 1px 0 rgba(255,255,255,.06) !important}
+:host-context([data-theme='dark']) .hb-user{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--wp-panel) !important;border-color:rgba(255,255,255,.08) !important;box-shadow:0 16px 32px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05) !important}
+:host-context([data-theme='dark']) .hb-user:hover{border-color:rgba(103,154,65,.4) !important;box-shadow:0 22px 40px -20px rgba(0,0,0,.9),0 0 0 1px rgba(103,154,65,.15) !important}
+:host-context([data-theme='dark']) .hb-prov{border-top-color:rgba(255,255,255,.07) !important}

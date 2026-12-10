@@ -1152,3 +1152,16 @@ main section.os :is(.os-green-text,.s2-num,.s2-quote figcaption span,.s2-kicker 
 /* Dark mode: compliance shield and services hub become night-tone illustrations instead of bright white panels */
 :host-context([data-theme='dark']) .s2-photo--soft>img,
 :host-context([data-theme='dark']) .s2-framed img{filter:invert(1) hue-rotate(180deg) brightness(1.3) contrast(.92)}
+
+/* Dark mode: calm night renders of the two illustrations (replace the colour-inverted look); light mode keeps the originals */
+:host-context([data-theme='dark']) .s2-photo--soft>img{content:url('/worldposta-assets/our-story-compliance-shield-dark.avif');filter:saturate(.8) brightness(.92)}
+:host-context([data-theme='dark']) .s2-framed img{content:url('/worldposta-assets/our-story-services-hub-framed-dark.avif');filter:saturate(.8) brightness(.92)}
+/* real photos on this page: slightly softer in dark mode */
+:host-context([data-theme='dark']) :is(.os-hero-photo,.os-mission-photo,.os-framed:not(.s2-framed)) img{filter:brightness(.85) saturate(.9)}
+
+/* Dark mode, Our Partnerships: logo strip becomes a dark glass bar with light-text logos (brand colours kept);
+   the team photo is toned to sit in the dark page. Light mode untouched. */
+:host-context([data-theme='dark']) .s2-logos{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -24px rgba(0,0,0,.8)}
+:host-context([data-theme='dark']) .s2-logos p{color:#8d99a8}
+:host-context([data-theme='dark']) .s2-logos img[src*="our-story-partner-badges"]{content:url('/worldposta-assets/our-story-partner-badges-dark.png');mix-blend-mode:normal}
+:host-context([data-theme='dark']) #our-partnerships img[src*="partnerships-engineers"]{filter:brightness(.82) saturate(.9)}

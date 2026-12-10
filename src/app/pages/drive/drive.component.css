@@ -504,3 +504,57 @@
 
 /* Dark mode: tone down the bright Drive screenshots */
 :host-context([data-theme='dark']) :is(.cf-drive,.scene-stage) img{filter:brightness(.9)}
+
+/* Dark mode, The Challenge scene: dark chips, dark Link panel, dark Drive window (light mode untouched) */
+:host-context([data-theme='dark']) .cf-stage{border-color:rgba(255,255,255,.07);background:radial-gradient(120% 120% at 70% 50%,rgba(18,109,219,.10) 0%,#11161d 55%,#0d1117 100%)}
+:host-context([data-theme='dark']) .cf-tangle{stroke:#3a4655}
+:host-context([data-theme='dark']) .cf-chip{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 1.1cqw 2.6cqw rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+:host-context([data-theme='dark']) .cf-chip small{color:#8b97a6}
+:host-context([data-theme='dark']) .cf-badge{border-color:#1a2029}
+:host-context([data-theme='dark']) .cf-link{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 1.6cqw 3.6cqw rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+:host-context([data-theme='dark']) .cf-link__tabs{border-bottom-color:rgba(255,255,255,.08);color:#8b97a6}
+:host-context([data-theme='dark']) .cf-link__tabs .is-on{color:#5aa2f2;border-bottom-color:#5aa2f2}
+:host-context([data-theme='dark']) .cf-link__label,:host-context([data-theme='dark']) .cf-link__row small{color:#8b97a6}
+/* Drive window: the light screenshot rendered as a dark-theme UI (icons keep their hue) */
+:host-context([data-theme='dark']) .cf-drive{background:#151a21;border-color:rgba(255,255,255,.08);box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6)}
+:host-context([data-theme='dark']) .comparison-reference-scene.challenge-flow .cf-drive img{filter:invert(.92) hue-rotate(180deg) saturate(1.15) brightness(1.05)}
+:host-context([data-theme='dark']) .cf-stage.is-connected .cf-drive{box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6),inset 0 0 0 3px rgba(103,154,65,.55),0 0 50px -10px rgba(103,154,65,.35)}
+/* photos: slightly evening-toned so they don't glare */
+:host-context([data-theme='dark']) .comparison-reference-scene.challenge-flow .cf-woman img{filter:brightness(.86) saturate(.95)}
+:host-context([data-theme='dark']) .cf-woman{box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+:host-context([data-theme='dark']) .cf-stage.is-connected .cf-woman{box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.55),0 0 0 3px rgba(103,154,65,.55)}
+
+/* Dark mode, Drive Features: dark-theme copies of the six mini app screens (photos/avatars/icons kept). Light mode untouched. */
+:host-context([data-theme='dark']) img[src*="drive-feature-storage.avif"]{content:url('/worldposta-assets/drive-feature-storage-dark.avif')}
+:host-context([data-theme='dark']) img[src*="drive-feature-documents.avif"]{content:url('/worldposta-assets/drive-feature-documents-dark.avif')}
+:host-context([data-theme='dark']) img[src*="drive-feature-spreadsheets.avif"]{content:url('/worldposta-assets/drive-feature-spreadsheets-dark.avif')}
+:host-context([data-theme='dark']) img[src*="drive-feature-presentations.avif"]{content:url('/worldposta-assets/drive-feature-presentations-dark.avif')}
+:host-context([data-theme='dark']) img[src*="drive-feature-calendar.avif"]{content:url('/worldposta-assets/drive-feature-calendar-dark.avif')}
+:host-context([data-theme='dark']) img[src*="drive-feature-contacts.avif"]{content:url('/worldposta-assets/drive-feature-contacts-dark.avif')}
+
+/* Dark mode, From File to Meeting: dark copies of the Drive / Link / menu / chip images,
+   and dark styles for the Share panel and the Posta Office co-editing window. Light mode untouched. */
+:host-context([data-theme='dark']) .scene-layer.drive-collab-drive-window{content:url('/worldposta-assets/drive-collab-drive-window-dark.png');filter:none}
+:host-context([data-theme='dark']) .scene-layer.drive-collab-link-window{content:url('/worldposta-assets/drive-collab-link-window-dark.png');filter:none}
+:host-context([data-theme='dark']) .scene-layer.drive-collab-menu{content:url('/worldposta-assets/drive-collab-menu-dark.avif');filter:none}
+:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-review{content:url('/worldposta-assets/drive-collab-chip-review-dark.avif');filter:none}
+:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-editing{content:url('/worldposta-assets/drive-collab-chip-editing-dark.avif');filter:none}
+:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-updated{content:url('/worldposta-assets/drive-collab-chip-updated-dark.avif');filter:none}
+:host-context([data-theme='dark']) .collab-share{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6)}
+:host-context([data-theme='dark']) .collab-share__row em{background:#232a34;border-color:rgba(255,255,255,.08);color:#a9b4c2}
+:host-context([data-theme='dark']) .collab-share__link{background:rgba(18,109,219,.16);color:#5aa2f2}
+:host-context([data-theme='dark']) .collab-office{--co-ink:#e8edf3;--co-line:rgba(255,255,255,.08);background:#161b22;box-shadow:0 2.4cqw 5cqw rgba(0,0,0,.65)}
+:host-context([data-theme='dark']) .collab-office__bar{background:#1a2029}
+:host-context([data-theme='dark']) .collab-office__app,:host-context([data-theme='dark']) .collab-office__saved{background:rgba(103,154,65,.18);color:#8fc66a}
+:host-context([data-theme='dark']) .collab-office__people img{border-color:#1a2029}
+:host-context([data-theme='dark']) .collab-office__people em,:host-context([data-theme='dark']) .collab-office__sub{color:#8b97a6}
+:host-context([data-theme='dark']) .collab-office__tools{background:#1d232c}
+:host-context([data-theme='dark']) .collab-office__tools i,:host-context([data-theme='dark']) .collab-office__points li{background:#2c3440}
+:host-context([data-theme='dark']) .collab-office__tools i:first-child{background:rgba(103,154,65,.35)}
+:host-context([data-theme='dark']) .collab-office__body{background:#0f1318}
+:host-context([data-theme='dark']) .collab-office__thumbs span{background:#1d232c}
+:host-context([data-theme='dark']) .collab-office__slide{background:#1d232c;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.4)}
+:host-context([data-theme='dark']) .collab-office__chart{border-bottom-color:#2c3440}
+:host-context([data-theme='dark']) .collab-office__chart span:not(.collab-office__grow),:host-context([data-theme='dark']) .collab-office__points .collab-office__point-new{background:rgba(103,154,65,.4)}
+:host-context([data-theme='dark']) .collab-office__comment{background:#232a34;color:#e8edf3}
+:host-context([data-theme='dark']) .co-cursor svg{stroke:#0f1318}

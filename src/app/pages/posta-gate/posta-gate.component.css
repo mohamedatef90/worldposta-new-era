@@ -653,3 +653,22 @@
 @keyframes gs-mail-out{0%,48%{transform:translate(220px,85px);opacity:0}53%{opacity:1}72%{transform:translate(272px,85px);opacity:0}100%{transform:translate(272px,85px);opacity:0}}
 @keyframes gs-delivered{0%,68%{opacity:0;transform:scale(.7)}76%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#start-free .gs-security-art *{animation:none!important;transition:none!important}.gs-art-packet,.gs-art-confirm-ring{display:none}.gs-art-check,.gs-art-delivered{opacity:1;transform:none}#start-free .gs-platforms li{transition:none}}
+/* Dark mode, Reliable Delivery ("More Than Blocking Spam…"): the section had a fixed white background.
+   Dark background with a soft teal glow, light text, dark-tinted benefit icons. Light mode untouched. */
+:host-context([data-theme='dark']) .gate-reliable{background:radial-gradient(ellipse at 70% 35%,rgba(12,177,160,.10),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(103,154,65,.06),transparent 50%),var(--color-bg-primary);color:var(--color-text-primary)}
+:host-context([data-theme='dark']) .reliable-copy h2{color:#f1f4f8}
+:host-context([data-theme='dark']) .reliable-copy h2 span{color:#5fc77c}
+:host-context([data-theme='dark']) .reliable-copy>p:not(.gate-eyebrow),:host-context([data-theme='dark']) .reliable-benefits p{color:#94a2b5}
+:host-context([data-theme='dark']) .reliable-benefits h3{color:#eef2f7}
+:host-context([data-theme='dark']) .reliable-benefits li{border-left-color:rgba(255,255,255,.08)}
+:host-context([data-theme='dark']) .reliable-benefits li:first-child{border:0}
+:host-context([data-theme='dark']) .reliable-icon{background:rgba(5,152,236,.14);color:#4fb6f3;box-shadow:inset 0 0 0 1px rgba(5,152,236,.25)}
+:host-context([data-theme='dark']) .reliable-benefits li:nth-child(2) .reliable-icon{background:rgba(20,183,90,.14);color:#4fd38a;box-shadow:inset 0 0 0 1px rgba(20,183,90,.25)}
+:host-context([data-theme='dark']) .reliable-benefits li:nth-child(3) .reliable-icon{background:rgba(165,47,238,.15);color:#c58af5;box-shadow:inset 0 0 0 1px rgba(165,47,238,.28)}
+:host-context([data-theme='dark']) .reliable-benefits li:nth-child(4) .reliable-icon{background:rgba(246,172,22,.14);color:#f7c25a;box-shadow:inset 0 0 0 1px rgba(246,172,22,.26)}
+:host-context([data-theme='dark']) .rl-toggle{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+:host-context([data-theme='dark']) .rl-toggle button{color:#a7b3c2}
+:host-context([data-theme='dark']) .rl-toggle button[aria-pressed="true"]{background:#eef2f7;color:#0f1318}
+:host-context([data-theme='dark']) .rl-inbox{border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(12,177,160,.3)}
+:host-context([data-theme='dark']) .rl-inbox.is-safe{box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 0 3px rgba(35,154,82,.5),0 0 80px -20px rgba(35,154,82,.35)}
+:host-context([data-theme='dark']) .gate-reliable .gate-eyebrow{color:var(--color-text-secondary,#a7b3c2)}

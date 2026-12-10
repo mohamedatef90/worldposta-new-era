@@ -1,0 +1,554 @@
+diff --git a/src/app/pages/contact/contact.component.css b/src/app/pages/contact/contact.component.css
+index c5d9603..16d560d 100644
+--- a/src/app/pages/contact/contact.component.css
++++ b/src/app/pages/contact/contact.component.css
+@@ -140,3 +140,21 @@ main .loop-badge{color:rgb(44 104 54)}
+ :host-context([data-theme='dark']) .get-in-touch{background:radial-gradient(ellipse at 95% 80%,color-mix(in srgb,var(--wp-blue) 14%,transparent),transparent 60%),radial-gradient(ellipse at 0 40%,color-mix(in srgb,var(--wp-green) 12%,transparent),transparent 48%),var(--color-bg-primary)}
+ /* Three contact cards keep the height they had when there were four: the grid still reserves four equal rows. */
+ @media(min-width:1024px){main .touch-details{grid-template-rows:repeat(4,minmax(0,1fr))}}
++
++/* Dark mode polish (light mode untouched): newsletter section loses its white band, badge becomes a dark green pill,
++   detail tiles and the form get a soft glass depth, the bright office photo is toned down. */
++:host-context([data-theme='dark']) .loop-section{background:radial-gradient(ellipse at 85% 65%,color-mix(in srgb,var(--wp-green) 10%,transparent),transparent 62%),var(--color-bg-primary)}
++:host-context([data-theme='dark']) main .newsletter.loop-panel{background:linear-gradient(120deg,rgba(103,160,64,.12),rgba(255,255,255,.02) 60%),#141a21;border-color:rgba(255,255,255,.08);box-shadow:0 30px 60px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
++:host-context([data-theme='dark']) main .loop-badge{background:rgba(103,160,64,.14);border-color:rgba(103,160,64,.35);color:#a9d68b}
++:host-context([data-theme='dark']) main .loop-badge fa-icon{color:#8cc56a}
++:host-context([data-theme='dark']) main .loop-email{background:#0f141a;border-color:rgba(255,255,255,.1)}
++:host-context([data-theme='dark']) main .touch-details>div{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .2s,background .2s}
++:host-context([data-theme='dark']) main .touch-details>div:hover{border-color:rgba(103,160,64,.35);background:linear-gradient(180deg,rgba(103,160,64,.08),rgba(255,255,255,.015))}
++:host-context([data-theme='dark']) main .touch-details dd{color:#b3bdc9}
++:host-context([data-theme='dark']) main .get-in-touch .request-form{background:linear-gradient(180deg,#171e26,#121820);border-color:rgba(255,255,255,.08);box-shadow:0 34px 70px -40px rgba(0,0,0,.9)}
++:host-context([data-theme='dark']) main .touch-photo{border-color:rgba(255,255,255,.08)}
++:host-context([data-theme='dark']) main .touch-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,19,.15),rgba(18,24,32,.65));pointer-events:none}
++:host-context([data-theme='dark']) main .touch-photo img{filter:brightness(.78) saturate(.88)}
++:host-context([data-theme='dark']) main .get-in-touch :is(input,select,textarea){background:#0f141a;border-color:rgba(255,255,255,.1);color:#e6ebf1}
++:host-context([data-theme='dark']) main .get-in-touch :is(input,select,textarea):focus{border-color:rgba(103,160,64,.6);box-shadow:0 0 0 3px rgba(103,160,64,.15);outline:none}
++:host-context([data-theme='dark']) main .get-in-touch ::placeholder{color:#6f7b89}
+diff --git a/src/app/pages/drive/drive.component.css b/src/app/pages/drive/drive.component.css
+index 6eb8909..3db8d26 100644
+--- a/src/app/pages/drive/drive.component.css
++++ b/src/app/pages/drive/drive.component.css
+@@ -504,3 +504,57 @@
+ 
+ /* Dark mode: tone down the bright Drive screenshots */
+ :host-context([data-theme='dark']) :is(.cf-drive,.scene-stage) img{filter:brightness(.9)}
++
++/* Dark mode, The Challenge scene: dark chips, dark Link panel, dark Drive window (light mode untouched) */
++:host-context([data-theme='dark']) .cf-stage{border-color:rgba(255,255,255,.07);background:radial-gradient(120% 120% at 70% 50%,rgba(18,109,219,.10) 0%,#11161d 55%,#0d1117 100%)}
++:host-context([data-theme='dark']) .cf-tangle{stroke:#3a4655}
++:host-context([data-theme='dark']) .cf-chip{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 1.1cqw 2.6cqw rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
++:host-context([data-theme='dark']) .cf-chip small{color:#8b97a6}
++:host-context([data-theme='dark']) .cf-badge{border-color:#1a2029}
++:host-context([data-theme='dark']) .cf-link{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 1.6cqw 3.6cqw rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
++:host-context([data-theme='dark']) .cf-link__tabs{border-bottom-color:rgba(255,255,255,.08);color:#8b97a6}
++:host-context([data-theme='dark']) .cf-link__tabs .is-on{color:#5aa2f2;border-bottom-color:#5aa2f2}
++:host-context([data-theme='dark']) .cf-link__label,:host-context([data-theme='dark']) .cf-link__row small{color:#8b97a6}
++/* Drive window: the light screenshot rendered as a dark-theme UI (icons keep their hue) */
++:host-context([data-theme='dark']) .cf-drive{background:#151a21;border-color:rgba(255,255,255,.08);box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6)}
++:host-context([data-theme='dark']) .comparison-reference-scene.challenge-flow .cf-drive img{filter:invert(.92) hue-rotate(180deg) saturate(1.15) brightness(1.05)}
++:host-context([data-theme='dark']) .cf-stage.is-connected .cf-drive{box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6),inset 0 0 0 3px rgba(103,154,65,.55),0 0 50px -10px rgba(103,154,65,.35)}
++/* photos: slightly evening-toned so they don't glare */
++:host-context([data-theme='dark']) .comparison-reference-scene.challenge-flow .cf-woman img{filter:brightness(.86) saturate(.95)}
++:host-context([data-theme='dark']) .cf-woman{box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
++:host-context([data-theme='dark']) .cf-stage.is-connected .cf-woman{box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.55),0 0 0 3px rgba(103,154,65,.55)}
++
++/* Dark mode, Drive Features: dark-theme copies of the six mini app screens (photos/avatars/icons kept). Light mode untouched. */
++:host-context([data-theme='dark']) img[src*="drive-feature-storage.avif"]{content:url('/worldposta-assets/drive-feature-storage-dark.avif')}
++:host-context([data-theme='dark']) img[src*="drive-feature-documents.avif"]{content:url('/worldposta-assets/drive-feature-documents-dark.avif')}
++:host-context([data-theme='dark']) img[src*="drive-feature-spreadsheets.avif"]{content:url('/worldposta-assets/drive-feature-spreadsheets-dark.avif')}
++:host-context([data-theme='dark']) img[src*="drive-feature-presentations.avif"]{content:url('/worldposta-assets/drive-feature-presentations-dark.avif')}
++:host-context([data-theme='dark']) img[src*="drive-feature-calendar.avif"]{content:url('/worldposta-assets/drive-feature-calendar-dark.avif')}
++:host-context([data-theme='dark']) img[src*="drive-feature-contacts.avif"]{content:url('/worldposta-assets/drive-feature-contacts-dark.avif')}
++
++/* Dark mode, From File to Meeting: dark copies of the Drive / Link / menu / chip images,
++   and dark styles for the Share panel and the Posta Office co-editing window. Light mode untouched. */
++:host-context([data-theme='dark']) .scene-layer.drive-collab-drive-window{content:url('/worldposta-assets/drive-collab-drive-window-dark.png');filter:none}
++:host-context([data-theme='dark']) .scene-layer.drive-collab-link-window{content:url('/worldposta-assets/drive-collab-link-window-dark.png');filter:none}
++:host-context([data-theme='dark']) .scene-layer.drive-collab-menu{content:url('/worldposta-assets/drive-collab-menu-dark.avif');filter:none}
++:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-review{content:url('/worldposta-assets/drive-collab-chip-review-dark.avif');filter:none}
++:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-editing{content:url('/worldposta-assets/drive-collab-chip-editing-dark.avif');filter:none}
++:host-context([data-theme='dark']) .scene-layer.drive-collab-chip-updated{content:url('/worldposta-assets/drive-collab-chip-updated-dark.avif');filter:none}
++:host-context([data-theme='dark']) .collab-share{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 2cqw 4.4cqw rgba(0,0,0,.6)}
++:host-context([data-theme='dark']) .collab-share__row em{background:#232a34;border-color:rgba(255,255,255,.08);color:#a9b4c2}
++:host-context([data-theme='dark']) .collab-share__link{background:rgba(18,109,219,.16);color:#5aa2f2}
++:host-context([data-theme='dark']) .collab-office{--co-ink:#e8edf3;--co-line:rgba(255,255,255,.08);background:#161b22;box-shadow:0 2.4cqw 5cqw rgba(0,0,0,.65)}
++:host-context([data-theme='dark']) .collab-office__bar{background:#1a2029}
++:host-context([data-theme='dark']) .collab-office__app,:host-context([data-theme='dark']) .collab-office__saved{background:rgba(103,154,65,.18);color:#8fc66a}
++:host-context([data-theme='dark']) .collab-office__people img{border-color:#1a2029}
++:host-context([data-theme='dark']) .collab-office__people em,:host-context([data-theme='dark']) .collab-office__sub{color:#8b97a6}
++:host-context([data-theme='dark']) .collab-office__tools{background:#1d232c}
++:host-context([data-theme='dark']) .collab-office__tools i,:host-context([data-theme='dark']) .collab-office__points li{background:#2c3440}
++:host-context([data-theme='dark']) .collab-office__tools i:first-child{background:rgba(103,154,65,.35)}
++:host-context([data-theme='dark']) .collab-office__body{background:#0f1318}
++:host-context([data-theme='dark']) .collab-office__thumbs span{background:#1d232c}
++:host-context([data-theme='dark']) .collab-office__slide{background:#1d232c;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.4)}
++:host-context([data-theme='dark']) .collab-office__chart{border-bottom-color:#2c3440}
++:host-context([data-theme='dark']) .collab-office__chart span:not(.collab-office__grow),:host-context([data-theme='dark']) .collab-office__points .collab-office__point-new{background:rgba(103,154,65,.4)}
++:host-context([data-theme='dark']) .collab-office__comment{background:#232a34;color:#e8edf3}
++:host-context([data-theme='dark']) .co-cursor svg{stroke:#0f1318}
+diff --git a/src/app/pages/drive/mobile-app/drive-mobile-app.component.css b/src/app/pages/drive/mobile-app/drive-mobile-app.component.css
+index 6eae164..f3eeea1 100644
+--- a/src/app/pages/drive/mobile-app/drive-mobile-app.component.css
++++ b/src/app/pages/drive/mobile-app/drive-mobile-app.component.css
+@@ -88,3 +88,23 @@
+   .people__new { animation:none; }
+   .orb, .store-btn, .drive-mobile__all, .sheet__link { transition:none; }
+ }
++
++/* ---------- Dark mode: the Drive app switches to its dark appearance (light mode untouched) ---------- */
++:host-context([data-theme='dark']) .phone{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 80px -22px rgba(0,0,0,.85),0 0 70px -10px rgba(103,154,65,.22)}
++:host-context([data-theme='dark']) .screen{background:#0b0d10;color:#eef1f4}
++:host-context([data-theme='dark']) .status i::before{background:#eef1f4}
++:host-context([data-theme='dark']) .bar{color:#9aa4b1}
++:host-context([data-theme='dark']) .crumb{color:#7cc576}
++:host-context([data-theme='dark']) .crumb b{color:#eef1f4}
++:host-context([data-theme='dark']) .sheet{background:#171b21;box-shadow:0 -6px 24px rgba(0,0,0,.6)}
++:host-context([data-theme='dark']) .sheet::before{background:#3a424d}
++:host-context([data-theme='dark']) .sheet__title{color:#eef1f4}
++:host-context([data-theme='dark']) .sheet__title fa-icon,:host-context([data-theme='dark']) .sheet__label,:host-context([data-theme='dark']) .role{color:#7cc576}
++:host-context([data-theme='dark']) .sheet__field{background:#1f242c;border-color:#2c333d;color:#8b95a2}
++:host-context([data-theme='dark']) .people li{border-bottom-color:#232930}
++:host-context([data-theme='dark']) .role--owner{color:#8b95a2}
++:host-context([data-theme='dark']) .people__new{animation:join .6s cubic-bezier(.2,.9,.3,1) both,glow-dark 2s ease-out .2s both}
++@keyframes glow-dark{from{background:rgba(103,154,65,.22)}to{background:transparent}}
++:host-context([data-theme='dark']) .sheet__link{border-color:rgba(124,197,118,.35);color:#7cc576}
++:host-context([data-theme='dark']) .sheet__link--done{border-color:#4f8a2f;background:#4f8a2f;color:#fff}
++@media (prefers-reduced-motion:reduce){:host-context([data-theme='dark']) .people__new{animation:none}}
+diff --git a/src/app/pages/home/home.component.css b/src/app/pages/home/home.component.css
+index d7f1b87..665050c 100644
+--- a/src/app/pages/home/home.component.css
++++ b/src/app/pages/home/home.component.css
+@@ -306,3 +306,4 @@ a.ecosystem-tile:hover { transform:translateY(-2px); }
+   .ecosystem-tile__label { justify-content:center; font-size:11px; line-height:1.25; }
+   .ecosystem-tile__chevron { display:none; }
+ }
++
+diff --git a/src/app/pages/link/link.component.css b/src/app/pages/link/link.component.css
+index 21926b4..eda287b 100644
+--- a/src/app/pages/link/link.component.css
++++ b/src/app/pages/link/link.component.css
+@@ -290,4 +290,84 @@
+ @media(max-width:560px){.trial-signup-layout .trial-perks{grid-template-columns:1fr}}
+ 
+ /* Dark mode: soften the white team cards so they don't glare */
+-:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:brightness(.9) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
++/* Teams & use cases: dark-theme copies of the four team cards (photos untouched) */
++:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-00-tc{content:url('/worldposta-assets/posta-link-teams-00-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-01-tc{content:url('/worldposta-assets/posta-link-teams-01-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-02-tc{content:url('/worldposta-assets/posta-link-teams-02-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-03-tc{content:url('/worldposta-assets/posta-link-teams-03-tc-dark.avif')}
++
++/* =====================================================================
++   Dark mode: every Posta Link visual on this page (light mode untouched).
++   Shared building blocks first, then each section's own pieces.
++   ===================================================================== */
++/* Link app window (hero, benefits, trial, demo, final laptop) */
++:host-context([data-theme='dark']) ::ng-deep lk-window{--lk-ink:#e8edf3;--lk-mut:#8d99a8;--lk-surface:#161b22;--lk-ground:#0f1318;--lk-border:rgba(255,255,255,.08);--lk-select:rgba(103,154,65,.18);--lk-action:#7cc576;--lk-mine:rgba(103,154,65,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-window .win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(18,109,219,.35)}
++:host-context([data-theme='dark']) ::ng-deep lk-window .find{background:#1f252e}
++:host-context([data-theme='dark']) ::ng-deep lk-window .bd{background:#4f8a2f}
++:host-context([data-theme='dark']) ::ng-deep lk-window img.logo,
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .hubwin img,
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph header img{content:url('/worldposta-assets/link-ui/link-logo-dark.webp')}
++/* chat list */
++:host-context([data-theme='dark']) ::ng-deep lk-chat-list{color:#e8edf3}
++:host-context([data-theme='dark']) ::ng-deep lk-chat-list .row.on{background:rgba(103,154,65,.16)}
++:host-context([data-theme='dark']) ::ng-deep lk-chat-list small,:host-context([data-theme='dark']) ::ng-deep lk-chat-list time{color:#8d99a8}
++:host-context([data-theme='dark']) ::ng-deep lk-chat-list i{background:#4f8a2f}
++:host-context([data-theme='dark']) ::ng-deep lk-trial-visual .list,:host-context([data-theme='dark']) ::ng-deep lk-demo-visual .list{border-inline-end-color:rgba(255,255,255,.08)}
++/* feature chips */
++:host-context([data-theme='dark']) ::ng-deep lk-chip{background:#1a2029 !important;border-color:rgba(255,255,255,.09) !important;color:#e8edf3 !important;box-shadow:0 14px 30px -12px rgba(0,0,0,.7) !important}
++:host-context([data-theme='dark']) ::ng-deep lk-chip small{color:#8d99a8}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=blue]{--t:#5aa2f2;--b:rgba(22,104,207,.2)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=purple]{--t:#a58bf0;--b:rgba(109,63,208,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=green]{--t:#6fd08f;--b:rgba(31,138,73,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=amber]{--t:#f0b54a;--b:rgba(185,120,0,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=sky]{--t:#5cc0f0;--b:rgba(21,124,184,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=pink]{--t:#f07aa8;--b:rgba(196,46,111,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=teal]{--t:#4fd1c5;--b:rgba(18,127,127,.24)}
++/* Benefits: hub + six benefit cards */
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual{--b0:rgba(22,104,207,.2);--c0:#5aa2f2;--b1:rgba(31,138,73,.22);--c1:#6fd08f;--b2:rgba(185,120,0,.22);--c2:#f0b54a;--b3:rgba(109,63,208,.22);--c3:#a58bf0;--b4:rgba(196,46,111,.22);--c4:#f07aa8;--b5:rgba(18,127,127,.24);--c5:#4fd1c5}
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .hubwin{background:#161b22;border-color:rgba(255,255,255,.09);box-shadow:0 24px 50px -18px rgba(0,0,0,.8),0 0 60px -10px rgba(103,154,65,.25)}
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .badge{border-color:#161b22}
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .card{background:#1a2029;border-color:rgba(255,255,255,.08);color:#e8edf3;box-shadow:0 16px 34px -16px rgba(0,0,0,.75)}
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .card.on{border-color:rgba(103,154,65,.4);box-shadow:0 22px 40px -14px rgba(0,0,0,.85),0 0 0 1px rgba(103,154,65,.15)}
++:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual small{color:#8d99a8}
++/* How it works: four step cards */
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .stage{color:#e8edf3}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .card{border-color:rgba(255,255,255,.08);box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s1{background:linear-gradient(160deg,rgba(22,104,207,.16),#161b22 60%)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s2{background:linear-gradient(160deg,rgba(31,138,73,.16),#161b22 60%)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s3{background:linear-gradient(160deg,rgba(109,63,208,.18),#161b22 60%)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s4{background:linear-gradient(160deg,rgba(217,130,0,.16),#161b22 60%)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(h3,h4,.pm p b,.file b,.note b,.fn b,.tn){color:#e8edf3}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pm p){color:#c4ccd6}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pm time,.file small,.tabs,.fn small,.frow time,.trow time,p,small){color:#8d99a8}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .arw{background:#1a2029;border-color:rgba(255,255,255,.1);color:#7cc576}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .row.on{background:rgba(103,154,65,.16);color:#7cc576}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pop,.note){background:#1d232c;border-color:rgba(255,255,255,.08);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .file{border-color:rgba(255,255,255,.09);background:#1b2129}
++:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.frow,.trow){border-bottom-color:rgba(255,255,255,.06)}
++/* Demo: video steps strip + thumbnails */
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual .steps{background:#1a2029;border-color:rgba(255,255,255,.08);box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li{--c:#5aa2f2;--b:rgba(22,104,207,.2)}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=purple]{--c:#a58bf0;--b:rgba(109,63,208,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=green]{--c:#6fd08f;--b:rgba(31,138,73,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=amber]{--c:#f0b54a;--b:rgba(185,120,0,.22)}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li p{color:#8d99a8}
++:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li p b{color:#e8edf3}
++/* Final: laptop + phone */
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .scr{background:#161b22}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .base{background:linear-gradient(#3a424d,#232a33)}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .base span{background:#1a2029}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 54px -24px rgba(0,0,0,.85)}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph>*{background:#161b22}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .plus{background:#4f8a2f}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .tabs{border-top-color:rgba(255,255,255,.08);color:#8d99a8}
++:host-context([data-theme='dark']) ::ng-deep lk-final-visual .tabs .on{color:#7cc576}
++/* Teams & use cases: soften the photo cards */
++/* Teams & use cases: dark-theme copies of the four team cards (photos untouched) */
++:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-00-tc{content:url('/worldposta-assets/posta-link-teams-00-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-01-tc{content:url('/worldposta-assets/posta-link-teams-01-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-02-tc{content:url('/worldposta-assets/posta-link-teams-02-tc-dark.avif')}
++:host-context([data-theme='dark']) .lk-stage .lk-teams-03-tc{content:url('/worldposta-assets/posta-link-teams-03-tc-dark.avif')}
+diff --git a/src/app/pages/link/mobile-app/link-mobile-app.component.css b/src/app/pages/link/mobile-app/link-mobile-app.component.css
+index eb87f12..b26183b 100644
+--- a/src/app/pages/link/mobile-app/link-mobile-app.component.css
++++ b/src/app/pages/link/mobile-app/link-mobile-app.component.css
+@@ -80,3 +80,17 @@ a.store-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px
+   .msg--new, .msg__reaction, .typing, .typing i { animation:none; }
+   .store-btn, .link-mobile__all { transition:none; }
+ }
++
++/* ---------- Dark mode: the Link chat switches to its dark appearance (light mode untouched) ---------- */
++:host-context([data-theme='dark']) .phone{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 80px -22px rgba(0,0,0,.85),0 0 70px -10px rgba(103,154,65,.22)}
++:host-context([data-theme='dark']) .screen{background:#0b0d10;color:#eef1f4}
++:host-context([data-theme='dark']) .status i::before{background:#eef1f4}
++:host-context([data-theme='dark']) .head,:host-context([data-theme='dark']) .compose{background:#161a20;border-color:#232930}
++:host-context([data-theme='dark']) .head__back{background:#232930;color:#a9b2bd}
++:host-context([data-theme='dark']) .head__who small,:host-context([data-theme='dark']) .head__actions,:host-context([data-theme='dark']) .compose{color:#7cc576}
++:host-context([data-theme='dark']) .av--online::after{border-color:#161a20}
++:host-context([data-theme='dark']) .msg--jane,:host-context([data-theme='dark']) .typing{background:#1f242c;box-shadow:none}
++:host-context([data-theme='dark']) .msg--me{background:#2f4a22;color:#eef6e8}
++:host-context([data-theme='dark']) .msg small{color:#8b95a2}
++:host-context([data-theme='dark']) .msg__reaction{background:#2a3038;box-shadow:0 1px 3px rgba(0,0,0,.5)}
++:host-context([data-theme='dark']) .compose span{background:#232930;color:#8b95a2}
+diff --git a/src/app/pages/link/visuals/lk-hero-visual.component.ts b/src/app/pages/link/visuals/lk-hero-visual.component.ts
+index b16ec88..a2fd256 100644
+--- a/src/app/pages/link/visuals/lk-hero-visual.component.ts
++++ b/src/app/pages/link/visuals/lk-hero-visual.component.ts
+@@ -88,6 +88,24 @@ import { LkWindowComponent } from './lk-window.component';
+     @keyframes lkDot{0%,100%{opacity:.35}50%{opacity:1}}
+     .tile.tile-0{border-color:#5fb36b}
+     @media(prefers-reduced-motion:no-preference){.tile.tile-0{border-color:transparent}}
++    /* Dark mode (light mode untouched): the Link window, chat and feature chips switch to a dark theme */
++    :host-context([data-theme='dark']) lk-window{--lk-ink:#e8edf3;--lk-mut:#8d99a8;--lk-surface:#161b22;--lk-ground:#0f1318;--lk-border:rgba(255,255,255,.08);--lk-select:rgba(103,154,65,.18);--lk-action:#7cc576}
++    :host-context([data-theme='dark']) lk-window ::ng-deep .win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(30*var(--u)) calc(70*var(--u)) calc(-20*var(--u)) rgba(0,0,0,.8),0 0 calc(90*var(--u)) calc(-30*var(--u)) rgba(18,109,219,.35)}
++    :host-context([data-theme='dark']) lk-window ::ng-deep .find{background:#1f252e}
++    :host-context([data-theme='dark']) lk-window ::ng-deep .bd{background:#4f8a2f}
++    :host-context([data-theme='dark']) .chat{border-inline-end-color:rgba(255,255,255,.08)}
++    :host-context([data-theme='dark']) .ch strong,:host-context([data-theme='dark']) .n{color:#e8edf3}
++    :host-context([data-theme='dark']) .ch span,:host-context([data-theme='dark']) .n time,:host-context([data-theme='dark']) .file small,:host-context([data-theme='dark']) .typing,:host-context([data-theme='dark']) .composer{color:#8d99a8}
++    :host-context([data-theme='dark']) .t{color:#c4ccd6}
++    :host-context([data-theme='dark']) .file{border-color:rgba(255,255,255,.09);background:#1b2129;color:#e8edf3}
++    :host-context([data-theme='dark']) .composer{border-color:rgba(255,255,255,.1);background:#1b2129}
++    :host-context([data-theme='dark']) .composer .snd{color:#7cc576}
++    :host-context([data-theme='dark']) .meet{background:#0b1118}
++    :host-context([data-theme='dark']) lk-chip{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) calc(-12*var(--u)) rgba(0,0,0,.7)}
++    :host-context([data-theme='dark']) lk-chip ::ng-deep small{color:#8d99a8}
++    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=blue]{--t:#5aa2f2;--b:rgba(18,109,219,.18)}
++    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=purple]{--t:#a58bf0;--b:rgba(109,63,208,.2)}
++    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=green]{--t:#6fd08f;--b:rgba(31,138,73,.2)}
+   `,
+ })
+ export class LkHeroVisualComponent {
+diff --git a/src/app/pages/mobile-apps/app-showcase/app-showcase.component.css b/src/app/pages/mobile-apps/app-showcase/app-showcase.component.css
+index 4da5282..970692d 100644
+--- a/src/app/pages/mobile-apps/app-showcase/app-showcase.component.css
++++ b/src/app/pages/mobile-apps/app-showcase/app-showcase.component.css
+@@ -179,3 +179,10 @@ a.store-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px
+ /* The other Posta apps on the home screen are shown, not clickable, in each section */
+ .app-icon--idle { cursor:default; }
+ .app-icon--idle:hover img { transform:none; }
++
++/* Dark mode: the opened app screens switch to dark-theme copies (light mode keeps the original screenshots) */
++:host-context([data-theme='dark']) .open{background:#151b22}
++:host-context([data-theme='dark']) .open img[src*="screen-mail"]{content:url('/worldposta-assets/mobile-apps/screen-mail-dark.avif')}
++:host-context([data-theme='dark']) .open img[src*="screen-drive"]{content:url('/worldposta-assets/mobile-apps/screen-drive-dark.avif')}
++:host-context([data-theme='dark']) .open img[src*="screen-link"]{content:url('/worldposta-assets/mobile-apps/screen-link-dark.avif')}
++:host-context([data-theme='dark']) .open--on ~ .home-bar::after{background:rgba(255,255,255,.55)}
+diff --git a/src/app/pages/mobile-apps/hero-lock/hero-lock.component.css b/src/app/pages/mobile-apps/hero-lock/hero-lock.component.css
+index 482a24f..d3ac7b5 100644
+--- a/src/app/pages/mobile-apps/hero-lock/hero-lock.component.css
++++ b/src/app/pages/mobile-apps/hero-lock/hero-lock.component.css
+@@ -132,3 +132,11 @@ p { margin:0; }
+   .badge__icon img { width:38px; height:38px; }
+ }
+ @media (prefers-reduced-motion:reduce) { .note, .note:nth-child(n), .badge, .flight { animation:none; } }
++
++
++/* ---------- Light mode: white lock screen with dark text (dark mode keeps the photo wallpaper) ---------- */
++:host-context([data-theme='light']) .screen{--ink:#14301f;--note-bg:#f4f6f9;--note-line:rgba(20,48,31,.08);--note-ink:#14301f;--note-msg:#5a6b60;background:#fff}
++:host-context([data-theme='light']) .wall{display:none}
++:host-context([data-theme='light']) .time{text-shadow:none}
++:host-context([data-theme='light']) .note{box-shadow:0 0 0 1px var(--note-line),0 6px 14px -10px rgba(20,48,31,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
++:host-context([data-theme='light']) .screen::after{background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,transparent 40%)}
+diff --git a/src/app/pages/mobile-apps/mobile-apps.component.css b/src/app/pages/mobile-apps/mobile-apps.component.css
+index 0f38aba..9c3b331 100644
+--- a/src/app/pages/mobile-apps/mobile-apps.component.css
++++ b/src/app/pages/mobile-apps/mobile-apps.component.css
+@@ -34,3 +34,4 @@ h1 { margin:0; color:var(--color-text-primary); font-family:var(--font-heading);
+ @media (prefers-reduced-motion:reduce) {
+   .back { transition:none; }
+ }
++
+diff --git a/src/app/pages/our-story/our-story.component.css b/src/app/pages/our-story/our-story.component.css
+index 7f2d438..707af11 100644
+--- a/src/app/pages/our-story/our-story.component.css
++++ b/src/app/pages/our-story/our-story.component.css
+@@ -1152,3 +1152,16 @@ main section.os :is(.os-green-text,.s2-num,.s2-quote figcaption span,.s2-kicker
+ /* Dark mode: compliance shield and services hub become night-tone illustrations instead of bright white panels */
+ :host-context([data-theme='dark']) .s2-photo--soft>img,
+ :host-context([data-theme='dark']) .s2-framed img{filter:invert(1) hue-rotate(180deg) brightness(1.3) contrast(.92)}
++
++/* Dark mode: calm night renders of the two illustrations (replace the colour-inverted look); light mode keeps the originals */
++:host-context([data-theme='dark']) .s2-photo--soft>img{content:url('/worldposta-assets/our-story-compliance-shield-dark.avif');filter:saturate(.8) brightness(.92)}
++:host-context([data-theme='dark']) .s2-framed img{content:url('/worldposta-assets/our-story-services-hub-framed-dark.avif');filter:saturate(.8) brightness(.92)}
++/* real photos on this page: slightly softer in dark mode */
++:host-context([data-theme='dark']) :is(.os-hero-photo,.os-mission-photo,.os-framed:not(.s2-framed)) img{filter:brightness(.85) saturate(.9)}
++
++/* Dark mode, Our Partnerships: logo strip becomes a dark glass bar with light-text logos (brand colours kept);
++   the team photo is toned to sit in the dark page. Light mode untouched. */
++:host-context([data-theme='dark']) .s2-logos{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -24px rgba(0,0,0,.8)}
++:host-context([data-theme='dark']) .s2-logos p{color:#8d99a8}
++:host-context([data-theme='dark']) .s2-logos img[src*="our-story-partner-badges"]{content:url('/worldposta-assets/our-story-partner-badges-dark.png');mix-blend-mode:normal}
++:host-context([data-theme='dark']) #our-partnerships img[src*="partnerships-engineers"]{filter:brightness(.82) saturate(.9)}
+diff --git a/src/app/pages/posta-gate/posta-gate.component.css b/src/app/pages/posta-gate/posta-gate.component.css
+index 6e2836b..ba2226c 100644
+--- a/src/app/pages/posta-gate/posta-gate.component.css
++++ b/src/app/pages/posta-gate/posta-gate.component.css
+@@ -652,4 +652,23 @@
+ @keyframes gs-confirm{0%,36%{opacity:0;transform:scale(.76)}45%{opacity:.65}65%,100%{opacity:0;transform:scale(1.12)}}
+ @keyframes gs-mail-out{0%,48%{transform:translate(220px,85px);opacity:0}53%{opacity:1}72%{transform:translate(272px,85px);opacity:0}100%{transform:translate(272px,85px);opacity:0}}
+ @keyframes gs-delivered{0%,68%{opacity:0;transform:scale(.7)}76%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+-@media(prefers-reduced-motion:reduce){#start-free .gs-security-art *{animation:none!important;transition:none!important}.gs-art-packet,.gs-art-confirm-ring{display:none}.gs-art-check,.gs-art-delivered{opacity:1;transform:none}#start-free .gs-platforms li{transition:none}}
+\ No newline at end of file
++@media(prefers-reduced-motion:reduce){#start-free .gs-security-art *{animation:none!important;transition:none!important}.gs-art-packet,.gs-art-confirm-ring{display:none}.gs-art-check,.gs-art-delivered{opacity:1;transform:none}#start-free .gs-platforms li{transition:none}}
++/* Dark mode, Reliable Delivery ("More Than Blocking Spam…"): the section had a fixed white background.
++   Dark background with a soft teal glow, light text, dark-tinted benefit icons. Light mode untouched. */
++:host-context([data-theme='dark']) .gate-reliable{background:radial-gradient(ellipse at 70% 35%,rgba(12,177,160,.10),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(103,154,65,.06),transparent 50%),var(--color-bg-primary);color:var(--color-text-primary)}
++:host-context([data-theme='dark']) .reliable-copy h2{color:#f1f4f8}
++:host-context([data-theme='dark']) .reliable-copy h2 span{color:#5fc77c}
++:host-context([data-theme='dark']) .reliable-copy>p:not(.gate-eyebrow),:host-context([data-theme='dark']) .reliable-benefits p{color:#94a2b5}
++:host-context([data-theme='dark']) .reliable-benefits h3{color:#eef2f7}
++:host-context([data-theme='dark']) .reliable-benefits li{border-left-color:rgba(255,255,255,.08)}
++:host-context([data-theme='dark']) .reliable-benefits li:first-child{border:0}
++:host-context([data-theme='dark']) .reliable-icon{background:rgba(5,152,236,.14);color:#4fb6f3;box-shadow:inset 0 0 0 1px rgba(5,152,236,.25)}
++:host-context([data-theme='dark']) .reliable-benefits li:nth-child(2) .reliable-icon{background:rgba(20,183,90,.14);color:#4fd38a;box-shadow:inset 0 0 0 1px rgba(20,183,90,.25)}
++:host-context([data-theme='dark']) .reliable-benefits li:nth-child(3) .reliable-icon{background:rgba(165,47,238,.15);color:#c58af5;box-shadow:inset 0 0 0 1px rgba(165,47,238,.28)}
++:host-context([data-theme='dark']) .reliable-benefits li:nth-child(4) .reliable-icon{background:rgba(246,172,22,.14);color:#f7c25a;box-shadow:inset 0 0 0 1px rgba(246,172,22,.26)}
++:host-context([data-theme='dark']) .rl-toggle{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
++:host-context([data-theme='dark']) .rl-toggle button{color:#a7b3c2}
++:host-context([data-theme='dark']) .rl-toggle button[aria-pressed="true"]{background:#eef2f7;color:#0f1318}
++:host-context([data-theme='dark']) .rl-inbox{border-color:rgba(255,255,255,.08);box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(12,177,160,.3)}
++:host-context([data-theme='dark']) .rl-inbox.is-safe{box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 0 3px rgba(35,154,82,.5),0 0 80px -20px rgba(35,154,82,.35)}
++:host-context([data-theme='dark']) .gate-reliable .gate-eyebrow{color:var(--color-text-secondary,#a7b3c2)}
+diff --git a/src/app/pages/posta-portal/posta-portal.component.css b/src/app/pages/posta-portal/posta-portal.component.css
+index 83ba3ff..74e0144 100644
+--- a/src/app/pages/posta-portal/posta-portal.component.css
++++ b/src/app/pages/posta-portal/posta-portal.component.css
+@@ -461,3 +461,7 @@ main .portal-contact-art img{
+ /* Dark mode: White-label preview shows the admin console in dark theme; the brand tint and logo stay live */
+ :host-context([data-theme='dark']) .portal-brand-screen img{filter:invert(.9) hue-rotate(180deg) saturate(1.1)}
+ :host-context([data-theme='dark']) .portal-brand-logo{background:#1a1a1a;color:#e5e7eb;border-right-color:#333}
++
++/* Dark mode hero: dark-theme copies of the admin console and the phone inbox (light mode keeps the originals) */
++:host-context([data-theme='dark']) .hero-shell img{content:url('/worldposta-assets/posta/email-exchange-mailboxes-dark.avif');filter:none}
++:host-context([data-theme='dark']) .hero-phone img{content:url('/worldposta-assets/posta/mobile-app-dark.avif');filter:none}
+diff --git a/src/app/pages/posta/desk-to-pocket/posta-desk-to-pocket.component.css b/src/app/pages/posta/desk-to-pocket/posta-desk-to-pocket.component.css
+index cada802..62c6c09 100644
+--- a/src/app/pages/posta/desk-to-pocket/posta-desk-to-pocket.component.css
++++ b/src/app/pages/posta/desk-to-pocket/posta-desk-to-pocket.component.css
+@@ -82,3 +82,23 @@
+   .row--new, .banner { animation:none; }
+   .badge { transition:none; }
+ }
++
++/* ---------- Dark mode: the inbox switches to iOS dark appearance (light mode untouched) ---------- */
++:host-context([data-theme='dark']) .phone{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 80px -22px rgba(0,0,0,.85),0 0 70px -10px rgba(103,154,65,.22)}
++:host-context([data-theme='dark']) .screen{background:#0b0d10;color:#f2f2f7}
++:host-context([data-theme='dark']) .status__icons i{background:#f2f2f7}
++:host-context([data-theme='dark']) .status__icons .status__battery{background:#3aa757}
++:host-context([data-theme='dark']) .pill{background:#1c1f24;color:#7cc576;box-shadow:none}
++:host-context([data-theme='dark']) .pill--round{color:#f2f2f7}
++:host-context([data-theme='dark']) .title small,
++:host-context([data-theme='dark']) .row__top time,
++:host-context([data-theme='dark']) .row__preview{color:#8e8e93}
++:host-context([data-theme='dark']) .row{border-bottom-color:#1c2026}
++:host-context([data-theme='dark']) .row--new{animation:row-in .7s cubic-bezier(.2,.9,.3,1) both,row-glow-dark 2.4s ease-out .2s both}
++@keyframes row-glow-dark{from{background:rgba(58,167,87,.22)}to{background:transparent}}
++:host-context([data-theme='dark']) .banner{background:rgba(38,40,44,.96);box-shadow:0 .6em 1.6em rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
++:host-context([data-theme='dark']) .banner__top{color:#8e8e93}
++:host-context([data-theme='dark']) .banner__subject{color:#c7c7cc}
++:host-context([data-theme='dark']) .dock__search{background:rgba(32,35,40,.95);color:#8e8e93;box-shadow:0 2px 10px rgba(0,0,0,.5)}
++:host-context([data-theme='dark']) .dock__compose{background:#20232a;color:#7cc576;box-shadow:0 2px 10px rgba(0,0,0,.5)}
++@media (prefers-reduced-motion:reduce){:host-context([data-theme='dark']) .row--new{animation:none}}
+diff --git a/src/app/pages/posta/posta.component.css b/src/app/pages/posta/posta.component.css
+index ab1c376..db535a7 100644
+--- a/src/app/pages/posta/posta.component.css
++++ b/src/app/pages/posta/posta.component.css
+@@ -1591,3 +1591,26 @@ button, input, select { font-family:inherit; }
+ @media (max-width:1023px) {
+   .mobile-app { grid-template-columns:minmax(0, 1fr); }
+ }
++
++/* Dark mode hero: the mail window had a light halo (shadows are mixed from the light ink color in dark mode).
++   Real dark shadows, a thin cool border and a soft blue glow instead. Light mode untouched. */
++:host-context([data-theme='dark']) .hero-mail{
++  border-color:rgba(255,255,255,.08);
++  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.35),0 40px 90px -24px rgba(0,0,0,.85),0 0 90px -20px rgba(18,109,219,.28)}
++:host-context([data-theme='dark']) .hero .floating-card{box-shadow:0 16px 36px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
++/* Dark mode: the woman's white laptop read as a white block; a dark-mode copy of the photo has a space-gray laptop */
++:host-context([data-theme='dark']) .hero-man{content:url('/worldposta-assets/posta/hero-woman-dark.avif')}
++
++/* Dark mode, Compliance & Trust photo: evening tone + soft blue/green light so it sits in the dark page (light mode untouched) */
++:host-context([data-theme='dark']) .compliance-visual{position:relative;border-radius:var(--radius-xl,16px)}
++:host-context([data-theme='dark']) .compliance-visual img{filter:brightness(.82) saturate(.92) contrast(1.05);border-color:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 34px 70px -30px rgba(0,0,0,.85),0 0 80px -24px rgba(18,109,219,.3)}
++:host-context([data-theme='dark']) .compliance-visual::after{content:'';position:absolute;inset:0;border-radius:var(--radius-xl,16px);pointer-events:none;background:linear-gradient(210deg,rgba(18,109,219,.16),transparent 45%),linear-gradient(0deg,rgba(11,16,22,.45),transparent 40%),linear-gradient(90deg,rgba(103,154,65,.1),transparent 35%)}
++
++/* Dark mode, Posta Hybrid: the bright office photo becomes an evening scene that melts into the page,
++   and the cards get real dark shadows (light mode untouched) */
++:host-context([data-theme='dark']) .hb-scene img{filter:brightness(.66) saturate(.85) contrast(1.06)}
++:host-context([data-theme='dark']) .hb-pillars li{box-shadow:0 10px 24px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.08) !important}
++:host-context([data-theme='dark']) .hb-root{border-color:rgba(255,255,255,.09) !important;box-shadow:0 22px 44px -20px rgba(0,0,0,.85),0 0 40px -12px rgba(18,109,219,.3),inset 0 1px 0 rgba(255,255,255,.06) !important}
++:host-context([data-theme='dark']) .hb-user{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--wp-panel) !important;border-color:rgba(255,255,255,.08) !important;box-shadow:0 16px 32px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05) !important}
++:host-context([data-theme='dark']) .hb-user:hover{border-color:rgba(103,154,65,.4) !important;box-shadow:0 22px 40px -20px rgba(0,0,0,.9),0 0 0 1px rgba(103,154,65,.15) !important}
++:host-context([data-theme='dark']) .hb-prov{border-top-color:rgba(255,255,255,.07) !important}
+diff --git a/src/app/pages/sap/sap.component.css b/src/app/pages/sap/sap.component.css
+index efe2c8e..e97b1b6 100644
+--- a/src/app/pages/sap/sap.component.css
++++ b/src/app/pages/sap/sap.component.css
+@@ -277,3 +277,30 @@ svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
+ @media(min-width:561px) and (max-width:1100px){
+   .partner-grid li:last-child:nth-child(odd){grid-column:1/-1}
+ }
++
++/* Dark mode hero: a dedicated night version of the SAP scene (light mode keeps the original image) */
++.sap-art__img img.sap-art__dark{display:none}
++:host-context([data-theme='dark']) .sap-art__img img.sap-art__light{display:none}
++:host-context([data-theme='dark']) .sap-art__img img.sap-art__dark{display:block;filter:none}
++
++/* Dark mode: Why WorldPosta (light mode untouched) */
++:host-context([data-theme='dark']) .sap-partner{background:
++  radial-gradient(45% 55% at 85% 12%, rgba(18,109,219,.10), transparent 70%),
++  radial-gradient(40% 50% at 5% 90%, rgba(103,154,65,.08), transparent 70%),
++  var(--color-bg-primary)}
++/* logo strip: dark glass panel, logos in their brand colors (tuned for contrast on dark) */
++:host-context([data-theme='dark']) .sap-partner .sap-partner-logos{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-md)}
++/* tower photo: dusk tone with a soft edge so it sits in the dark page */
++:host-context([data-theme='dark']) .partner-photo{overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -25px rgba(0,0,0,.8)}
++:host-context([data-theme='dark']) .partner-photo img{filter:brightness(.78) saturate(.9) contrast(1.05)}
++:host-context([data-theme='dark']) .partner-photo::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(200deg,rgba(18,109,219,.18),transparent 45%,rgba(11,16,22,.55));pointer-events:none}
++/* advantage cards: subtle depth, top highlight and a green hover */
++:host-context([data-theme='dark']) .partner-grid li{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--color-bg-secondary);border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .2s,transform .2s,box-shadow .2s}
++:host-context([data-theme='dark']) .partner-grid li:hover{border-color:rgba(103,154,65,.45);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 34px -18px rgba(0,0,0,.8),0 0 0 1px rgba(103,154,65,.12)}
++:host-context([data-theme='dark']) .partner-grid .operation-icon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
++@media (prefers-reduced-motion:reduce){:host-context([data-theme='dark']) .partner-grid li:hover{transform:none}}
++/* brand colors, brightened just enough to read on the dark panel */
++:host-context([data-theme='dark']) .sap-partner-logos .suse{color:#30ba78}
++:host-context([data-theme='dark']) .sap-partner-logos .veritas{color:#ef3b53}
++:host-context([data-theme='dark']) .sap-partner-logos .cisco{color:#1ba0d7}
++:host-context([data-theme='dark']) .sap-partner-logos img[src*="vmware"]{filter:brightness(2.4)}
+diff --git a/src/app/pages/sap/sap.component.html b/src/app/pages/sap/sap.component.html
+index baf0065..0e658bb 100644
+--- a/src/app/pages/sap/sap.component.html
++++ b/src/app/pages/sap/sap.component.html
+@@ -9,7 +9,7 @@
+          framed image. A GPT 2 (Magnific) render: SAP Operations panel and a
+          glass cloud over a data hall. -->
+     <div class="sap-art" aria-hidden="true">
+-      <div class="sap-art__img"><img class="parallax-drift" ngSrc="/worldposta-assets/sap/sap-hero-operations.avif" width="1600" height="1422" priority alt="" /></div>
++      <div class="sap-art__img"><img class="parallax-drift sap-art__light" ngSrc="/worldposta-assets/sap/sap-hero-operations.avif" width="1600" height="1422" priority alt="" /><img class="parallax-drift sap-art__dark" ngSrc="/worldposta-assets/sap/sap-hero-operations-dark.avif" width="1600" height="1422" alt="" /></div>
+     </div>
+     <div class="sap-copy">
+       <p class="eyebrow"><span aria-hidden="true"></span>SAP CLOUD OPERATIONS</p>
+diff --git a/src/app/pages/seamless-migration/seamless-migration.component.css b/src/app/pages/seamless-migration/seamless-migration.component.css
+index ddf0483..ff9ba48 100644
+--- a/src/app/pages/seamless-migration/seamless-migration.component.css
++++ b/src/app/pages/seamless-migration/seamless-migration.component.css
+@@ -233,5 +233,35 @@
+ @media(max-width:760px){.hero .actions a{width:100%}:is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support) a{width:100%}}
+ 
+ /* Dark mode: the white 3D illustrations are re-rendered as night scenes (same image, colors kept) instead of white boxes */
+-:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.95);mix-blend-mode:normal}
++:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:none;mix-blend-mode:normal}
+ :host-context([data-theme='dark']) :is(.ms-art,.fa2-art) img{border-radius:inherit}
++
++/* Dark mode polish across the page (light mode untouched):
++   real dark shadows + a soft accent glow behind each night-render illustration, framed edges */
++:host-context([data-theme='dark']) :is(.mc-art,.me-art,.mp-art,.ea-art,.ms-art,.fa2-art) img,
++:host-context([data-theme='dark']) .mt2-art{border:1px solid rgba(255,255,255,.07);box-shadow:0 34px 70px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(18,109,219,.35)}
++:host-context([data-theme='dark']) :is(.ms-art,.ea-art) img{box-shadow:0 34px 70px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(103,154,65,.35)}
++:host-context([data-theme='dark']) .fa2-art{box-shadow:0 26px 56px -26px rgba(0,0,0,.85)}
++:host-context([data-theme='dark']) .fa2-art img{border:0;box-shadow:none}
++/* "A Trusted Partner": daylight office photo toned to evening, glass panel goes dark */
++:host-context([data-theme='dark']) .wp2-art{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 34px 70px -30px rgba(0,0,0,.85)}
++:host-context([data-theme='dark']) .wp2-art img{filter:brightness(.72) saturate(.9) contrast(1.05)}
++:host-context([data-theme='dark']) .wp2-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(18,109,219,.18),transparent 45%),linear-gradient(0deg,rgba(11,16,22,.55),transparent 55%)}
++:host-context([data-theme='dark']) .wp2-glass{z-index:1;background:rgba(18,23,30,.78);border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -16px rgba(0,0,0,.7)}
++:host-context([data-theme='dark']) .wp2-glass li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
++/* feature cards: subtle top highlight */
++:host-context([data-theme='dark']) .wp2-cards li{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -20px rgba(0,0,0,.8)}
++
++/* Dark mode: purpose-made night renders of every 3D illustration (high resolution), light mode keeps the originals */
++:host-context([data-theme='dark']) img[src*="migration-hero-cloud-campus.avif"]{content:url('/worldposta-assets/migration-hero-cloud-campus-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-challenge-3d.avif"]{content:url('/worldposta-assets/migration-challenge-3d-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-environments-3d.avif"]{content:url('/worldposta-assets/migration-environments-3d-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-process-pipeline.avif"]{content:url('/worldposta-assets/migration-process-pipeline-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-applications-3d.avif"]{content:url('/worldposta-assets/migration-applications-3d-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-security-3d.avif"]{content:url('/worldposta-assets/migration-security-3d-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-technology-stack.avif"]{content:url('/worldposta-assets/migration-technology-stack-dark.avif')}
++:host-context([data-theme='dark']) img[src*="migration-final-plan-wide.avif"]{content:url('/worldposta-assets/migration-final-plan-wide-dark.avif')}
++/* Dark mode: soften the neon of the night renders so they are easy on the eyes */
++:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:saturate(.62) brightness(.86) contrast(.96)}
++:host-context([data-theme='dark']) :is(.mc-art,.me-art,.mp-art,.ea-art,.ms-art,.fa2-art) img,
++:host-context([data-theme='dark']) .mt2-art{box-shadow:0 34px 70px -30px rgba(0,0,0,.85)}
+diff --git a/src/app/shared/ecosystem-tabs/ecosystem-tabs.component.css b/src/app/shared/ecosystem-tabs/ecosystem-tabs.component.css
+index fcf5458..3e57b89 100644
+--- a/src/app/shared/ecosystem-tabs/ecosystem-tabs.component.css
++++ b/src/app/shared/ecosystem-tabs/ecosystem-tabs.component.css
+@@ -1246,3 +1246,11 @@
+ @media (prefers-reduced-motion:reduce){.home-categories__hint::after{animation:none;opacity:.8;transform:none}}
+ .home-categories button:focus-visible{outline:2px solid var(--color-brand-green);outline-offset:2px}
+ 
++
++/* Dark mode: the screen window frame and browser bar go dark (no white frame around the dark console) */
++:host-context([data-theme='dark']) .eco-shot__window{background:#0f1318;border-color:#273241;box-shadow:0 28px 56px -28px rgba(0,0,0,.7)}
++:host-context([data-theme='dark']) .eco-shot__bar{background:#161c24;border-bottom-color:#273241}
++:host-context([data-theme='dark']) .eco-shot__bar i{background:#334052}
++:host-context([data-theme='dark']) .eco-shot__bar span{color:#9aa7b8}
++:host-context([data-theme='dark']) .eco-shot__window--scene{background:#0f1318;border-color:#273241}
++:host-context([data-theme='dark']) .eco-live{background:rgba(103,154,65,.18);color:#a6d27f}
+diff --git a/src/app/shared/ecosystem-tabs/link-meeting/link-meeting.component.css b/src/app/shared/ecosystem-tabs/link-meeting/link-meeting.component.css
+index 789eadd..b8e23bf 100644
+--- a/src/app/shared/ecosystem-tabs/link-meeting/link-meeting.component.css
++++ b/src/app/shared/ecosystem-tabs/link-meeting/link-meeting.component.css
+@@ -40,3 +40,16 @@
+ @keyframes lmM3{0%,47%{opacity:0;translate:0 8px}53%,97%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+ @keyframes lmRing{0%{opacity:1}25%,100%{opacity:0}}
+ @keyframes lmDots{50%{filter:opacity(.45)}}
++
++/* Dark mode: dark-theme copies of the Posta Link window (chat, sidebar, messages); photos and live video tiles unchanged.
++   Light mode keeps the original images. */
++:host-context([data-theme='dark']) .lm{background:#151b23}
++:host-context([data-theme='dark']) .lm-base{content:url('/worldposta-assets/posta-link-hero-03-lw-dark.avif?v=4')}
++:host-context([data-theme='dark']) .lm-msg1{content:url('/worldposta-assets/posta-link-hero-10-msg1-dark.avif')}
++:host-context([data-theme='dark']) .lm-msg2{content:url('/worldposta-assets/posta-link-hero-11-msg2-dark.avif')}
++:host-context([data-theme='dark']) .lm-msg3{content:url('/worldposta-assets/posta-link-hero-12-msg3-dark.avif')}
++:host-context([data-theme='dark']) .lm-typing-0{content:url('/worldposta-assets/posta-link-hero-typing-0-dark.avif')}
++:host-context([data-theme='dark']) .lm-typing-1{content:url('/worldposta-assets/posta-link-hero-typing-1-dark.avif')}
++:host-context([data-theme='dark']) .lm-typing-2{content:url('/worldposta-assets/posta-link-hero-typing-2-dark.avif')}
++:host-context([data-theme='dark']) .lm-typing-3{content:url('/worldposta-assets/posta-link-hero-typing-3-dark.avif')}
++

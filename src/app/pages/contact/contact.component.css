@@ -140,3 +140,21 @@ main .loop-badge{color:rgb(44 104 54)}
 :host-context([data-theme='dark']) .get-in-touch{background:radial-gradient(ellipse at 95% 80%,color-mix(in srgb,var(--wp-blue) 14%,transparent),transparent 60%),radial-gradient(ellipse at 0 40%,color-mix(in srgb,var(--wp-green) 12%,transparent),transparent 48%),var(--color-bg-primary)}
 /* Three contact cards keep the height they had when there were four: the grid still reserves four equal rows. */
 @media(min-width:1024px){main .touch-details{grid-template-rows:repeat(4,minmax(0,1fr))}}
+
+/* Dark mode polish (light mode untouched): newsletter section loses its white band, badge becomes a dark green pill,
+   detail tiles and the form get a soft glass depth, the bright office photo is toned down. */
+:host-context([data-theme='dark']) .loop-section{background:radial-gradient(ellipse at 85% 65%,color-mix(in srgb,var(--wp-green) 10%,transparent),transparent 62%),var(--color-bg-primary)}
+:host-context([data-theme='dark']) main .newsletter.loop-panel{background:linear-gradient(120deg,rgba(103,160,64,.12),rgba(255,255,255,.02) 60%),#141a21;border-color:rgba(255,255,255,.08);box-shadow:0 30px 60px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
+:host-context([data-theme='dark']) main .loop-badge{background:rgba(103,160,64,.14);border-color:rgba(103,160,64,.35);color:#a9d68b}
+:host-context([data-theme='dark']) main .loop-badge fa-icon{color:#8cc56a}
+:host-context([data-theme='dark']) main .loop-email{background:#0f141a;border-color:rgba(255,255,255,.1)}
+:host-context([data-theme='dark']) main .touch-details>div{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .2s,background .2s}
+:host-context([data-theme='dark']) main .touch-details>div:hover{border-color:rgba(103,160,64,.35);background:linear-gradient(180deg,rgba(103,160,64,.08),rgba(255,255,255,.015))}
+:host-context([data-theme='dark']) main .touch-details dd{color:#b3bdc9}
+:host-context([data-theme='dark']) main .get-in-touch .request-form{background:linear-gradient(180deg,#171e26,#121820);border-color:rgba(255,255,255,.08);box-shadow:0 34px 70px -40px rgba(0,0,0,.9)}
+:host-context([data-theme='dark']) main .touch-photo{border-color:rgba(255,255,255,.08)}
+:host-context([data-theme='dark']) main .touch-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,19,.15),rgba(18,24,32,.65));pointer-events:none}
+:host-context([data-theme='dark']) main .touch-photo img{filter:brightness(.78) saturate(.88)}
+:host-context([data-theme='dark']) main .get-in-touch :is(input,select,textarea){background:#0f141a;border-color:rgba(255,255,255,.1);color:#e6ebf1}
+:host-context([data-theme='dark']) main .get-in-touch :is(input,select,textarea):focus{border-color:rgba(103,160,64,.6);box-shadow:0 0 0 3px rgba(103,160,64,.15);outline:none}
+:host-context([data-theme='dark']) main .get-in-touch ::placeholder{color:#6f7b89}

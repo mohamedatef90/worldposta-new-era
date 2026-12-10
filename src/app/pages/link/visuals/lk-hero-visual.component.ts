@@ -88,6 +88,24 @@ import { LkWindowComponent } from './lk-window.component';
     @keyframes lkDot{0%,100%{opacity:.35}50%{opacity:1}}
     .tile.tile-0{border-color:#5fb36b}
     @media(prefers-reduced-motion:no-preference){.tile.tile-0{border-color:transparent}}
+    /* Dark mode (light mode untouched): the Link window, chat and feature chips switch to a dark theme */
+    :host-context([data-theme='dark']) lk-window{--lk-ink:#e8edf3;--lk-mut:#8d99a8;--lk-surface:#161b22;--lk-ground:#0f1318;--lk-border:rgba(255,255,255,.08);--lk-select:rgba(103,154,65,.18);--lk-action:#7cc576}
+    :host-context([data-theme='dark']) lk-window ::ng-deep .win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(30*var(--u)) calc(70*var(--u)) calc(-20*var(--u)) rgba(0,0,0,.8),0 0 calc(90*var(--u)) calc(-30*var(--u)) rgba(18,109,219,.35)}
+    :host-context([data-theme='dark']) lk-window ::ng-deep .find{background:#1f252e}
+    :host-context([data-theme='dark']) lk-window ::ng-deep .bd{background:#4f8a2f}
+    :host-context([data-theme='dark']) .chat{border-inline-end-color:rgba(255,255,255,.08)}
+    :host-context([data-theme='dark']) .ch strong,:host-context([data-theme='dark']) .n{color:#e8edf3}
+    :host-context([data-theme='dark']) .ch span,:host-context([data-theme='dark']) .n time,:host-context([data-theme='dark']) .file small,:host-context([data-theme='dark']) .typing,:host-context([data-theme='dark']) .composer{color:#8d99a8}
+    :host-context([data-theme='dark']) .t{color:#c4ccd6}
+    :host-context([data-theme='dark']) .file{border-color:rgba(255,255,255,.09);background:#1b2129;color:#e8edf3}
+    :host-context([data-theme='dark']) .composer{border-color:rgba(255,255,255,.1);background:#1b2129}
+    :host-context([data-theme='dark']) .composer .snd{color:#7cc576}
+    :host-context([data-theme='dark']) .meet{background:#0b1118}
+    :host-context([data-theme='dark']) lk-chip{background:#1a2029;border-color:rgba(255,255,255,.09);color:#e8edf3;box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) calc(-12*var(--u)) rgba(0,0,0,.7)}
+    :host-context([data-theme='dark']) lk-chip ::ng-deep small{color:#8d99a8}
+    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=blue]{--t:#5aa2f2;--b:rgba(18,109,219,.18)}
+    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=purple]{--t:#a58bf0;--b:rgba(109,63,208,.2)}
+    :host-context([data-theme='dark']) lk-chip ::ng-deep .ic[data-tone=green]{--t:#6fd08f;--b:rgba(31,138,73,.2)}
   `,
 })
 export class LkHeroVisualComponent {
