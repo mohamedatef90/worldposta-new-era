@@ -382,62 +382,16 @@
     </div>
   </section>
 
-  <!-- ================= PRICING ================= -->
+  <!-- ================= PRICING CTA (full plans live on /pricing/cloudedge) ================= -->
   <section class="alt-section alt-section--tint" id="pricing" aria-labelledby="pricing-heading">
-    <div class="ds-container">
-      <div class="pricing-head">
-        <div>
-          <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>CloudEdge Pricing</p>
-          <h2 id="pricing-heading" class="section-heading">Choose the Right Plan for <span class="text-green">Your Cloud</span></h2>
-          <p class="section-subtitle">Explore CloudEdge plans starting from <strong>$224/month</strong>.</p>
-        </div>
-        <ul class="pricing-trust">
-          @for (t of pricingTrust; track t.title) {
-            <li>
-              <span class="tone-icon" [attr.data-tone]="t.tone"><fa-icon [icon]="t.icon" aria-hidden="true" /></span>
-              <div><strong>{{ t.title }}</strong><span>{{ t.description }}</span></div>
-            </li>
-          }
-        </ul>
-      </div>
-
-      <div class="pricing-grid">
-        @for (plan of pricingPlans; track plan.id) {
-          <div class="pricing-plan" [class.pricing-plan--featured]="plan.featured">
-            @if (plan.badge) {
-              <span class="pricing-plan__badge"><fa-icon [icon]="icons.check" aria-hidden="true" />{{ plan.badge }}</span>
-            }
-            <div class="pricing-plan__head">
-              <div>
-                <h3>{{ plan.name }}</h3>
-                <p>{{ plan.blurb }}</p>
-              </div>
-              <span class="pricing-plan__discount">{{ plan.discount }}</span>
-            </div>
-            <p class="pricing-plan__price">{{ plan.price }}<span>/month</span></p>
-            <p class="pricing-plan__billing">Billed annually</p>
-            <a class="btn btn--primary btn--block" href="https://admin.worldposta.com/auth/register" target="_blank" rel="noopener noreferrer">Buy Now <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /><span class="sr-only">(opens in a new tab)</span></a>
-            <ul class="pricing-plan__features">
-              @for (feature of plan.features; track feature) {
-                <li><fa-icon [icon]="icons.circleCheck" aria-hidden="true" />{{ feature }}</li>
-              }
-            </ul>
-          </div>
-        }
-
-        <div class="addon-panel">
-          <h3><fa-icon [icon]="icons.plus" aria-hidden="true" /> Customizable Add-Ons</h3>
-          <p>Easily enhance your plan with additional resources.</p>
-          <ul>
-            @for (addOn of addOns; track addOn.title) {
-              <li>
-                <span class="tone-icon" [attr.data-tone]="addOn.tone"><fa-icon [icon]="addOn.icon" aria-hidden="true" /></span>
-                <div><strong>{{ addOn.title }}</strong><span>{{ addOn.description }}</span></div>
-                <button type="button" class="btn btn--outline btn--xs"><fa-icon [icon]="icons.plus" aria-hidden="true" /> Add</button>
-              </li>
-            }
-          </ul>
-        </div>
+    <div class="ds-container pricing-cta">
+      <img class="pricing-cta__mark" ngSrc="/worldposta-assets/product-logos/cloudedge-icon.png" alt="" width="96" height="96" />
+      <p class="eyebrow eyebrow--center"><span class="eyebrow__rule" aria-hidden="true"></span>Pricing Plans</p>
+      <h2 id="pricing-heading" class="section-heading">Simple, transparent pricing for <span class="text-green">your private cloud.</span></h2>
+      <p class="section-subtitle">See every CloudEdge plan side by side, or build a custom plan around your resources, on our pricing page.</p>
+      <div class="pricing-cta__actions">
+        <a class="btn btn--primary" href="/pricing/cloudedge">View plans &amp; pricing <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
+        <a class="pricing-cta__secondary" href="/pricing/cloudedge#custom-plan">Build a custom plan</a>
       </div>
     </div>
   </section>

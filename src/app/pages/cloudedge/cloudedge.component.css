@@ -879,7 +879,10 @@ h1 > span .text-blue { display:inline; }
 .world-map__card { right:7.3%; top:27.1%; width:38.5%; min-height:15.5%; padding:17px; border-radius:var(--radius-xl); gap:12px; background:var(--wp-panel); }
 .world-map__card strong { font-size:19px; line-height:1.25; }
 .world-map__card div > span { margin-top:5px; font-size:15px; line-height:1.3; }
-.world-map__card .tone-icon { width:32px; height:32px; flex:0 0 32px; border-radius:50%; font-size:0; }
+.world-map__card .tone-icon { width:32px; height:32px; flex:0 0 32px; border-radius:50%; }
+/* The card shows a dot, not the globe glyph. Remove the svg outright: WebKit paints a
+   0-size (font-size:0) svg at its 512px viewBox size, spilling a huge green shape. */
+.world-map__card .tone-icon fa-icon { display:none; }
 .world-map__card .tone-icon::after { content:''; width:15px; height:15px; border-radius:50%; background:var(--color-action); }
 @media (max-width:1100px) {
   #global-business .split-section { grid-template-columns:1fr; }
@@ -962,3 +965,15 @@ h1 > span .text-blue { display:inline; }
 .pc-photo img { object-fit:contain; }
 
 
+
+/* Pricing CTA: the full plans and custom builder live on /pricing/cloudedge (same pattern as Posta). */
+.pricing-cta { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.pricing-cta__mark { display:block; width:72px; height:auto; margin:0 auto var(--space-lg); }
+.eyebrow--center { justify-content:center; }
+.pricing-cta .section-subtitle { max-width:560px; margin-inline:auto; }
+.pricing-cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); margin-top:var(--space-md); }
+.pricing-cta__actions .btn { min-height:48px; padding:0 28px; }
+.pricing-cta__secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:1.5px solid var(--wp-panel-line); border-radius:var(--radius-md); background:var(--wp-panel); color:var(--wp-ink); font-family:var(--font-body); font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); line-height:1.2; text-decoration:none; transition:border-color .2s ease, color .2s ease; }
+.pricing-cta__secondary:hover { border-color:var(--wp-green); color:var(--wp-green); }
+.pricing-cta__secondary:focus-visible { outline:2px solid var(--wp-blue); outline-offset:3px; }
+@media (max-width:639px) { .pricing-cta__actions { width:100%; } .pricing-cta__actions > a { width:100%; } }

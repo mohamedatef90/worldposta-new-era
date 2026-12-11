@@ -113,23 +113,7 @@ interface ComparisonProvider {
   readonly priceTier: string;
 }
 
-interface PricingPlan {
-  readonly id: string;
-  readonly badge?: string;
-  readonly name: string;
-  readonly blurb: string;
-  readonly price: string;
-  readonly discount: string;
-  readonly featured?: boolean;
-  readonly features: readonly string[];
-}
 
-interface AddOn {
-  readonly icon: IconDefinition;
-  readonly tone: string;
-  readonly title: string;
-  readonly description: string;
-}
 
 /**
  * CloudEdge product marketing page. Reuses the shared header/footer chrome;
@@ -386,71 +370,6 @@ export class CloudEdgeComponent {
     { icon: faShieldHalved, tone: 'purple', title: 'Advanced Security', description: 'Enterprise-grade protection and compliance.' },
     { icon: faCommentDots, tone: 'blue', title: '24/7 Expert Support', description: 'Real people. Real answers.' },
     { icon: faBookOpen, tone: 'amber', title: 'Ongoing Guidance', description: 'From deployment to optimization.' },
-  ];
-
-  // ============================================================
-  // PRICING
-  // ============================================================
-  protected readonly pricingTrust: readonly FeatureItem[] = [
-    { icon: faShieldHalved, tone: 'blue', title: 'Enterprise-Grade Security', description: 'Your data stays protected.' },
-    { icon: faDatabase, tone: 'blue', title: '99.9% Uptime', description: 'Reliable. Always on.' },
-    { icon: faHeadset, tone: 'green', title: '24/7 Expert Support', description: 'Real people. Real answers.' },
-  ];
-
-  protected readonly pricingPlans: readonly PricingPlan[] = [
-    {
-      id: 'ce-32',
-      badge: 'Most Popular',
-      name: 'CE-32',
-      blurb: 'Perfect for small and medium teams',
-      price: '$224',
-      discount: '60% OFF',
-      featured: true,
-      features: [
-        '32 GB RAM',
-        '6 vCPU Cores',
-        '150 GB Flash NVMe Storage',
-        '1 GB Internet',
-        '6 TB Traffic',
-        'Free Firewall',
-        'Ransomware Recovery (3 days)',
-        'Next Generation Firewall as a Service',
-        'Cortex XDR Antivirus (By PaloAlto)',
-        'Ransomware Protection',
-        '99.9% Availability',
-        'Free Support',
-      ],
-    },
-    {
-      id: 'ce-128',
-      name: 'CE-128',
-      blurb: 'Ideal for growing businesses',
-      price: '$768',
-      discount: '60% OFF',
-      features: [
-        '128 GB RAM',
-        '6 vCPU Cores',
-        '1 TB Flash NVMe Storage',
-        '1 GB Internet',
-        '12 TB Traffic',
-        'Free Firewall',
-        'Ransomware Recovery (3 days)',
-        'Next Generation Firewall as a Service',
-        'Cortex XDR Antivirus (By PaloAlto)',
-        'Ransomware Protection',
-        '99.9% Availability',
-        'Free Support',
-      ],
-    },
-  ];
-
-  protected readonly addOns: readonly AddOn[] = [
-    { icon: faGears, tone: 'blue', title: 'vCore', description: '$X per core' },
-    { icon: faDatabase, tone: 'green', title: 'RAM', description: '$X per GB' },
-    { icon: faServer, tone: 'amber', title: 'Storage', description: '$X per TB' },
-    { icon: faShieldHalved, tone: 'purple', title: 'Firewalls', description: 'Choose from multiple options' },
-    { icon: faNetworkWired, tone: 'blue', title: 'Load Balancer', description: 'High availability and traffic management' },
-    { icon: faCloudArrowUp, tone: 'sky', title: 'Backup Solutions', description: 'Secure and reliable data protection' },
   ];
 
   /** Center icon for the remaining hub-and-spoke diagram. */
