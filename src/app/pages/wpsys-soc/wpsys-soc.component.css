@@ -139,7 +139,7 @@ main .soc-overview-metrics .soc-purple{--soc-tone:#c4b1f7}
 /* How it works, option "Five steps in a row": heading row, five steps on one dotted line, four outcomes below. */
 main .soc-workflow-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,40px)}
 main .soc-workflow-wrap>*{grid-column:auto;grid-row:auto}
-main .soc-workflow-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;max-width:none;text-align:left}
+main .soc-workflow-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:760px;text-align:left}
 main .soc-workflow-heading h2{margin:0}
 main .soc-workflow-heading>p{margin:0}
 main .soc-workflow-steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}

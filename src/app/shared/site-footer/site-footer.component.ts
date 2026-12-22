@@ -77,8 +77,6 @@ export class SiteFooterComponent {
   protected readonly legal: readonly { readonly label: string; readonly href: string }[] = [
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms of Service', href: '/terms' },
-    { label: 'Cookie Settings', href: '#cookies' },
-    { label: 'Status', href: '#status' },
   ];
 
   /**

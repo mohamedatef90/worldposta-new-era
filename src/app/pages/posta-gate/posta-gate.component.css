@@ -193,8 +193,9 @@
 .kf-feat p{margin:0;color:var(--wp-body);font-size:13px;line-height:1.5}
 
 /* Key Features: layered shield */
-.kf-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:end;margin-bottom:var(--space-2xl)}
-.kf-head .gx-lede{margin-bottom:var(--space-md)}
+.kf-head{max-width:760px;margin-bottom:var(--space-2xl)}
+.kf-head h2{margin-bottom:var(--space-md)}
+.kf-head .gx-lede{margin:0}
 .kf-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:var(--space-xl);align-items:center}
 .kf-col{display:grid;gap:var(--space-lg);margin:0;padding:0;list-style:none}
 .kf-stack{position:relative;display:grid;justify-items:center;padding:var(--space-xl) var(--space-md)}
