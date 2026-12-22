@@ -35,7 +35,7 @@
         }
         <div class="hero-shot">
           <div class="hero-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>Posta Mail</span></div>
-          <app-posta-mail-shot />
+          <img ngSrc="/worldposta-assets/workspace/app-mail.webp" width="1400" height="836" priority alt="Posta Mail in the browser: the inbox with a customer email open" />
         </div>
       </div>
     </div>
@@ -111,9 +111,7 @@
                 @if (card.free) { <span class="app-card__free">Free</span> }
               </div>
               <p>{{ card.text }}</p>
-              @if (card.mailShot) {
-                <div class="app-card__thumb" aria-hidden="true"><app-posta-mail-shot /></div>
-              } @else if (card.thumb) {
+              @if (card.thumb) {
                 <div class="app-card__thumb"><img [src]="card.thumb" width="560" alt="" loading="lazy" /></div>
               }
             </a>
@@ -137,11 +135,7 @@
           <li class="step panel">
             <div class="step__head"><span class="step__num" aria-hidden="true">{{ i + 1 }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></div>
             <div class="step__shot">
-              @if (step.thumb) {
-                <img [src]="step.thumb" width="560" height="330" [alt]="step.thumbAlt" loading="lazy" />
-              } @else {
-                <app-posta-mail-shot />
-              }
+              <img [src]="step.thumb" width="1400" height="836" [alt]="step.thumbAlt" loading="lazy" />
             </div>
           </li>
         }

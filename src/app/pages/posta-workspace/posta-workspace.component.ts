@@ -12,7 +12,6 @@ import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component'
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
 import { PageJumpNavComponent } from '@/shared/page-jump-nav/page-jump-nav.component';
 import { RevealDirective } from '@/shared/directives/reveal.directive';
-import { PostaMailShotComponent } from './posta-mail-shot/posta-mail-shot.component';
 import { scrollToFragmentOnClick } from '@/shared/utils';
 
 const ASSET = '/worldposta-assets/app-launcher';
@@ -20,8 +19,8 @@ const ASSET = '/worldposta-assets/app-launcher';
 interface AppLogo { readonly name: string; readonly logo: string; readonly href: string; }
 interface HubNode { readonly name: string; readonly text: string; readonly logo: string; readonly href: string; }
 interface Benefit { readonly icon: IconDefinition; readonly tone: string; readonly title: string; readonly text: string; }
-interface AppCard { readonly name: string; readonly text: string; readonly logo?: string; readonly icon?: IconDefinition; readonly href: string; readonly thumb?: string; readonly mailShot?: boolean; readonly free?: boolean; }
-interface Step { readonly title: string; readonly text: string; /** Left out for Posta Mail, which uses the inline inbox drawing. */ readonly thumb?: string; readonly thumbAlt?: string; }
+interface AppCard { readonly name: string; readonly text: string; readonly logo?: string; readonly icon?: IconDefinition; readonly href: string; readonly thumb?: string; readonly free?: boolean; }
+interface Step { readonly title: string; readonly text: string; readonly thumb: string; readonly thumbAlt: string; }
 interface MigrationItem { readonly num: string; readonly title: string; readonly text: string; }
 interface Plan {
   readonly name: string; readonly recommended?: boolean;
@@ -38,7 +37,7 @@ interface FaqItem { readonly q: string; readonly a: string; }
  */
 @Component({
   selector: 'app-posta-workspace',
-  imports: [FaIconComponent, NgOptimizedImage, PageJumpNavComponent, PostaMailShotComponent, RevealDirective, RouterLink, SiteFooterComponent, SiteHeaderComponent],
+  imports: [FaIconComponent, NgOptimizedImage, PageJumpNavComponent, RevealDirective, RouterLink, SiteFooterComponent, SiteHeaderComponent],
   host: { '(click)': 'onInPageAnchorClick($event)' },
   templateUrl: './posta-workspace.component.html',
   styleUrl: './posta-workspace.component.css',
@@ -99,7 +98,7 @@ export class PostaWorkspace {
   ];
 
   protected readonly appCards: readonly AppCard[] = [
-    { name: 'Posta Mail', text: 'Secure business email with anti-spam and anti-malware protection and full admin control.', logo: `${ASSET}/posta-mail.webp`, href: '/posta', mailShot: true },
+    { name: 'Posta Mail', text: 'Secure business email with anti-spam and anti-malware protection and full admin control.', logo: `${ASSET}/posta-mail.webp`, href: '/posta', thumb: '/worldposta-assets/workspace/app-mail.webp' },
     { name: 'Posta Drive', text: "Store, organize, sync and share your team's files in one place.", logo: `${ASSET}/posta-drive.webp`, href: '/drive', thumb: '/worldposta-assets/workspace/shot-drive-list.svg' },
     { name: 'Posta Link', text: 'Chat 1:1 or in groups, organize by project and meet by video.', logo: `${ASSET}/posta-link.webp`, href: '/link', thumb: '/worldposta-assets/workspace/shot-link.svg' },
     { name: 'Posta Studio', text: 'Crop, fix the light, retouch and watermark pictures in Drive.', logo: `${ASSET}/posta-studio.webp`, href: '/posta-studio', thumb: '/worldposta-assets/workspace/app-studio.webp', free: true },
@@ -111,7 +110,7 @@ export class PostaWorkspace {
   ];
 
   protected readonly steps: readonly Step[] = [
-    { title: 'The request arrives in Posta Mail', text: 'A customer asks for the new catalogue cover.' },
+    { title: 'The request arrives in Posta Mail', text: 'A customer asks for the new catalogue cover.', thumb: '/worldposta-assets/workspace/app-mail.webp', thumbAlt: "Posta Mail with the customer's email open" },
     { title: 'The photo is already in Posta Drive', text: "The team's files are organized in shared folders.", thumb: '/worldposta-assets/workspace/shot-drive.svg', thumbAlt: 'Posta Drive showing the shared Marketing folder' },
     { title: 'One click on Auto in Posta Studio', text: 'The picture opens from Drive and saves back to it.', thumb: '/worldposta-assets/workspace/app-studio.webp', thumbAlt: 'Posta Studio with the Auto light settings applied' },
     { title: 'The team approves it in Posta Link', text: 'A quick yes in the project channel.', thumb: '/worldposta-assets/workspace/shot-link.svg', thumbAlt: 'Posta Link channel where the team approves the cover' },
