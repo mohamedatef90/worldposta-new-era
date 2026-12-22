@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" text-rendering="geometricPrecision">
+<rect width="560" height="330" fill="#f8fafc"/>
+<text x="62.5" y="25.42" font-size="9.5" font-weight="700" fill="#14181f">Posta <tspan fill="#5a9a2f">Form</tspan></text>
+<text x="62.5" y="49.88" font-size="8" font-weight="700" fill="#14181f">Catalogue feedback</text>
+<text x="62.5" y="60.48" font-size="5.5" font-weight="400" fill="#6b7683">14 responses</text>
+<text x="416" y="23.91" font-size="5.3" font-weight="500" fill="#14181f" text-anchor="end">Edit form</text>
+<rect x="422" y="15" width="47" height="14" rx="3" fill="#4f7d2f"/>
+<text x="445.5" y="23.87" font-size="5.2" font-weight="600" fill="#fff" text-anchor="middle">Download CSV</text>
+<rect x="62.5" y="71.5" width="68" height="15.5" rx="3.5" fill="#eef1f5"/>
+<rect x="64" y="73" width="33.5" height="12.5" rx="3" fill="#fff" stroke="#e0e5eb" stroke-width=".6"/>
+<text x="80.7" y="81.25" font-size="5.7" font-weight="500" fill="#14181f" text-anchor="middle">Summary</text>
+<text x="113.5" y="81.25" font-size="5.7" font-weight="400" fill="#4a5563" text-anchor="middle">Individual</text>
+<rect x="62.5" y="94" width="436" height="80" rx="4" fill="#fff" stroke="#e0e5eb" stroke-width=".6"/>
+<text x="70.5" y="108.02" font-size="7" font-weight="500" fill="#14181f">What would you like to order?</text>
+<text x="70.5" y="116.03" font-size="4.8" font-weight="400" fill="#6b7683">14 of 14 answered</text>
+<rect x="62.5" y="181" width="436" height="92.5" rx="4" fill="#fff" stroke="#e0e5eb" stroke-width=".6"/>
+<text x="70.5" y="195.02" font-size="7" font-weight="500" fill="#14181f">How do you like the new cover?</text>
+<text x="70.5" y="203.03" font-size="4.8" font-weight="400" fill="#6b7683">14 of 14 answered</text>
+<text x="70.5" y="128.98" font-size="5.5" font-weight="500" fill="#14181f">Coffee sets</text>
+<rect x="163" y="123.8" width="225" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="391" y="128.76" font-size="4.9" font-weight="400" fill="#4a5563">7 · 50%</text>
+<text x="70.5" y="140.98" font-size="5.5" font-weight="500" fill="#14181f">Kitchen</text>
+<rect x="163" y="135.8" width="128" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="294" y="140.76" font-size="4.9" font-weight="400" fill="#4a5563">4 · 29%</text>
+<text x="70.5" y="152.78" font-size="5.5" font-weight="500" fill="#14181f">Office</text>
+<rect x="163" y="147.60000000000002" width="64" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="230" y="152.56" font-size="4.9" font-weight="400" fill="#4a5563">2 · 14%</text>
+<text x="70.5" y="163.98" font-size="5.5" font-weight="500" fill="#14181f">Garden</text>
+<rect x="163" y="158.8" width="31" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="197" y="163.76" font-size="4.9" font-weight="400" fill="#4a5563">1 · 7%</text>
+<text x="70.5" y="216.48" font-size="5.5" font-weight="500" fill="#14181f">1</text>
+<text x="163" y="216.26" font-size="4.9" font-weight="400" fill="#4a5563">0 · 0%</text>
+<text x="70.5" y="228.48" font-size="5.5" font-weight="500" fill="#14181f">2</text>
+<text x="163" y="228.26" font-size="4.9" font-weight="400" fill="#4a5563">0 · 0%</text>
+<text x="70.5" y="240.28" font-size="5.5" font-weight="500" fill="#14181f">3</text>
+<rect x="163" y="235.10000000000002" width="56" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="222" y="240.06" font-size="4.9" font-weight="400" fill="#4a5563">2 · 14%</text>
+<text x="70.5" y="251.98" font-size="5.5" font-weight="500" fill="#14181f">4</text>
+<rect x="163" y="246.8" width="112" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="278" y="251.76" font-size="4.9" font-weight="400" fill="#4a5563">4 · 29%</text>
+<text x="70.5" y="263.98" font-size="5.5" font-weight="500" fill="#14181f">5</text>
+<rect x="163" y="258.8" width="225" height="6.4" rx="1.2" fill="#5f9c37"/>
+<text x="391" y="263.76" font-size="4.9" font-weight="400" fill="#4a5563">8 · 57%</text>
+</svg>

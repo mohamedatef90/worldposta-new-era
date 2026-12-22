@@ -8,7 +8,7 @@ import {
   faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage,
 } from '@fortawesome/free-solid-svg-icons';
 
-interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
+interface NavItem { readonly name: string; readonly description: string; readonly href: string; /** Section id to land on. Kept apart from href because routerLink would encode a `#`. */ readonly fragment?: string; readonly icon: IconDefinition; }
 interface NavGroup { readonly title?: string; readonly items: readonly NavItem[]; }
 interface NavMenu {
   readonly id: string;
@@ -64,6 +64,7 @@ export class MainNavLinksComponent {
       intro: 'Secure business email, files and team chat that work together in one suite.',
       overview: { label: 'Explore Posta Workspace', href: '/posta' },
       groups: [{ title: 'Email & collaboration', items: [
+        { name: 'Posta Workspace', description: 'All your work, one workspace, one sign-in', href: '/posta-workspace', fragment: 'posta-workspace-plans', icon: faLayerGroup },
         { name: 'Posta Mail', description: 'Secure business email on your own domain', href: '/posta', icon: faEnvelopeOpenText },
         { name: 'Posta Drive', description: 'Files, sharing and team collaboration', href: '/drive', icon: faFolderOpen },
         { name: 'Posta Link', description: 'Team chat and video meetings', href: '/link', icon: faComments },

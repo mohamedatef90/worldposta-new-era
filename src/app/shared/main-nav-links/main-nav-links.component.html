@@ -37,7 +37,7 @@
                             <fa-icon class="item-arrow" [icon]="arrow" aria-hidden="true" />
                           </a>
                         } @else {
-                          <a class="mega-item" [routerLink]="item.href" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="follow()">
+                          <a class="mega-item" [routerLink]="item.href" [fragment]="item.fragment" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="follow()">
                             <span class="item-icon" aria-hidden="true"><fa-icon [icon]="item.icon" /></span>
                             <span class="item-text"><strong>{{ item.name }}</strong><small>{{ item.description }}</small></span>
                             <fa-icon class="item-arrow" [icon]="arrow" aria-hidden="true" />
