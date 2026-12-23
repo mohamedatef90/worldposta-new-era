@@ -1,1 +1,5 @@
 <router-outlet />
+<!-- Loads once the browser is idle, so it never delays the page itself. -->
+@defer (on idle) {
+  <app-mcp-announcement />
+}
