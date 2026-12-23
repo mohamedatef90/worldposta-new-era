@@ -132,3 +132,11 @@ p { margin:0; }
   .badge__icon img { width:38px; height:38px; }
 }
 @media (prefers-reduced-motion:reduce) { .note, .note:nth-child(n), .badge, .flight { animation:none; } }
+
+
+/* ---------- Light mode: white lock screen with dark text (dark mode keeps the photo wallpaper) ---------- */
+:host-context([data-theme='light']) .screen{--ink:#14301f;--note-bg:#f4f6f9;--note-line:rgba(20,48,31,.08);--note-ink:#14301f;--note-msg:#5a6b60;background:#fff}
+:host-context([data-theme='light']) .wall{display:none}
+:host-context([data-theme='light']) .time{text-shadow:none}
+:host-context([data-theme='light']) .note{box-shadow:0 0 0 1px var(--note-line),0 6px 14px -10px rgba(20,48,31,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+:host-context([data-theme='light']) .screen::after{background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,transparent 40%)}

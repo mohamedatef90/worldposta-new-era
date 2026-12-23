@@ -290,4 +290,84 @@
 @media(max-width:560px){.trial-signup-layout .trial-perks{grid-template-columns:1fr}}
 
 /* Dark mode: soften the white team cards so they don't glare */
-:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:brightness(.9) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+/* Teams & use cases: dark-theme copies of the four team cards (photos untouched) */
+:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-00-tc{content:url('/worldposta-assets/posta-link-teams-00-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-01-tc{content:url('/worldposta-assets/posta-link-teams-01-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-02-tc{content:url('/worldposta-assets/posta-link-teams-02-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-03-tc{content:url('/worldposta-assets/posta-link-teams-03-tc-dark.avif')}
+
+/* =====================================================================
+   Dark mode: every Posta Link visual on this page (light mode untouched).
+   Shared building blocks first, then each section's own pieces.
+   ===================================================================== */
+/* Link app window (hero, benefits, trial, demo, final laptop) */
+:host-context([data-theme='dark']) ::ng-deep lk-window{--lk-ink:#e8edf3;--lk-mut:#8d99a8;--lk-surface:#161b22;--lk-ground:#0f1318;--lk-border:rgba(255,255,255,.08);--lk-select:rgba(103,154,65,.18);--lk-action:#7cc576;--lk-mine:rgba(103,154,65,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-window .win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(18,109,219,.35)}
+:host-context([data-theme='dark']) ::ng-deep lk-window .find{background:#1f252e}
+:host-context([data-theme='dark']) ::ng-deep lk-window .bd{background:#4f8a2f}
+:host-context([data-theme='dark']) ::ng-deep lk-window img.logo,
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .hubwin img,
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph header img{content:url('/worldposta-assets/link-ui/link-logo-dark.webp')}
+/* chat list */
+:host-context([data-theme='dark']) ::ng-deep lk-chat-list{color:#e8edf3}
+:host-context([data-theme='dark']) ::ng-deep lk-chat-list .row.on{background:rgba(103,154,65,.16)}
+:host-context([data-theme='dark']) ::ng-deep lk-chat-list small,:host-context([data-theme='dark']) ::ng-deep lk-chat-list time{color:#8d99a8}
+:host-context([data-theme='dark']) ::ng-deep lk-chat-list i{background:#4f8a2f}
+:host-context([data-theme='dark']) ::ng-deep lk-trial-visual .list,:host-context([data-theme='dark']) ::ng-deep lk-demo-visual .list{border-inline-end-color:rgba(255,255,255,.08)}
+/* feature chips */
+:host-context([data-theme='dark']) ::ng-deep lk-chip{background:#1a2029 !important;border-color:rgba(255,255,255,.09) !important;color:#e8edf3 !important;box-shadow:0 14px 30px -12px rgba(0,0,0,.7) !important}
+:host-context([data-theme='dark']) ::ng-deep lk-chip small{color:#8d99a8}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=blue]{--t:#5aa2f2;--b:rgba(22,104,207,.2)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=purple]{--t:#a58bf0;--b:rgba(109,63,208,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=green]{--t:#6fd08f;--b:rgba(31,138,73,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=amber]{--t:#f0b54a;--b:rgba(185,120,0,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=sky]{--t:#5cc0f0;--b:rgba(21,124,184,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=pink]{--t:#f07aa8;--b:rgba(196,46,111,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-chip .ic[data-tone=teal]{--t:#4fd1c5;--b:rgba(18,127,127,.24)}
+/* Benefits: hub + six benefit cards */
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual{--b0:rgba(22,104,207,.2);--c0:#5aa2f2;--b1:rgba(31,138,73,.22);--c1:#6fd08f;--b2:rgba(185,120,0,.22);--c2:#f0b54a;--b3:rgba(109,63,208,.22);--c3:#a58bf0;--b4:rgba(196,46,111,.22);--c4:#f07aa8;--b5:rgba(18,127,127,.24);--c5:#4fd1c5}
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .hubwin{background:#161b22;border-color:rgba(255,255,255,.09);box-shadow:0 24px 50px -18px rgba(0,0,0,.8),0 0 60px -10px rgba(103,154,65,.25)}
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .badge{border-color:#161b22}
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .card{background:#1a2029;border-color:rgba(255,255,255,.08);color:#e8edf3;box-shadow:0 16px 34px -16px rgba(0,0,0,.75)}
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual .card.on{border-color:rgba(103,154,65,.4);box-shadow:0 22px 40px -14px rgba(0,0,0,.85),0 0 0 1px rgba(103,154,65,.15)}
+:host-context([data-theme='dark']) ::ng-deep lk-benefits-visual small{color:#8d99a8}
+/* How it works: four step cards */
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .stage{color:#e8edf3}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .card{border-color:rgba(255,255,255,.08);box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s1{background:linear-gradient(160deg,rgba(22,104,207,.16),#161b22 60%)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s2{background:linear-gradient(160deg,rgba(31,138,73,.16),#161b22 60%)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s3{background:linear-gradient(160deg,rgba(109,63,208,.18),#161b22 60%)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .s4{background:linear-gradient(160deg,rgba(217,130,0,.16),#161b22 60%)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(h3,h4,.pm p b,.file b,.note b,.fn b,.tn){color:#e8edf3}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pm p){color:#c4ccd6}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pm time,.file small,.tabs,.fn small,.frow time,.trow time,p,small){color:#8d99a8}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .arw{background:#1a2029;border-color:rgba(255,255,255,.1);color:#7cc576}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .row.on{background:rgba(103,154,65,.16);color:#7cc576}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.pop,.note){background:#1d232c;border-color:rgba(255,255,255,.08);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual .file{border-color:rgba(255,255,255,.09);background:#1b2129}
+:host-context([data-theme='dark']) ::ng-deep lk-workflow-visual :is(.frow,.trow){border-bottom-color:rgba(255,255,255,.06)}
+/* Demo: video steps strip + thumbnails */
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual .steps{background:#1a2029;border-color:rgba(255,255,255,.08);box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li{--c:#5aa2f2;--b:rgba(22,104,207,.2)}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=purple]{--c:#a58bf0;--b:rgba(109,63,208,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=green]{--c:#6fd08f;--b:rgba(31,138,73,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li[data-t=amber]{--c:#f0b54a;--b:rgba(185,120,0,.22)}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li p{color:#8d99a8}
+:host-context([data-theme='dark']) ::ng-deep lk-demo-visual li p b{color:#e8edf3}
+/* Final: laptop + phone */
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .scr{background:#161b22}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .base{background:linear-gradient(#3a424d,#232a33)}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .base span{background:#1a2029}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 54px -24px rgba(0,0,0,.85)}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .ph>*{background:#161b22}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .plus{background:#4f8a2f}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .tabs{border-top-color:rgba(255,255,255,.08);color:#8d99a8}
+:host-context([data-theme='dark']) ::ng-deep lk-final-visual .tabs .on{color:#7cc576}
+/* Teams & use cases: soften the photo cards */
+/* Teams & use cases: dark-theme copies of the four team cards (photos untouched) */
+:host-context([data-theme='dark']) .lk-stage .lk-layer{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-00-tc{content:url('/worldposta-assets/posta-link-teams-00-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-01-tc{content:url('/worldposta-assets/posta-link-teams-01-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-02-tc{content:url('/worldposta-assets/posta-link-teams-02-tc-dark.avif')}
+:host-context([data-theme='dark']) .lk-stage .lk-teams-03-tc{content:url('/worldposta-assets/posta-link-teams-03-tc-dark.avif')}

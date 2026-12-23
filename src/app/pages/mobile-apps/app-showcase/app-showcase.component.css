@@ -179,3 +179,10 @@ a.store-btn:focus-visible { outline:3px solid var(--wp-blue); outline-offset:3px
 /* The other Posta apps on the home screen are shown, not clickable, in each section */
 .app-icon--idle { cursor:default; }
 .app-icon--idle:hover img { transform:none; }
+
+/* Dark mode: the opened app screens switch to dark-theme copies (light mode keeps the original screenshots) */
+:host-context([data-theme='dark']) .open{background:#151b22}
+:host-context([data-theme='dark']) .open img[src*="screen-mail"]{content:url('/worldposta-assets/mobile-apps/screen-mail-dark.avif')}
+:host-context([data-theme='dark']) .open img[src*="screen-drive"]{content:url('/worldposta-assets/mobile-apps/screen-drive-dark.avif')}
+:host-context([data-theme='dark']) .open img[src*="screen-link"]{content:url('/worldposta-assets/mobile-apps/screen-link-dark.avif')}
+:host-context([data-theme='dark']) .open--on ~ .home-bar::after{background:rgba(255,255,255,.55)}

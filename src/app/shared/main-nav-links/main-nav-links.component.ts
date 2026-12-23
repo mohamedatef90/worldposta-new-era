@@ -64,6 +64,7 @@ export class MainNavLinksComponent {
       intro: 'Secure business email, files and team chat that work together in one suite.',
       overview: { label: 'Explore Posta Workspace', href: '/posta' },
       groups: [{ title: 'Email & collaboration', items: [
+        { name: 'Posta Workspace', description: 'All your work, one workspace, one sign-in', href: '/posta-workspace', icon: faLayerGroup },
         { name: 'Posta Mail', description: 'Secure business email on your own domain', href: '/posta', icon: faEnvelopeOpenText },
         { name: 'Posta Drive', description: 'Files, sharing and team collaboration', href: '/drive', icon: faFolderOpen },
         { name: 'Posta Link', description: 'Team chat and video meetings', href: '/link', icon: faComments },

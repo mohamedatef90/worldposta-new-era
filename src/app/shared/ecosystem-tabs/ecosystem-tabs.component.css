@@ -1246,3 +1246,11 @@
 @media (prefers-reduced-motion:reduce){.home-categories__hint::after{animation:none;opacity:.8;transform:none}}
 .home-categories button:focus-visible{outline:2px solid var(--color-brand-green);outline-offset:2px}
 
+
+/* Dark mode: the screen window frame and browser bar go dark (no white frame around the dark console) */
+:host-context([data-theme='dark']) .eco-shot__window{background:#0f1318;border-color:#273241;box-shadow:0 28px 56px -28px rgba(0,0,0,.7)}
+:host-context([data-theme='dark']) .eco-shot__bar{background:#161c24;border-bottom-color:#273241}
+:host-context([data-theme='dark']) .eco-shot__bar i{background:#334052}
+:host-context([data-theme='dark']) .eco-shot__bar span{color:#9aa7b8}
+:host-context([data-theme='dark']) .eco-shot__window--scene{background:#0f1318;border-color:#273241}
+:host-context([data-theme='dark']) .eco-live{background:rgba(103,154,65,.18);color:#a6d27f}

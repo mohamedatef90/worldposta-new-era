@@ -88,3 +88,23 @@
   .people__new { animation:none; }
   .orb, .store-btn, .drive-mobile__all, .sheet__link { transition:none; }
 }
+
+/* ---------- Dark mode: the Drive app switches to its dark appearance (light mode untouched) ---------- */
+:host-context([data-theme='dark']) .phone{background:#050608;box-shadow:0 0 0 1.5px #2a323d,0 34px 80px -22px rgba(0,0,0,.85),0 0 70px -10px rgba(103,154,65,.22)}
+:host-context([data-theme='dark']) .screen{background:#0b0d10;color:#eef1f4}
+:host-context([data-theme='dark']) .status i::before{background:#eef1f4}
+:host-context([data-theme='dark']) .bar{color:#9aa4b1}
+:host-context([data-theme='dark']) .crumb{color:#7cc576}
+:host-context([data-theme='dark']) .crumb b{color:#eef1f4}
+:host-context([data-theme='dark']) .sheet{background:#171b21;box-shadow:0 -6px 24px rgba(0,0,0,.6)}
+:host-context([data-theme='dark']) .sheet::before{background:#3a424d}
+:host-context([data-theme='dark']) .sheet__title{color:#eef1f4}
+:host-context([data-theme='dark']) .sheet__title fa-icon,:host-context([data-theme='dark']) .sheet__label,:host-context([data-theme='dark']) .role{color:#7cc576}
+:host-context([data-theme='dark']) .sheet__field{background:#1f242c;border-color:#2c333d;color:#8b95a2}
+:host-context([data-theme='dark']) .people li{border-bottom-color:#232930}
+:host-context([data-theme='dark']) .role--owner{color:#8b95a2}
+:host-context([data-theme='dark']) .people__new{animation:join .6s cubic-bezier(.2,.9,.3,1) both,glow-dark 2s ease-out .2s both}
+@keyframes glow-dark{from{background:rgba(103,154,65,.22)}to{background:transparent}}
+:host-context([data-theme='dark']) .sheet__link{border-color:rgba(124,197,118,.35);color:#7cc576}
+:host-context([data-theme='dark']) .sheet__link--done{border-color:#4f8a2f;background:#4f8a2f;color:#fff}
+@media (prefers-reduced-motion:reduce){:host-context([data-theme='dark']) .people__new{animation:none}}

@@ -19,6 +19,7 @@ export const routes: Routes = [
   { path: 'posta-form', loadComponent: () => import('./pages/posta-form/posta-form.component').then(m => m.PostaForm), title: 'Posta Form: Free Online Forms, Surveys & Quizzes | WorldPosta' },
   { path: 'posta-note', loadComponent: () => import('./pages/posta-note/posta-note.component').then(m => m.PostaNote), title: 'Posta Note: Notes, Checklists & Notebooks for Your Team | WorldPosta' },
   { path: 'posta-studio', loadComponent: () => import('./pages/posta-studio/posta-studio.component').then(m => m.PostaStudio), title: 'Posta Studio: Online Photo Editor for Posta Drive | WorldPosta' },
+  { path: 'posta-workspace', loadComponent: () => import('./pages/posta-workspace/posta-workspace.component').then(m => m.PostaWorkspace), title: 'Posta Workspace: Email, Files, Chat & Meetings in One Place | WorldPosta' },
   { path: 'wpsys', loadComponent: () => import('./pages/wpsys/wpsys.component').then(m => m.Wpsys), title: 'WPSYS — Managed IT Solutions | WorldPosta' },
   { path: 'link', loadComponent: () => import('./pages/link/link.component').then(m => m.PostaLink), title: 'Posta Link — Team Collaboration | WorldPosta' },
   { path: 'sap', loadComponent: () => import('./pages/sap/sap.component').then(m => m.Sap), title: 'SAP Cloud Operations | WorldPosta' },

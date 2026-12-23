@@ -461,3 +461,7 @@ main .portal-contact-art img{
 /* Dark mode: White-label preview shows the admin console in dark theme; the brand tint and logo stay live */
 :host-context([data-theme='dark']) .portal-brand-screen img{filter:invert(.9) hue-rotate(180deg) saturate(1.1)}
 :host-context([data-theme='dark']) .portal-brand-logo{background:#1a1a1a;color:#e5e7eb;border-right-color:#333}
+
+/* Dark mode hero: dark-theme copies of the admin console and the phone inbox (light mode keeps the originals) */
+:host-context([data-theme='dark']) .hero-shell img{content:url('/worldposta-assets/posta/email-exchange-mailboxes-dark.avif');filter:none}
+:host-context([data-theme='dark']) .hero-phone img{content:url('/worldposta-assets/posta/mobile-app-dark.avif');filter:none}

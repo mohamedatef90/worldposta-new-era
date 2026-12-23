@@ -233,5 +233,35 @@
 @media(max-width:760px){.hero .actions a{width:100%}:is(.critical-support,.partner-support,.applications-support,.migration-security-support,.technology-support,.outcomes-support,.process-support) a{width:100%}}
 
 /* Dark mode: the white 3D illustrations are re-rendered as night scenes (same image, colors kept) instead of white boxes */
-:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:invert(1) hue-rotate(180deg) brightness(1.15) contrast(.95);mix-blend-mode:normal}
+:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:none;mix-blend-mode:normal}
 :host-context([data-theme='dark']) :is(.ms-art,.fa2-art) img{border-radius:inherit}
+
+/* Dark mode polish across the page (light mode untouched):
+   real dark shadows + a soft accent glow behind each night-render illustration, framed edges */
+:host-context([data-theme='dark']) :is(.mc-art,.me-art,.mp-art,.ea-art,.ms-art,.fa2-art) img,
+:host-context([data-theme='dark']) .mt2-art{border:1px solid rgba(255,255,255,.07);box-shadow:0 34px 70px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(18,109,219,.35)}
+:host-context([data-theme='dark']) :is(.ms-art,.ea-art) img{box-shadow:0 34px 70px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(103,154,65,.35)}
+:host-context([data-theme='dark']) .fa2-art{box-shadow:0 26px 56px -26px rgba(0,0,0,.85)}
+:host-context([data-theme='dark']) .fa2-art img{border:0;box-shadow:none}
+/* "A Trusted Partner": daylight office photo toned to evening, glass panel goes dark */
+:host-context([data-theme='dark']) .wp2-art{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 34px 70px -30px rgba(0,0,0,.85)}
+:host-context([data-theme='dark']) .wp2-art img{filter:brightness(.72) saturate(.9) contrast(1.05)}
+:host-context([data-theme='dark']) .wp2-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(18,109,219,.18),transparent 45%),linear-gradient(0deg,rgba(11,16,22,.55),transparent 55%)}
+:host-context([data-theme='dark']) .wp2-glass{z-index:1;background:rgba(18,23,30,.78);border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -16px rgba(0,0,0,.7)}
+:host-context([data-theme='dark']) .wp2-glass li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+/* feature cards: subtle top highlight */
+:host-context([data-theme='dark']) .wp2-cards li{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -20px rgba(0,0,0,.8)}
+
+/* Dark mode: purpose-made night renders of every 3D illustration (high resolution), light mode keeps the originals */
+:host-context([data-theme='dark']) img[src*="migration-hero-cloud-campus.avif"]{content:url('/worldposta-assets/migration-hero-cloud-campus-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-challenge-3d.avif"]{content:url('/worldposta-assets/migration-challenge-3d-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-environments-3d.avif"]{content:url('/worldposta-assets/migration-environments-3d-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-process-pipeline.avif"]{content:url('/worldposta-assets/migration-process-pipeline-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-applications-3d.avif"]{content:url('/worldposta-assets/migration-applications-3d-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-security-3d.avif"]{content:url('/worldposta-assets/migration-security-3d-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-technology-stack.avif"]{content:url('/worldposta-assets/migration-technology-stack-dark.avif')}
+:host-context([data-theme='dark']) img[src*="migration-final-plan-wide.avif"]{content:url('/worldposta-assets/migration-final-plan-wide-dark.avif')}
+/* Dark mode: soften the neon of the night renders so they are easy on the eyes */
+:host-context([data-theme='dark']) :is(.migration-art,.ms-art,.fa2-art,.mc-art,.me-art,.mp-art,.ea-art,.mt2-art) img{filter:saturate(.62) brightness(.86) contrast(.96)}
+:host-context([data-theme='dark']) :is(.mc-art,.me-art,.mp-art,.ea-art,.ms-art,.fa2-art) img,
+:host-context([data-theme='dark']) .mt2-art{box-shadow:0 34px 70px -30px rgba(0,0,0,.85)}

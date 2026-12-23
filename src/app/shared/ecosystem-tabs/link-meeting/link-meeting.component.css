@@ -40,3 +40,16 @@
 @keyframes lmM3{0%,47%{opacity:0;translate:0 8px}53%,97%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
 @keyframes lmRing{0%{opacity:1}25%,100%{opacity:0}}
 @keyframes lmDots{50%{filter:opacity(.45)}}
+
+/* Dark mode: dark-theme copies of the Posta Link window (chat, sidebar, messages); photos and live video tiles unchanged.
+   Light mode keeps the original images. */
+:host-context([data-theme='dark']) .lm{background:#151b23}
+:host-context([data-theme='dark']) .lm-base{content:url('/worldposta-assets/posta-link-hero-03-lw-dark.avif?v=4')}
+:host-context([data-theme='dark']) .lm-msg1{content:url('/worldposta-assets/posta-link-hero-10-msg1-dark.avif')}
+:host-context([data-theme='dark']) .lm-msg2{content:url('/worldposta-assets/posta-link-hero-11-msg2-dark.avif')}
+:host-context([data-theme='dark']) .lm-msg3{content:url('/worldposta-assets/posta-link-hero-12-msg3-dark.avif')}
+:host-context([data-theme='dark']) .lm-typing-0{content:url('/worldposta-assets/posta-link-hero-typing-0-dark.avif')}
+:host-context([data-theme='dark']) .lm-typing-1{content:url('/worldposta-assets/posta-link-hero-typing-1-dark.avif')}
+:host-context([data-theme='dark']) .lm-typing-2{content:url('/worldposta-assets/posta-link-hero-typing-2-dark.avif')}
+:host-context([data-theme='dark']) .lm-typing-3{content:url('/worldposta-assets/posta-link-hero-typing-3-dark.avif')}
+
