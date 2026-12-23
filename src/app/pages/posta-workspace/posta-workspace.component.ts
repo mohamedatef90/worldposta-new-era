@@ -4,9 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faArrowRight, faArrowTrendUp, faBolt, faCheck, 
-  faGift, faHeadset,
-  faKey, faLayerGroup, faLink, faLock, faMagnifyingGlass, faMobileScreen, faPause, faPlay, faShieldHalved,
+  faArrowRight, faBolt, faCheck, faGift, faKey, faLayerGroup, faLink, faMagnifyingGlass, faMobileScreen, faPause,
+  faPlay, faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
@@ -24,18 +23,13 @@ interface Benefit { readonly icon: IconDefinition; readonly tone: string; readon
 interface AppCard { readonly name: string; readonly text: string; readonly logo?: string; readonly icon?: IconDefinition; readonly href: string; /** The app's screen; apps with one join the showcase, the others get a small card. */ readonly thumb?: string; readonly thumbWidth?: number; readonly thumbHeight?: number; readonly free?: boolean; }
 interface Step { readonly title: string; readonly text: string; readonly thumb: string; readonly thumbAlt: string; }
 interface MigrationItem { readonly num: string; readonly title: string; readonly text: string; }
-interface Plan {
-  readonly name: string; readonly recommended?: boolean;
-  readonly forWhom: string; readonly priceAnnual: number; readonly priceMonthly: number; readonly billedAnnually: string;
-  readonly apps: readonly string[]; readonly features: readonly string[];
-}
-interface Trust { readonly icon: IconDefinition; readonly tone: string; readonly title: string; readonly text: string; }
 interface FaqItem { readonly q: string; readonly a: string; }
 
 /**
  * Posta Workspace overview page: the whole suite (email, files, chat,
  * meetings, forms and notes) under one sign-in. Posta Mail's own story stays
- * on `/posta`; this page is the ecosystem, apps, migration and plans summary.
+ * on `/posta`; this page is the ecosystem, apps and migration summary; plans live on
+ * `/pricing/posta-workspace`.
  */
 @Component({
   selector: 'app-posta-workspace',
@@ -185,10 +179,6 @@ export class PostaWorkspace {
     shield: faShieldHalved,
   };
 
-  /** Billing period for the plan cards; annual is the default, matching the plan cards elsewhere on the site. */
-  protected readonly billing = signal<'monthly' | 'annual'>('annual');
-  protected setBilling(period: 'monthly' | 'annual'): void { this.billing.set(period); }
-
   protected readonly heroApps: readonly AppLogo[] = [
     { name: 'Posta Mail', logo: `${ASSET}/posta-mail.webp`, href: '/posta' },
     { name: 'Posta Calendar', logo: `${ASSET}/posta-calendar.webp`, href: '/posta' },
@@ -305,48 +295,6 @@ export class PostaWorkspace {
     { strong: 'Completely', span: 'Free' },
     { strong: 'Easy-to-use', span: 'Migration tool' },
     { strong: 'Dedicated', span: 'Support' },
-  ];
-
-  protected readonly plans: readonly Plan[] = [
-    {
-      name: 'Posta Light',
-      forWhom: 'Email, files and chat for small teams',
-      priceAnnual: 1.52, priceMonthly: 1.90, billedAnnually: 'Billed annually ($18.24 per user)',
-      apps: ['Posta Mail', 'Posta Drive', 'Posta Link'],
-      features: ['10 GB mailbox', '2 GB file storage', 'Team chat and document sharing', 'Web access'],
-    },
-    {
-      name: 'Posta Business', recommended: true,
-      forWhom: 'The full workspace for growing teams',
-      priceAnnual: 3.52, priceMonthly: 4.40, billedAnnually: 'Billed annually ($42.24 per user)',
-      apps: ['Posta Mail', 'Posta Drive', 'Posta Link', 'Posta Calendar', 'Posta Office', 'Posta Note', 'Posta Form'],
-      features: ['100 GB mailbox', '100 GB file storage', 'Web, mobile and Outlook', 'Chat and video conferences'],
-    },
-    {
-      name: 'Posta Pro',
-      forWhom: 'More room and bigger meetings',
-      priceAnnual: 5.04, priceMonthly: 6.30, billedAnnually: 'Billed annually ($60.48 per user)',
-      apps: ['Posta Mail', 'Posta Drive', 'Posta Link', 'Posta Calendar', 'Posta Office', 'Posta Note', 'Posta Form'],
-      features: ['200 GB mailbox', '1 TB file storage', '1000-attendee video conferences', '10 hosted domains'],
-    },
-    {
-      name: 'Posta Enterprise',
-      forWhom: 'Maximum storage and archiving',
-      priceAnnual: 10.00, priceMonthly: 12.50, billedAnnually: 'Billed annually ($120.00 per user)',
-      apps: ['Posta Mail', 'Posta Drive', 'Posta Link', 'Posta Calendar', 'Posta Office', 'Posta Note', 'Posta Form'],
-      features: ['1 TB mailbox', '5 TB file storage', 'Archiving', 'Unlimited domains'],
-    },
-  ];
-
-  protected planAppLogo(name: string): string {
-    return this.heroApps.find((a) => a.name === name)?.logo ?? '';
-  }
-
-  protected readonly trust: readonly Trust[] = [
-    { icon: faArrowTrendUp, tone: 'green', title: '99.99% uptime SLA', text: 'on Posta Mail' },
-    { icon: faLock, tone: 'blue', title: 'Encrypted everywhere', text: 'in transit and at rest' },
-    { icon: faShieldHalved, tone: 'purple', title: 'Built-in protection', text: 'anti-spam and anti-malware' },
-    { icon: faHeadset, tone: 'amber', title: '24/7 expert support', text: 'from the WorldPosta team' },
   ];
 
   protected readonly faqLeft: readonly FaqItem[] = [
