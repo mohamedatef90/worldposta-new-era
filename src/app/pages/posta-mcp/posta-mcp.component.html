@@ -1,0 +1,182 @@
+<app-site-header />
+<main id="main-content">
+  <section class="hero" aria-labelledby="posta-mcp-title">
+    <span class="hero-cloud one" aria-hidden="true"></span>
+    <span class="hero-cloud two" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hub word">
+          <p class="eyebrow hub-src">Posta MCP</p>
+          <svg class="fork" width="75" height="66" viewBox="0 0 100 88" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mcp-fork" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="92" y2="0">
+                <stop class="fork-from" />
+                <stop offset=".5" stop-color="#1C8078" />
+                <stop offset="1" stop-color="#679A41" />
+              </linearGradient>
+            </defs>
+            <path d="M0 44C44 44 44 20 92 20" fill="none" stroke="url(#mcp-fork)" stroke-width="2.5" />
+            <path d="M0 44C44 44 44 68 92 68" fill="none" stroke="url(#mcp-fork)" stroke-width="2.5" />
+            <circle cx="92" cy="20" r="4.5" fill="#679A41" stroke="#fff" stroke-width="2.5" />
+            <circle cx="92" cy="68" r="4.5" fill="#679A41" stroke="#fff" stroke-width="2.5" />
+            <g class="bead" style="offset-path: path('M0 44C44 44 44 20 92 20')">
+              <circle r="8" fill="#0A70FF" opacity=".2" />
+              <circle r="4.2" fill="#fff" stroke="#0A70FF" stroke-width="2.4" />
+            </g>
+            <g class="bead b2" style="offset-path: path('M0 44C44 44 44 68 92 68')">
+              <circle r="8" fill="#0A70FF" opacity=".2" />
+              <circle r="4.2" fill="#fff" stroke="#0A70FF" stroke-width="2.4" />
+            </g>
+          </svg>
+          <ul class="hub-apps" aria-label="Works with">
+            <li><img [ngSrc]="assets + '/claude.svg'" width="16" height="16" alt="" />Claude</li>
+            <li><img class="mono-mark" [ngSrc]="assets + '/chatgpt.svg'" width="16" height="16" alt="" />ChatGPT</li>
+          </ul>
+        </div>
+        <h1 id="posta-mcp-title">
+          <span class="word">Connecting</span>&ngsp;<span class="word w2">Business</span>&ngsp;<span class="word w3 accent">to AI.</span>
+        </h1>
+        <p class="lede word w4">
+          Connect Posta Business Email, Posta Calendar, Posta Drive and CloudEdge to compatible AI applications. Access
+          supported business and IT resources through natural-language requests, with configurable access permissions.
+        </p>
+        <div class="cta-row word w5">
+          <a class="btn btn-primary" routerLink="." fragment="features">
+            Connect an AI app <svg class="btn-ico" aria-hidden="true"><use [attr.href]="icon('arrow')" /></svg>
+          </a>
+        </div>
+        <div class="trust word w6">
+          <span><svg class="ico" aria-hidden="true"><use [attr.href]="icon('lock')" /></svg>OAuth sign-in</span>
+          <span><svg class="ico" aria-hidden="true"><use [attr.href]="icon('shield')" /></svg>Admin-controlled access</span>
+          <span><svg class="ico" aria-hidden="true"><use [attr.href]="icon('check')" /></svg>Works with any MCP client</span>
+        </div>
+      </div>
+      <app-mcp-chat-demo />
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="mcp-features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What Your AI Can Do</p>
+        <h2 id="mcp-features-title">AI for everyday work and IT operations.</h2>
+      </div>
+      <div class="feature-cards">
+        @for (product of products; track product.id) {
+          <app-mcp-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="grey" aria-labelledby="mcp-how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How It Works</p>
+        <h2 id="mcp-how-title">Your AI assistant, connected to your business tools.</h2>
+        <p>
+          Model Context Protocol (MCP) is an open standard that connects compatible AI applications to tools and
+          information. WorldPosta provides separate MCP connections for Posta and CloudEdge, so you can authorize the
+          service you need and work with supported resources from your AI application.
+        </p>
+      </div>
+      <div class="how-grid">
+        <app-mcp-ad-video (playing)="adPlaying.set($event)" />
+        <div class="flow">
+          <div class="node">
+            <div class="tile"><svg class="ico" aria-hidden="true"><use [attr.href]="icon('user')" /></svg></div>
+            <b>Your AI assistant</b>
+            <div class="logos">
+              <span><i aria-hidden="true"><img [ngSrc]="assets + '/claude.svg'" width="14" height="14" alt="" /></i>Claude</span>
+            </div>
+            <p>Claude and Claude Code.</p>
+          </div>
+          <div class="link" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="node core">
+            <div class="tile"><svg class="ico" aria-hidden="true"><use [attr.href]="icon('shield')" /></svg></div>
+            <b>WorldPosta MCP</b>
+            <p>
+              Separate connections for Posta and CloudEdge, authorized through WorldPosta sign-in with the permissions you
+              configure.
+            </p>
+          </div>
+          <div class="link back" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="node">
+            <div class="tile"><svg class="ico" aria-hidden="true"><use [attr.href]="icon('cloud')" /></svg></div>
+            <b>Posta &amp; CloudEdge</b>
+            <div class="logos">
+              @for (product of products; track product.id) {
+                <span><i aria-hidden="true"><img [ngSrc]="assets + '/' + product.id + '.webp'" width="14" height="14" alt="" /></i>{{ product.name }}</span>
+              }
+            </div>
+            <p>Business email, email administration and supported cloud resources.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" aria-labelledby="mcp-setup-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Set Up in 4 Simple Steps</p>
+        <h2 id="mcp-setup-title">Get connected in minutes.</h2>
+        <p>Connecting your AI application to WorldPosta is quick and simple. Get started in just four easy steps.</p>
+      </div>
+      <app-mcp-setup-journey />
+      <div class="setup-cta">
+        <a class="btn btn-primary" routerLink="." fragment="features">
+          Connect an AI app <svg class="btn-ico" aria-hidden="true"><use [attr.href]="icon('arrow')" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="grey" aria-labelledby="mcp-security-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Built on Trust</p>
+        <h2 id="mcp-security-title">AI flexibility. IT control.</h2>
+        <p>Connect AI applications with clear access permissions and visibility into your organization's connections.</p>
+      </div>
+      <div class="cards">
+        @for (card of security; track card.title) {
+          <div class="card">
+            <div class="tile"><svg class="ico" aria-hidden="true"><use [attr.href]="icon(card.icon)" /></svg></div>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="mcp-faq-title">
+    <div class="wrap">
+      <div class="faq">
+        <h2 id="mcp-faq-title">Frequently Asked Questions</h2>
+        @for (item of faq; track item.question) {
+          <details [open]="$first">
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="mcp-final-title">
+    <div class="wrap">
+      <div>
+        <h2 id="mcp-final-title">Connect your WorldPosta services to AI.</h2>
+        <p>Choose your preferred compatible AI application and authorize the service you need.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" routerLink="." fragment="features">Connect an AI app</a>
+        <a class="cta-outline" routerLink="/contact">Talk to an expert</a>
+      </div>
+    </div>
+  </section>
+</main>
+<app-mcp-announcement [class.is-suppressed]="adPlaying()" />
+<app-site-footer />

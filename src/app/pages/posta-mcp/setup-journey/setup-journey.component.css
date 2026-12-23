@@ -1,0 +1,41 @@
+:host{display:block}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.5)}}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.jstep{position:relative}
+.jdot{position:relative;z-index:1;width:48px;height:48px;border-radius:999px;background:var(--surface);border:2px solid var(--border);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;font-size:17px;transition:background .4s,border-color .4s,color .4s,box-shadow .4s;transition-delay:calc(var(--i)*.45s + .2s)}
+.jstep:not(:last-child)::before,.jstep:not(:last-child)::after{content:"";position:absolute;top:23px;left:48px;width:calc(100% - 24px);height:2px;background:var(--hair)}
+.jstep:not(:last-child)::after{background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .45s linear;transition-delay:calc(var(--i)*.45s + .4s)}
+.journey.in .jstep::after{transform:scaleX(1)}
+.journey.in .jdot{background:var(--band);border-color:var(--band);color:#fff}
+.journey.in .jstep:last-child .jdot{background:var(--fill);border-color:var(--fill);box-shadow:0 0 0 6px var(--green-surface)}
+.jcard{margin-top:20px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;height:calc(100% - 68px)}
+.jlabel{font-family:var(--font-monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-text)}
+.jcard h3{font-size:19px;line-height:1.25}
+.jcard p{margin:0;font-size:15px;color:var(--slate);line-height:1.55}
+.jcard{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,0,0,1),transform .6s cubic-bezier(.2,0,0,1),border-color .35s,box-shadow .35s;transition-delay:calc(var(--i)*.45s + .25s),calc(var(--i)*.45s + .25s),0s,0s}
+.journey.in .jcard{opacity:1;transform:none}
+.jcard .tile{transition:background .35s,border-color .35s}
+.jcard .tile .ico{transition:stroke .35s,transform .35s}
+.jstep.active .jcard{border-color:var(--green-line);box-shadow:0 14px 32px -14px rgba(79,122,46,.35);transform:translateY(-6px)}
+.jstep.active .jcard .tile{background:var(--fill);border-color:var(--fill)}
+.jstep.active .jcard .tile .ico{stroke:#fff;animation:jbob .7s ease-out}
+@keyframes jbob{0%{transform:scale(.7) rotate(-8deg)}60%{transform:scale(1.12)}100%{transform:none}}
+.jstep.active .jdot{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff}
+.jstep.active .jdot::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--mint);animation:ping 1.6s ease-out infinite}
+.jstep .bead{position:absolute;z-index:1;top:19px;left:48px;width:10px;height:10px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(103,154,65,.18);opacity:0;pointer-events:none}
+.jstep.travel .bead{animation:jtravel .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes jtravel{0%{opacity:0;left:48px}15%{opacity:1}85%{opacity:1}100%{opacity:0;left:calc(100% + 14px)}}
+@media (max-width:900px){
+  .jstep .bead{top:48px;left:19px}
+  .jstep.travel .bead{animation-name:jtravelV}
+  @keyframes jtravelV{0%{opacity:0;top:48px}15%{opacity:1}85%{opacity:1}100%{opacity:0;top:calc(100% + 10px)}}
+}
+@media (max-width:900px){
+  .journey{grid-template-columns:1fr;gap:20px}
+  .jstep{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px}
+  .jcard{margin-top:0;height:auto}
+  .jstep:not(:last-child)::before,.jstep:not(:last-child)::after{top:48px;left:23px;width:2px;height:calc(100% - 28px)}
+  .jstep:not(:last-child)::after{transform:scaleY(0);transform-origin:top}
+  .journey.in .jstep::after{transform:scaleY(1)}
+}
+h3{margin:0;color:var(--navy);font-family:var(--font-heading);letter-spacing:-.02em}

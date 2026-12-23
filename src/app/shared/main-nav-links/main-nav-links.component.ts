@@ -5,7 +5,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faMobileScreen, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
-  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage,
+  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage, faPlug,
 } from '@fortawesome/free-solid-svg-icons';
 
 interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
@@ -74,6 +74,7 @@ export class MainNavLinksComponent {
     },
     { id: 'posta-gate', label: 'Posta Gate', icon: faShieldHalved, tagline: 'Email Gateway & Security', href: '/posta-gate-security' },
     { id: 'mobile-apps', label: 'Mobile Apps', icon: faMobileScreen, tagline: 'WorldPosta on your phone', href: '/mobile-apps' },
+    { id: 'posta-mcp', label: 'Posta MCP', icon: faPlug, tagline: 'Connect your AI apps', href: '/posta-mcp' },
     {
       id: 'service-provider', label: 'Service Provider', icon: faHandshake, tagline: 'Managed Services & Support',
       intro: 'Managed IT, security and migration from WPSYS, plus the platform service providers run their email business on.',
