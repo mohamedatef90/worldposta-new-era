@@ -27,16 +27,18 @@
         </nav>
       </div>
 
-      <div class="hero-visual">
-        @for (tag of heroTags; track tag.title; let i = $index) {
-          <div class="hero-tag" [class]="'hero-tag--' + (i + 1)">
-            <img [ngSrc]="tag.logo" width="96" height="96" alt="" />{{ tag.title }}<small>{{ tag.text }}</small>
+      <div class="hero-visual" [class.is-live]="heroLive()" [class.is-paused]="heroPaused()" [attr.data-stage]="heroStage()">
+        @for (win of heroWindows; track win.name; let i = $index) {
+          <div class="hero-win" [class]="'hero-win--' + win.id" [style.--i]="i">
+            <img [ngSrc]="win.src" [width]="win.width" [height]="win.height" [priority]="i === 0" [alt]="win.name + ' screen'" />
           </div>
         }
-        <div class="hero-shot">
-          <div class="hero-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>Posta Mail</span></div>
-          <img ngSrc="/worldposta-assets/workspace/app-mail.webp" width="1400" height="836" priority alt="Posta Mail in the browser: the inbox with a customer email open" />
-        </div>
+        <p class="hero-key"><fa-icon [icon]="icons.shield" aria-hidden="true" />One sign-in for every app</p>
+        @if (heroLive()) {
+          <button type="button" class="hero-pause" (click)="toggleHero()" [attr.aria-label]="heroPaused() ? 'Play the animation' : 'Pause the animation'">
+            <fa-icon [icon]="heroPaused() ? icons.play : icons.pause" aria-hidden="true" />
+          </button>
+        }
       </div>
     </div>
   </section>
@@ -52,32 +54,42 @@
         <p class="eco__lead">Every Posta app shares one account, one sign-in and one place for your files, so work moves from one app to the next without copying, downloading or re-uploading.</p>
       </div>
 
-      <div class="hub" appReveal>
-        <div class="hub-col hub-col--l">
-          @for (node of hubLeft; track node.name) {
-            <a class="hub-node panel" [routerLink]="node.href">
-              <img [ngSrc]="node.logo" width="96" height="96" alt="" />
-              <div><h3>{{ node.name }}</h3><p>{{ node.text }}</p></div>
-            </a>
+      <div class="hub" appReveal [class.is-running]="hubRunning()" (mouseenter)="hubHeld.set(true)" (mouseleave)="hubHeld.set(false)" (focusin)="hubHeld.set(true)" (focusout)="hubHeld.set(false)">
+        <div class="hub__col hub__col--left">
+          @for (i of hubLeft; track i) {
+            <button type="button" class="hub__node" [class.is-on]="hubIndex() === i" [attr.aria-pressed]="hubIndex() === i" (click)="showHub(i, core)">
+              <img [ngSrc]="hubItems[i].app.logo!" width="96" height="96" alt="" />
+              <span><strong>{{ hubItems[i].name }}</strong>{{ hubItems[i].text }}</span>
+              <i class="hub__wire" aria-hidden="true"></i>
+            </button>
           }
         </div>
-        <div class="hub-core panel">
-          <img class="hub-core__logo hub-core__logo--light" src="/worldposta-assets/WP-Logo.avif" alt="WorldPosta" />
-          <img class="hub-core__logo hub-core__logo--dark" src="/worldposta-assets/WP-Logo-Light.avif" alt="WorldPosta" />
+        <div class="hub__core" #core>
+          <img class="hub__logo hub__logo--light" src="/worldposta-assets/WP-Logo.avif" alt="WorldPosta" />
+          <img class="hub__logo hub__logo--dark" src="/worldposta-assets/WP-Logo-Light.avif" alt="WorldPosta" />
           <h3>Posta Workspace</h3>
           <p>One account · One sign-in · One console</p>
-          <div class="hub-core__grid" aria-hidden="true">
-            @for (app of hubCore; track app.name) {
-              <img [ngSrc]="app.logo" width="96" height="96" alt="" />
+          <div class="hub__screens">
+            @for (item of hubItems; track item.name; let i = $index) {
+              <a [class.is-on]="hubIndex() === i" [routerLink]="item.app.href" [attr.aria-label]="'Explore ' + item.name"><img [src]="item.app.thumb" [attr.width]="item.app.thumbWidth" [attr.height]="item.app.thumbHeight" alt="" loading="lazy" /></a>
             }
           </div>
+          <div class="hub__apps" aria-hidden="true">
+            @for (app of heroApps; track app.name) { <img [ngSrc]="app.logo" width="96" height="96" alt="" /> }
+          </div>
+          @if (heroLive()) {
+            <button type="button" class="hub__pause" (click)="hubPaused.set(!hubPaused())" [attr.aria-label]="hubPaused() ? 'Play the app tour' : 'Pause the app tour'">
+              <fa-icon [icon]="hubPaused() ? icons.play : icons.pause" aria-hidden="true" />
+            </button>
+          }
         </div>
-        <div class="hub-col hub-col--r">
-          @for (node of hubRight; track node.name) {
-            <a class="hub-node panel" [routerLink]="node.href">
-              <img [ngSrc]="node.logo" width="96" height="96" alt="" />
-              <div><h3>{{ node.name }}</h3><p>{{ node.text }}</p></div>
-            </a>
+        <div class="hub__col hub__col--right">
+          @for (i of hubRight; track i) {
+            <button type="button" class="hub__node" [class.is-on]="hubIndex() === i" [attr.aria-pressed]="hubIndex() === i" (click)="showHub(i, core)">
+              <img [ngSrc]="hubItems[i].app.logo!" width="96" height="96" alt="" />
+              <span><strong>{{ hubItems[i].name }}</strong>{{ hubItems[i].text }}</span>
+              <i class="hub__wire" aria-hidden="true"></i>
+            </button>
           }
         </div>
       </div>
@@ -92,7 +104,7 @@
 
   <!-- ================= APPS ================= -->
   <section class="section apps" id="apps" aria-labelledby="apps-heading">
-    <div class="ds-container apps-grid">
+    <div class="ds-container">
       <div class="apps-intro" appReveal>
         <p class="apps-kicker">Workspace apps</p>
         <h2 class="apps-title" id="apps-heading">Everything You Need to <span class="text-green">Communicate, Create and Collaborate.</span></h2>
@@ -100,20 +112,50 @@
         <a class="hero-btn hero-btn--primary" href="https://admin.worldposta.com/auth/register">Start Free Trial <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
       </div>
 
+      <div class="showcase" (mouseenter)="holdArc(true)" (mouseleave)="holdArc(false)" (focusin)="holdArc(true)" (focusout)="holdArc(false)">
+        <!-- The windows are a mouse shortcut; the logo buttons below do the same for keyboards and screen readers. -->
+        <div class="arc" aria-hidden="true">
+          @for (app of arcApps; track app.name; let i = $index) {
+            <div class="arc__win" [class.is-front]="arcOffset(i) === 0" [class.is-back]="arcDepth(i) > 2" [style.--o]="arcOffset(i)" [style.--d]="arcDepth(i)" (click)="openArc(i)">
+              <img [src]="app.thumb" [attr.width]="app.thumbWidth" [attr.height]="app.thumbHeight" alt="" loading="lazy" />
+            </div>
+          }
+        </div>
+
+        <div class="arc-dock" role="group" aria-label="Choose an app">
+          @for (app of arcApps; track app.name; let i = $index) {
+            <button type="button" [class.is-on]="arcIndex() === i" [attr.aria-pressed]="arcIndex() === i" [attr.aria-label]="'Show ' + app.name" (click)="showArc(i)">
+              <img [ngSrc]="app.logo!" width="96" height="96" alt="" />
+            </button>
+          }
+          @if (heroLive()) {
+            <button type="button" class="arc-dock__pause" (click)="toggleArc()" [attr.aria-label]="arcPaused() ? 'Play the app showcase' : 'Pause the app showcase'">
+              <fa-icon [icon]="arcPaused() ? icons.play : icons.pause" aria-hidden="true" />
+            </button>
+          }
+        </div>
+
+        <div class="arc-info">
+          @for (app of arcApps; track app.name; let i = $index) {
+            <div class="arc-info__item" [class.is-on]="arcIndex() === i">
+              <h3>{{ app.name }} @if (app.free) { <span class="app-card__free">Free</span> }</h3>
+              <p>{{ app.text }}</p>
+              <a [routerLink]="app.href">Explore {{ app.name }} <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
+            </div>
+          }
+        </div>
+      </div>
+
       <ul class="app-cards" appReveal>
-        @for (card of appCards; track card.name) {
+        @for (card of moreApps; track card.name) {
           <li>
             <a class="app-card panel" [routerLink]="card.href">
               <div class="app-card__top">
                 @if (card.logo) { <img [ngSrc]="card.logo" width="96" height="96" alt="" /> }
                 @if (card.icon) { <span class="tone-icon app-card__icon" data-tone="blue"><fa-icon [icon]="card.icon" aria-hidden="true" /></span> }
                 <h3>{{ card.name }}</h3>
-                @if (card.free) { <span class="app-card__free">Free</span> }
               </div>
               <p>{{ card.text }}</p>
-              @if (card.thumb) {
-                <div class="app-card__thumb"><img [src]="card.thumb" width="560" alt="" loading="lazy" /></div>
-              }
             </a>
           </li>
         }
@@ -132,7 +174,7 @@
 
       <ol class="steps" appReveal>
         @for (step of steps; track step.title; let i = $index) {
-          <li class="step panel">
+          <li class="step" [style.--i]="i">
             <div class="step__head"><span class="step__num" aria-hidden="true">{{ i + 1 }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></div>
             <div class="step__shot">
               <img [src]="step.thumb" width="1400" height="836" [alt]="step.thumbAlt" loading="lazy" />
@@ -151,7 +193,23 @@
           </ul>
           <a class="hero-btn hero-btn--primary" href="https://admin.worldposta.com/auth/register">Start Free Trial <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
         </div>
-        <video class="tour__media" controls playsinline preload="none" width="480" height="608" [poster]="tourPoster" [src]="tourVideo" aria-label="Posta Workspace product tour, 29 seconds"></video>
+        <div class="tour__player">
+          <video #tour class="tour__media" playsinline preload="none" width="480" height="608" [controls]="tourStarted()" [poster]="tourPoster" [src]="tourVideo" (play)="tourStarted.set(true)" (timeupdate)="tourTime.set(tour.currentTime)" aria-label="Posta Workspace product tour, 29 seconds"></video>
+          @if (!tourStarted()) {
+            <button type="button" class="tour__play" aria-label="Play the product tour" (click)="playTour(tour)"><span><fa-icon [icon]="icons.play" aria-hidden="true" /></span></button>
+          }
+        </div>
+        <ul class="tour__chapters" aria-label="Jump to an app in the video">
+          @for (chapter of tourChapters; track chapter.name; let i = $index) {
+            <li>
+              <button type="button" [class.is-on]="tourChapter() === i" [attr.aria-current]="tourChapter() === i ? 'true' : null" [style.--p]="tourChapter() === i ? tourProgress() : 0" (click)="playTour(tour, chapter.start)">
+                <img [ngSrc]="chapter.logo" width="96" height="96" alt="" />
+                <span><strong>{{ chapter.name }}</strong>{{ chapter.caption }}</span>
+                <time>{{ chapter.label }}</time>
+              </button>
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -226,30 +284,8 @@
     </div>
   </section>
 
-  <!-- ================= FAQ ================= -->
-  <section class="section sec sec--alt" id="faq" aria-labelledby="faq-heading">
-    <div class="ds-container">
-      <div class="eco__head" appReveal>
-        <p class="eco__kicker">FAQ</p>
-        <h2 class="eco__title" id="faq-heading">Frequently Asked <span class="text-green">Questions.</span></h2>
-      </div>
-      <div class="faq" appReveal>
-        <div>
-          @for (item of faqLeft; track item.q) {
-            <details class="panel"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
-          }
-        </div>
-        <div>
-          @for (item of faqRight; track item.q) {
-            <details class="panel"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= FINAL ================= -->
-  <section class="section section--panel sec" id="get-started" aria-labelledby="final-heading">
+  <section class="section sec sec--alt" id="get-started" aria-labelledby="final-heading">
     <div class="ds-container final-grid">
       <div appReveal>
         <p class="apps-kicker">Get started</p>
@@ -267,8 +303,7 @@
 
       <figure class="final-visual" appReveal>
         <div class="hero-shot">
-          <div class="hero-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>Posta Drive</span></div>
-          <img src="/worldposta-assets/workspace/shot-drive-list.svg" width="560" height="334" alt="Posta Drive in the browser: the shared Marketing folder" loading="lazy" />
+          <img src="/worldposta-assets/workspace/app-drive-hero.webp" width="2076" height="1419" alt="Posta Drive: My Drive with folders and files" loading="lazy" />
         </div>
         <figcaption class="final-visual__card panel">
           <h3>Get Your Free Trial</h3>
@@ -276,6 +311,28 @@
           <a class="hero-btn hero-btn--primary hero-btn--sm" href="https://admin.worldposta.com/auth/register">Start Free <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section--panel sec" id="faq" aria-labelledby="faq-heading">
+    <div class="ds-container">
+      <div class="eco__head" appReveal>
+        <p class="eco__kicker">FAQ</p>
+        <h2 class="eco__title" id="faq-heading">Frequently Asked <span class="text-green">Questions.</span></h2>
+      </div>
+      <div class="faq" appReveal>
+        <div>
+          @for (item of faqLeft; track item.q) {
+            <details class="panel"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+          }
+        </div>
+        <div>
+          @for (item of faqRight; track item.q) {
+            <details class="panel"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+          }
+        </div>
+      </div>
     </div>
   </section>
 
