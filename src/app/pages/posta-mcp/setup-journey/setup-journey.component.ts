@@ -1,5 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
-import { MCP_STEPS, mcpIcon } from '../posta-mcp.data';
+import { mcpIcon } from '@/shared/mcp/mcp-assets';
+import { MCP_STEPS } from '../posta-mcp.data';
 
 /** Four setup steps on a line that draws itself in, then a highlight walks from step 1 to 4. */
 @Component({

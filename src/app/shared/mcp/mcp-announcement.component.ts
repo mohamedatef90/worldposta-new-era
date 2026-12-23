@@ -1,30 +1,37 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, DestroyRef, Injector, afterNextRender, inject, signal, viewChild, type ElementRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MCP_ASSETS, mcpIcon } from '../posta-mcp.data';
+import { McpAdPlayback } from './mcp-ad-playback.service';
+import { MCP_ASSETS, mcpIcon } from './mcp-assets';
 
 const STORAGE_KEY = 'posta-mcp-toast-dismissed';
 
-/** Floating bottom-left announcement that collapses to a "Connect MCP" pill for the session. */
+/** Posta MCP announcement on every page: a floating bottom-left card that collapses to a "Connect MCP" pill for the session. */
 @Component({
   selector: 'app-mcp-announcement',
   imports: [NgOptimizedImage, RouterLink],
-  styleUrls: ['../posta-mcp.shared.css', './announcement.component.css'],
-  host: { '(document:keydown.escape)': "state() === 'card' && collapse()" },
+  styleUrls: ['./mcp-tokens.css', './mcp-announcement.component.css'],
+  host: {
+    '[class.is-suppressed]': 'playback.playing()',
+    '(document:keydown.escape)': "state() === 'card' && collapse()",
+  },
   template: `
     @if (state() === 'card') {
       <aside class="toast" [class.show]="shown()" aria-label="Announcement">
         <div class="toast-top">
           <div class="toast-tag">
             <span class="pill">NEW</span>
-            <span class="toast-logos"><i><img [ngSrc]="assets + '/claude.svg'" width="14" height="14" alt="Claude" /></i></span>
+            <span class="toast-logos">
+              <i><img [ngSrc]="assets + '/claude.svg'" width="14" height="14" alt="Claude" /></i>
+              <i><img [ngSrc]="assets + '/chatgpt.svg'" width="14" height="14" alt="ChatGPT" /></i>
+            </span>
           </div>
           <button #closeButton class="toast-x" type="button" aria-label="Dismiss announcement" (click)="collapse()">
             <svg class="btn-ico" aria-hidden="true"><use [attr.href]="icon('close')" /></svg>
           </button>
         </div>
         <p>Posta now speaks MCP. Connect Claude to Posta Email, Posta Admin and CloudEdge.</p>
-        <a routerLink="." fragment="how" (click)="collapse(false)">See how it works →</a>
+        <a routerLink="/posta-mcp" fragment="how" (click)="collapse(false)">See how it works →</a>
       </aside>
     } @else if (state() === 'pill') {
       <button #pill class="bubble" [class.show]="shown()" type="button" (click)="expand()">
@@ -34,6 +41,7 @@ const STORAGE_KEY = 'posta-mcp-toast-dismissed';
   `,
 })
 export class McpAnnouncement {
+  protected readonly playback = inject(McpAdPlayback);
   protected readonly assets = MCP_ASSETS;
   protected readonly icon = mcpIcon;
   protected readonly state = signal<'none' | 'card' | 'pill'>('none');

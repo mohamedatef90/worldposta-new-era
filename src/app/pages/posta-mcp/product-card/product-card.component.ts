@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input, signal, viewChild, type ElementRef } from '@angular/core';
-import { MCP_ASSETS, mcpIcon, type McpProduct } from '../posta-mcp.data';
+import { MCP_ASSETS, mcpIcon } from '@/shared/mcp/mcp-assets';
+import type { McpProduct } from '../posta-mcp.data';
 
 /** Product card that flips to a QR code of its Claude directory link. */
 @Component({

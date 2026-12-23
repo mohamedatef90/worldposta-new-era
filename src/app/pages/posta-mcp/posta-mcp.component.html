@@ -81,7 +81,7 @@
         </p>
       </div>
       <div class="how-grid">
-        <app-mcp-ad-video (playing)="adPlaying.set($event)" />
+        <app-mcp-ad-video />
         <div class="flow">
           <div class="node">
             <div class="tile"><svg class="ico" aria-hidden="true"><use [attr.href]="icon('user')" /></svg></div>
@@ -178,5 +178,4 @@
     </div>
   </section>
 </main>
-<app-mcp-announcement [class.is-suppressed]="adPlaying()" />
 <app-site-footer />

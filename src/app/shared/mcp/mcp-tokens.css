@@ -1,0 +1,15 @@
+/* Posta MCP palette for both themes, used by the /posta-mcp page and the site-wide announcement. */
+:host{
+  --navy:#284050;--slate:#4A5B67;--surface:#fff;--page:#fff;--cloud:#F5F6F3;--hair:#E2E5E0;--border:#D4D9DC;
+  --green:#679A41;--green-text:#4F7A2E;--green-press:#3F6124;--green-line:#C2D7B3;--mint:#8CB86A;--green-surface:#E1EBD9;
+  --fill:#4F7A2E;--fill-press:#3F6124;--band:#284050;--ink:#0F1A21;
+  --blue:#0A70FF;--blue-link:#0A5FE0;--blue-dark:#6CA9FF;--blue-surface:#E2EEFF;
+  --shadow:0 24px 56px -12px rgba(15,26,33,.22);
+}
+:host-context([data-theme='dark']){
+  --navy:#eef2f7;--slate:#a8bccf;--surface:#18212c;--page:#0f1318;--cloud:#141a22;--hair:#2a3748;--border:#3a4a5e;
+  --green:#8cc95c;--green-text:#9ccf6f;--green-press:#b5dd92;--green-line:#4d6f34;--green-surface:#24351c;
+  --fill:#4f7d2f;--fill-press:#446c29;--band:#22394a;
+  --blue:#6CA9FF;--blue-link:#8fbdff;--blue-surface:#1c2f4a;
+  --shadow:0 24px 56px -12px rgba(0,0,0,.6);
+}

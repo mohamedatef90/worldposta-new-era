@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, afterNextRender, inject, output, signal, viewChild, type ElementRef } from '@angular/core';
-import { MCP_ASSETS } from '../posta-mcp.data';
+import { Component, DestroyRef, afterNextRender, inject, signal, viewChild, type ElementRef } from '@angular/core';
+import { McpAdPlayback } from '@/shared/mcp/mcp-ad-playback.service';
+import { MCP_ASSETS } from '@/shared/mcp/mcp-assets';
 
 /** Spoken lines of the ad, offered as captions in the player's own menu. */
 const CAPTIONS: readonly (readonly [start: number, end: number, text: string])[] = [
@@ -26,7 +27,7 @@ const CAPTIONS: readonly (readonly [start: number, end: number, text: string])[]
     <div class="vid">
       <video #player [src]="src" [poster]="poster" preload="none" playsinline [controls]="started()"
         aria-label="Posta MCP ad: an IT director handles email, mailboxes and servers by asking Claude"
-        (play)="playing.emit(true)" (pause)="playing.emit(false)" (ended)="reset()"></video>
+        (play)="playback.playing.set(true)" (pause)="playback.playing.set(false)" (ended)="reset()"></video>
       @if (!started()) {
         <button class="vid-play" type="button" (click)="start()">
           <span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg></i>Watch in 30 seconds</span>
@@ -36,15 +37,17 @@ const CAPTIONS: readonly (readonly [start: number, end: number, text: string])[]
   `,
 })
 export class McpAdVideo {
-  readonly playing = output<boolean>();
   protected readonly src = `${MCP_ASSETS}/posta-mcp-ad.mp4`;
   protected readonly poster = `${MCP_ASSETS}/posta-mcp-ad-poster.jpg`;
   protected readonly started = signal(false);
 
+  protected readonly playback = inject(McpAdPlayback);
   private readonly document = inject(DOCUMENT);
   private readonly player = viewChild.required<ElementRef<HTMLVideoElement>>('player');
 
   constructor() {
+    // Leaving the page mid-play removes the video without a pause event.
+    inject(DestroyRef).onDestroy(() => this.playback.playing.set(false));
     afterNextRender(() => {
       const track = this.player().nativeElement.addTextTrack('captions', 'English', 'en');
       for (const [start, end, text] of CAPTIONS) track.addCue(new VTTCue(start, end, text));
@@ -63,6 +66,6 @@ export class McpAdVideo {
     if (this.document.fullscreenElement) void this.document.exitFullscreen();
     this.player().nativeElement.load();
     this.started.set(false);
-    this.playing.emit(false);
+    this.playback.playing.set(false);
   }
 }

@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChildren } from '@angular/core';
-import { MCP_ASSETS, MCP_PRODUCTS, mcpIcon } from '../posta-mcp.data';
+import { MCP_ASSETS, mcpIcon } from '@/shared/mcp/mcp-assets';
+import { MCP_PRODUCTS } from '../posta-mcp.data';
 import { CHAT_SCENES } from './chat-demo.data';
 
 type Stage = 'idle' | 'typing' | 'asked' | 'calling' | 'called' | 'answered';

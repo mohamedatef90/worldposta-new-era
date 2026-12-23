@@ -1,8 +1,3 @@
-export const MCP_ASSETS = '/worldposta-assets/posta-mcp';
-
-/** Line icon in the page's sprite; use with `<svg class="ico"><use [attr.href]="icon('lock')" /></svg>`. */
-export const mcpIcon = (id: string): string => `${MCP_ASSETS}/icons.svg#${id}`;
-
 export interface McpProduct {
   readonly id: 'mail' | 'admin' | 'edge';
   readonly name: string;
