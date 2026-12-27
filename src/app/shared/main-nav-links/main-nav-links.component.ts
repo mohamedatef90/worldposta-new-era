@@ -76,14 +76,6 @@ export class MainNavLinksComponent {
     },
     { id: 'posta-gate', label: 'Posta Gate', icon: faShieldHalved, tagline: 'Email Gateway & Security', href: '/posta-gate-security' },
     {
-      id: 'apps-ai', label: 'Apps & AI', icon: faMobileScreen, tagline: 'WorldPosta wherever you work',
-      intro: 'WorldPosta on your phone, and connected to the AI apps you use.',
-      groups: [{ title: 'Apps & AI', items: [
-        { name: 'Mobile Apps', description: 'WorldPosta on your phone', href: '/mobile-apps', icon: faMobileScreen },
-        { name: 'Posta MCP', description: 'Connect your AI apps', href: '/posta-mcp', icon: faPlug },
-      ] }],
-    },
-    {
       id: 'service-provider', label: 'Service Provider', icon: faHandshake, tagline: 'Managed Services & Support',
       intro: 'Managed IT, security and migration from WPSYS, plus the platform service providers run their email business on.',
       overview: { label: 'Explore WPSYS', href: '/wpsys' },
@@ -115,6 +107,14 @@ export class MainNavLinksComponent {
       groups: [{ title: 'Get in touch', items: [
         { name: 'Knowledge Base', description: 'Guides, docs and troubleshooting', href: 'https://knowledge.worldposta.com/', icon: faBookOpen },
         { name: 'Contact Us', description: 'Talk to sales or reach our support team', href: '/contact', icon: faPaperPlane },
+      ] }],
+    },
+    {
+      id: 'apps-ai', label: 'Apps & AI', icon: faMobileScreen, tagline: 'WorldPosta wherever you work',
+      intro: 'WorldPosta on your phone, and connected to the AI apps you use.',
+      groups: [{ title: 'Apps & AI', items: [
+        { name: 'Mobile Apps', description: 'WorldPosta on your phone', href: '/mobile-apps', icon: faMobileScreen },
+        { name: 'Posta MCP', description: 'Connect your AI apps', href: '/posta-mcp', icon: faPlug },
       ] }],
     },
   ];
