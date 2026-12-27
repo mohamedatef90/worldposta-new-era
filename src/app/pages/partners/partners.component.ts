@@ -7,12 +7,11 @@ import { MainNavLinksComponent } from '@/shared/main-nav-links/main-nav-links.co
 import { PageJumpNavComponent, type JumpLink } from '@/shared/page-jump-nav/page-jump-nav.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '@/shared/site-header/site-header.component';
-import { BENEFITS, BUSINESS_TYPES, FIGURES, MARGIN, PRODUCTS, STEPS, VENDORS, VENDOR_LOGOS, WORKSPACE_APPS } from './partners.data';
+import { BENEFITS, BUSINESS_TYPES, FIGURES, MARGIN, PRODUCTS, STEPS, VENDOR_LOGOS } from './partners.data';
 
 /** How long each product stays up while the tabs change by themselves. */
 const TAB_MS = 5000;
 const COUNT_MS = 1400;
-const LAST_STEP = 2;
 
 /** Partner program page. */
 @Component({
@@ -26,11 +25,9 @@ export class Partners {
   protected readonly margin = MARGIN;
   protected readonly benefits = BENEFITS;
   protected readonly products = PRODUCTS;
-  protected readonly apps = WORKSPACE_APPS;
   protected readonly figures = FIGURES;
   protected readonly steps = STEPS;
   protected readonly businessTypes = BUSINESS_TYPES;
-  protected readonly vendors = VENDORS;
 
   protected readonly jumpLinks: readonly JumpLink[] = [
     { href: '/partners#benefits', label: 'Why partner' },
@@ -48,8 +45,6 @@ export class Partners {
   protected readonly tabsPlaying = signal(false);
   protected readonly tabsHeld = signal(false);
 
-  protected readonly step = signal(0);
-  protected readonly lastStep = LAST_STEP;
   protected readonly status = signal('');
 
   private readonly scenes = viewChildren<ElementRef<HTMLElement>>('scene');
@@ -108,35 +103,16 @@ export class Partners {
     this.tabButtons()[target].nativeElement.focus();
   }
 
-  protected goTo(step: number): void {
-    this.step.set(step);
-    this.status.set('');
-    // The step's fields are hidden until the view updates.
-    this.view?.requestAnimationFrame(() => this.fields(step)[0]?.focus({ preventScroll: true }));
-  }
-
-  /** "Next", "Send application" and Enter all arrive here. Sending hands over to the visitor's email app, like the Contact form. */
+  /** Sending hands over to the visitor's email app, like the Contact form. */
   protected submit(event: Event): void {
     event.preventDefault();
-    const invalid = this.fields(this.step()).find((field) => !field.checkValidity());
-    if (invalid) {
-      invalid.reportValidity();
-      return;
-    }
-    if (this.step() < LAST_STEP) {
-      this.goTo(this.step() + 1);
-      return;
-    }
+    if (!this.form().nativeElement.reportValidity()) return;
     const data = new FormData(this.form().nativeElement);
     const body = [...new Set(data.keys())]
       .map((key) => `${key}: ${data.getAll(key).map(String).filter(Boolean).join(', ') || '-'}`)
       .join('\n');
     if (this.view) this.view.location.href = `mailto:support@worldposta.com?subject=${encodeURIComponent('Partner application')}&body=${encodeURIComponent(body)}`;
     this.status.set('Your email app will open with your application. Send it to finish applying.');
-  }
-
-  private fields(step: number): (HTMLInputElement | HTMLSelectElement)[] {
-    return Array.from(this.form().nativeElement.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`[data-step="${step}"] :is(input, select)`));
   }
 
   private countUp(view: Window): void {

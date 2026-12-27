@@ -37,12 +37,10 @@ export const BENEFITS: readonly Benefit[] = [
   { id: 'manager', icon: faUserTie, tone: 'blue', title: 'A partner manager and training', text: 'Every partner gets a named partner manager and training for its team.' },
 ];
 
-export const WORKSPACE_APPS = ['mail', 'drive', 'link', 'office', 'form', 'calendar'].map((app) => `${ASSETS}/app-launcher/posta-${app}.webp`);
-
 export const PRODUCTS: readonly PartnerProduct[] = [
   {
     id: 'workspace', title: 'Posta Workspace', text: 'Mail, Drive, Link, Office, Forms and Calendar',
-    logo: { src: `${ASSETS}/product-logos/posta-admin.png`, width: 439, height: 421 },
+    logo: { src: `${ASSETS}/app-launcher/posta-admin.webp`, width: 96, height: 96 },
     screens: [
       { src: `${ASSETS}/partners/screen-mail.webp`, width: 1720, height: 1027, alt: 'Posta Mail screen' },
       { src: `${ASSETS}/partners/screen-drive.webp`, width: 960, height: 656, alt: 'Posta Drive screen' },
@@ -81,4 +79,3 @@ export const STEPS: readonly { readonly id: string; readonly icons: readonly Ico
 ];
 
 export const BUSINESS_TYPES = ['Reseller', 'Managed service provider', 'System integrator', 'Software company', 'Hosting provider'] as const;
-export const VENDORS = ['Microsoft', 'Google', 'AWS', 'Other'] as const;

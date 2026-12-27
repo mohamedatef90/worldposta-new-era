@@ -8,7 +8,6 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
 .lead { max-width: 56ch; font-size: 18px; }
 .section { padding-block: var(--wp-section-pad); background: var(--color-bg-primary); }
 .section--tint { background: linear-gradient(120deg, var(--wp-band-from), var(--wp-band-to)); }
-.section--mist { background: linear-gradient(120deg, var(--wp-mist-from), var(--color-bg-primary)); }
 
 /* Hero */
 .hero { padding-block: calc(var(--site-header-h) + clamp(36px, 4vw, 64px)) clamp(48px, 5vw, 80px); overflow: hidden; background: linear-gradient(125deg, var(--wp-hero-from) 8%, var(--wp-hero-via) 61%, var(--wp-hero-to)); }
@@ -79,13 +78,13 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
 #products { overflow: clip; background: linear-gradient(120deg, var(--wp-mist-from), var(--color-bg-primary)); }
 #products h2 { margin-bottom: 12px; }
 .products { position: relative; margin-top: 34px; }
-/* One laptop: the open product is the window, the dock holds the real product and app logos. */
-.laptop { width: min(1000px, 100%); margin-inline: auto; }
+/* One laptop: the open product is the window, the dock holds the four product logos. Sized so the product cards below stay on screen with it. */
+.laptop { width: min(760px, 100%); margin-inline: auto; }
 .laptop__screen { position: relative; aspect-ratio: 16 / 9.8; overflow: hidden; border: clamp(7px, 1vw, 13px) solid #1c232d; border-radius: 26px 26px 0 0; background: linear-gradient(135deg, #d9efff, #eaf7e0); }
 .laptop__base { height: 20px; margin-inline: -4%; border-radius: 0 0 18px 18px; background: linear-gradient(#cbd3dd, #97a3b2); }
 :host-context([data-theme='dark']) .laptop__screen { border-color: #39434f; background: linear-gradient(135deg, #12283c, #17281a); }
 :host-context([data-theme='dark']) .laptop__base { background: linear-gradient(#4a5563, #2a323d); }
-.panel { position: absolute; inset: 4% 4% 16%; animation: open .45s cubic-bezier(.2, .8, .2, 1); }
+.panel { position: absolute; inset: 4% 4% 19%; animation: open .45s cubic-bezier(.2, .8, .2, 1); }
 .panel[hidden] { display: none; }
 .panel__screen { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .panel img { border-radius: 12px; box-shadow: 0 18px 44px rgb(9 28 64 / .28), 0 0 0 1px rgb(9 28 64 / .12); }
@@ -94,14 +93,12 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
 .panel__window { position: absolute; top: 0; left: 0; width: 80%; height: auto; }
 .in .panel__window { animation: rise .5s both; }
 .panel__window:nth-child(2) { top: 14%; left: auto; right: 0; width: 41%; animation-delay: .15s; }
-.panel__window:nth-child(3) { top: 52%; left: auto; right: 3%; width: 45%; animation-delay: .3s; }
+.panel__window:nth-child(3) { top: 44%; left: auto; right: 3%; width: 45%; animation-delay: .3s; }
 .dock { position: absolute; bottom: 2%; left: 50%; display: flex; width: max-content; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 18px; background: rgb(255 255 255 / .82); box-shadow: 0 6px 20px rgb(9 28 64 / .18); transform: translateX(-50%); }
 .dock button { display: grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 13px; background: none; cursor: pointer; transition: transform .2s; }
 .dock button:hover { transform: translateY(-4px); }
 .dock .open { background: #fff; box-shadow: 0 0 0 2px var(--color-action); }
 .dock button > * { width: 40px; height: 40px; object-fit: contain; font-size: 19px; }
-.dock ul { display: flex; gap: 12px; margin-left: 6px; padding-left: 16px; border-left: 1px solid rgb(9 28 64 / .2); }
-.dock li img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
 .tabs button { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--wp-panel-line); border-radius: var(--radius-lg); background: var(--wp-panel); text-align: left; cursor: pointer; }
 .tabs button:hover, .tabs button[aria-selected='true'] { border-color: var(--wp-green); }
@@ -146,25 +143,30 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
 .in .scene--sell > span { animation: arrive .7s calc(2.6s + var(--i) * .25s) both; }
 
 /* Application form */
-.apply-head { margin-bottom: 28px; text-align: center; }
-.apply-head h2 { margin-bottom: 12px; }
-.apply-head .lead { margin-inline: auto; }
-.apply { max-width: 820px; margin-inline: auto; padding: clamp(20px, 2.8vw, 38px); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); background: var(--wp-panel); box-shadow: var(--wp-panel-shadow); }
-.apply__bar { height: 8px; margin-bottom: 28px; overflow: hidden; border-radius: 4px; background: var(--color-bg-elevated); }
-.apply__bar i { display: block; height: 100%; border-radius: 4px; background: var(--color-action); transition: width .4s; }
-.apply__step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; animation: slide .35s ease-out; }
-.apply__step[hidden] { display: none; }
-.apply .is-wide, .apply fieldset { grid-column: 1 / -1; }
-.apply__step > label { display: flex; flex-direction: column; gap: 7px; min-width: 0; font-size: 15px; font-weight: var(--fw-semibold); color: var(--wp-ink); }
-.apply__step > label :is(input, select) { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: var(--radius-md); background: var(--color-bg-primary); font-family: inherit; font-weight: var(--fw-regular); color: var(--wp-ink); }
-.apply fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.apply legend { margin-bottom: 9px; padding: 0; font-size: 15px; font-weight: var(--fw-semibold); color: var(--wp-ink); }
-.check { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 14px; border: 1px solid var(--field-line); border-radius: var(--radius-lg); font-size: 15px; color: var(--wp-ink); cursor: pointer; }
-.check:has(:checked) { border-color: var(--wp-green); background: color-mix(in srgb, var(--wp-green) 11%, transparent); }
-.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-action); }
-.apply__end { display: flex; justify-content: flex-end; gap: 12px; margin-top: 26px; }
-.apply__end button { min-height: 48px; padding: 12px 26px; border: 1px solid; border-radius: var(--radius-md); font: 600 15px/1.2 var(--font-body); cursor: pointer; }
-.apply__end .apply__back { margin-right: auto; border-color: var(--field-line); background: var(--wp-panel); color: var(--wp-ink); }
+#apply h2 { margin-bottom: 12px; }
+.apply { margin-top: 36px; }
+.apply fieldset { min-width: 0; margin: 0 0 32px; padding: 0; border: 0; }
+.apply legend { margin-bottom: 12px; padding: 0; font: 600 18px/1.3 var(--font-heading); color: var(--wp-ink); }
+.apply__choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.choice { position: relative; display: flex; min-width: 0; border: 1px solid var(--field-line); border-radius: var(--radius-lg); background: var(--wp-panel); color: var(--wp-ink); cursor: pointer; transition: border-color .2s; }
+.choice:hover { border-color: var(--wp-green); }
+.choice:has(:checked) { border-color: var(--wp-green); background: color-mix(in srgb, var(--wp-green) 9%, var(--wp-panel)); box-shadow: inset 0 0 0 1px var(--wp-green); }
+.choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--color-action); }
+.choice--product { flex-direction: column; gap: 14px; padding: 22px; font-size: 15px; line-height: 1.5; color: var(--wp-body); }
+.choice--product input { position: absolute; top: 22px; right: 22px; }
+.choice--product img, .choice__icon { width: 48px; height: 48px; object-fit: contain; }
+.choice__icon { display: grid; place-items: center; border-radius: 13px; background: linear-gradient(145deg, #79b04a, #3f6a24); font-size: 23px; color: #fff; }
+.choice--product strong { display: block; margin-bottom: 4px; font: 600 18px/1.3 var(--font-heading); color: var(--wp-ink); }
+.choice--vendor { align-items: center; gap: 12px; min-height: 60px; padding: 0 20px; font-size: 16px; font-weight: var(--fw-semibold); }
+.choice--vendor img { width: auto; height: 24px; }
+.choice--vendor input { margin-left: auto; }
+/* The AWS wordmark is dark ink, so vendor marks sit on a light plate in the dark theme. */
+:host-context([data-theme='dark']) .choice--vendor img { box-sizing: content-box; padding: 5px 7px; border-radius: 6px; background: #fff; }
+.apply__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.apply__fields .is-wide { grid-column: span 2; }
+.apply__fields > label { display: flex; flex-direction: column; gap: 7px; min-width: 0; font-size: 15px; font-weight: var(--fw-semibold); color: var(--wp-ink); }
+.apply__fields > label :is(input, select) { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: var(--radius-md); background: var(--color-bg-primary); font-family: inherit; font-weight: var(--fw-regular); color: var(--wp-ink); }
+.apply__fields button { align-self: end; min-height: 50px; padding: 12px 26px; border: 1px solid; border-radius: var(--radius-md); font: 600 16px/1.2 var(--font-body); cursor: pointer; }
 .apply__note { margin-top: 12px; font-size: 14px; }
 .apply__note:empty { display: none; }
 
@@ -177,11 +179,10 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
 @keyframes type { from { background-size: 0 7px, auto; } }
 @keyframes tick { from { transform: scale(0); } 60% { transform: scale(1.25); } }
 @keyframes arrive { from { transform: translateY(60px); opacity: 0; } }
-@keyframes slide { from { opacity: 0; transform: translateX(36px); } }
 
 @media (max-width: 1023px) {
-  .dock ul { gap: 8px; }
-  .dock li img { width: 28px; height: 28px; }
+  .apply__choices, .apply__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apply__fields > button { grid-column: 1 / -1; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); }
   .tiles, .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile--margin, .tile--brand, .tile--services, .tile--manager { grid-area: auto; grid-column: 1 / -1; }
@@ -191,10 +192,9 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
   .scene--sell { gap: 10px; }
   .scene--sell > span { width: 50px; height: 50px; font-size: 20px; }
 }
-@media (max-width: 767px) {
-  .dock ul { display: none; }
-}
 @media (max-width: 639px) {
+  .apply__fields .is-wide { grid-column: auto; }
+  .apply__choices { gap: 10px; }
   .figures dl { padding: 16px 0; }
   .figures dl > div { display: flex; flex: 1 1 0; flex-direction: column-reverse; justify-content: flex-end; align-items: center; padding-inline: 6px; text-align: center; }
   .figures dd, .figures dt { align-self: center; }
@@ -206,7 +206,7 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
   .catalog__vendors li { height: 54px; gap: 5px; font-size: 13px; }
   .catalog__vendors img { height: 15px; }
   .catalog__products li { gap: 12px; padding: 10px 12px; }
-  .tiles, .tabs, .steps li, .apply__step { grid-template-columns: minmax(0, 1fr); }
+  .tiles, .tabs, .steps li, .apply__choices, .apply__fields { grid-template-columns: minmax(0, 1fr); }
   .tile { padding: 22px; }
   .tile--margin { padding: 24px; }
   .tile--margin h3 { font-size: 26px; }
@@ -216,10 +216,9 @@ p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--wp-body); }
   .panel__window { width: 112%; max-width: none; }
   .panel__window:nth-child(2) { top: 34%; width: 58%; }
   .panel__window:nth-child(3) { top: 62%; width: 62%; }
-  .dock { left: 3%; gap: 4px; padding: 5px 6px; transform: none; }
+  .dock { gap: 4px; padding: 5px 6px; }
   .dock button { width: 42px; height: 42px; }
   .dock button > * { width: 34px; height: 34px; font-size: 16px; }
-  .apply__end button { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
