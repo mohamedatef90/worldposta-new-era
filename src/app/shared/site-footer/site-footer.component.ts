@@ -61,11 +61,11 @@ export class SiteFooterComponent {
     { title: 'Explore WorldPosta', links: [
       { label: 'Our Story', href: '/our-story' },
       { label: 'Case Studies', href: '/case-studies' },
+      { label: 'Partner Program', href: '/partners' },
       { label: 'Cloud SOC', href: '/cloud-based-soc-solutions' },
       { label: 'Posta Gate Security', href: '/posta-gate-security' },
       { label: 'Cloud Pricing', href: '/cloudedge#pricing' },
       { label: 'Email Pricing', href: '/posta#pricing' },
-      { label: 'Guides & Resources', href: 'https://knowledge.worldposta.com/' },
     ] },
   ];
 
