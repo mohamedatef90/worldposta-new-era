@@ -20,6 +20,15 @@
   max-width: 172px;
 }
 
+.site-footer__logo .on-dark,
+:host-context([data-theme='dark']) .site-footer__logo .on-light {
+  display: none;
+}
+
+:host-context([data-theme='dark']) .site-footer__logo .on-dark {
+  display: block;
+}
+
 .site-footer__tagline {
   max-width: 38ch;
   margin: var(--space-md) 0 var(--space-lg);
@@ -109,6 +118,70 @@
   background: var(--color-action-hover);
 }
 
+.footer-newsletter {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-newsletter__row {
+  display: flex;
+  max-width: 420px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.footer-newsletter__row:focus-within {
+  border-color: var(--wp-blue);
+  box-shadow: 0 0 0 1px var(--wp-blue);
+}
+
+.footer-newsletter__row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-md);
+  border: 0;
+  background: transparent;
+  color: var(--wp-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: 0;
+}
+
+.footer-newsletter__row input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.footer-newsletter__row button {
+  flex: none;
+  width: 44px;
+  border: 0;
+  background: var(--color-action);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.footer-newsletter__row button:hover {
+  background: var(--color-action-hover);
+}
+
+.footer-newsletter__row button:focus-visible {
+  outline: 2px solid var(--primary-foreground);
+  outline-offset: -5px;
+}
+
+.site-footer__cta .footer-newsletter__status {
+  margin: 10px 0 0;
+}
+
+.footer-newsletter__status:empty {
+  display: none;
+}
+
 .site-footer__bar {
   border-top: 1px solid var(--color-border);
   background: var(--color-bg-secondary);
@@ -150,6 +223,11 @@
 }
 
 @media (max-width: 560px) {
+  /* 16px keeps iOS from zooming in on focus. */
+  .footer-newsletter__row input {
+    font-size: 16px;
+  }
+
   .site-footer__inner {
     grid-template-columns: minmax(0, 1fr);
   }

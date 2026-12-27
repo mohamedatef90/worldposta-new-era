@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, DOCUMENT, inject, input, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
@@ -9,6 +9,7 @@ import {
   faLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { subscribeByEmail } from '@/shared/utils/newsletter';
 
 interface FooterColumn {
   readonly title: string;
@@ -59,11 +60,12 @@ export class SiteFooterComponent {
     ] },
     { title: 'Explore WorldPosta', links: [
       { label: 'Our Story', href: '/our-story' },
+      { label: 'Case Studies', href: '/case-studies' },
       { label: 'Cloud SOC', href: '/cloud-based-soc-solutions' },
       { label: 'Posta Gate Security', href: '/posta-gate-security' },
       { label: 'Cloud Pricing', href: '/cloudedge#pricing' },
       { label: 'Email Pricing', href: '/posta#pricing' },
-      { label: 'Guides & Resources', href: '/posta#resources' },
+      { label: 'Guides & Resources', href: 'https://knowledge.worldposta.com/' },
     ] },
   ];
 
@@ -84,4 +86,11 @@ export class SiteFooterComponent {
    * `Date` is read here, not in the template, where globals are unavailable.
    */
   protected readonly year = new Date().getFullYear();
+
+  protected readonly newsletterStatus = signal('');
+  private readonly view = inject(DOCUMENT).defaultView;
+
+  protected subscribe(event: Event): void {
+    this.newsletterStatus.set(subscribeByEmail(event, this.view));
+  }
 }

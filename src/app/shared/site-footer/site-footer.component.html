@@ -2,7 +2,8 @@
   <div class="site-footer__inner ds-container">
     <div class="site-footer__brand">
       <a class="site-footer__logo" href="/" aria-label="WorldPosta home">
-        <img ngSrc="/worldposta-assets/WP-Logo.avif" width="180" height="46" alt="WorldPosta" loading="lazy" />
+        <img class="on-light" ngSrc="/worldposta-assets/WP-Logo.avif" width="180" height="46" alt="" loading="lazy" />
+        <img class="on-dark" ngSrc="/worldposta-assets/WP-Logo-Light.avif" width="180" height="46" alt="" loading="lazy" />
       </a>
       <p class="site-footer__tagline">
         {{ homeMode() ? 'Cloud infrastructure and collaboration tools for the work your business depends on.' : 'Smarter cloud, stronger business. Enterprise infrastructure, collaboration and security from one connected platform.' }}
@@ -39,6 +40,16 @@
         Talk to an Expert
         <fa-icon [icon]="arrowRight" aria-hidden="true" />
       </a>
+      <form class="footer-newsletter" aria-labelledby="footer-newsletter" (submit)="subscribe($event)">
+        <h2 id="footer-newsletter">Newsletter</h2>
+        <p>Product news, tips and offers from WorldPosta.</p>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <div class="footer-newsletter__row">
+          <input id="footer-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          <button type="submit" aria-label="Subscribe to the newsletter"><fa-icon [icon]="arrowRight" aria-hidden="true" /></button>
+        </div>
+        <p class="footer-newsletter__status" role="status">{{ newsletterStatus() }}</p>
+      </form>
     </div>
   </div>
 

@@ -14,6 +14,7 @@ import { ThemeService } from '@/shared/services/theme.service';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { EcosystemTabsComponent } from '@/shared/ecosystem-tabs/ecosystem-tabs.component';
 import { GetStartedComponent } from './get-started/get-started.component';
+import { NewsletterComponent } from './newsletter/newsletter.component';
 import { SecuritySectionComponent } from './security-section/security-section.component';
 import { WhyWorldpostaComponent } from './why-worldposta/why-worldposta.component';
 import { SiteFooterComponent } from '@/shared/site-footer/site-footer.component';
@@ -50,7 +51,7 @@ interface EcosystemTile {
     PerformanceTrustComponent,
     SecuritySectionComponent,
     WhyWorldpostaComponent,
-    GetStartedComponent,
+    GetStartedComponent, NewsletterComponent,
     SiteFooterComponent,
   ],
   // Plain `href="#id"` anchors resolve against `<base href="/">`, not the

@@ -1,0 +1,23 @@
+<section class="newsletter" aria-labelledby="newsletter-heading">
+  <div class="ds-container">
+    <div class="newsletter__card">
+      <div class="newsletter__copy">
+        <span class="newsletter__icon" aria-hidden="true"><fa-icon [icon]="icons.mail" /></span>
+        <div>
+          <p class="newsletter__eyebrow">Newsletter</p>
+          <h2 id="newsletter-heading">Stay in the loop with <span>WorldPosta</span></h2>
+          <p class="newsletter__lede">Product news, tips and offers for cloud, email and security, straight to your inbox.</p>
+        </div>
+      </div>
+      <form (submit)="subscribe($event)">
+        <div class="newsletter__field">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          <button type="submit">Subscribe <fa-icon [icon]="icons.arrow" aria-hidden="true" /></button>
+        </div>
+        <p class="newsletter__status" role="status">{{ status() }}</p>
+        <p class="newsletter__note">By subscribing you agree to our <a routerLink="/privacy-policy">Privacy Policy</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>

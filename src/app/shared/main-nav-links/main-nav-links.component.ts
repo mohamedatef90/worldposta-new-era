@@ -3,9 +3,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  faArrowRight, faCoins, faBookOpen, faBuilding, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
+  faArrowRight, faCoins, faBookOpen, faCloud, faComments, faEnvelope, faEnvelopeOpenText, faFolderOpen,
   faGears, faHandshake, faHeadset, faLayerGroup, faMobileScreen, faPaperPlane, faPeopleGroup, faRightLeft, faRobot, faScrewdriverWrench,
-  faServer, faShieldHalved, faTableColumns, faTrophy, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage, faPlug,
+  faServer, faShieldHalved, faTableColumns, faUserShield, faBucket, faFingerprint, faClipboardList, faNoteSticky, faImage, faPlug,
 } from '@fortawesome/free-solid-svg-icons';
 
 interface NavItem { readonly name: string; readonly description: string; readonly href: string; readonly icon: IconDefinition; }
@@ -29,6 +29,7 @@ interface NavMenu {
  * Kubernetes, DBaaS, Backup and Veeam (CloudEdge);
  * Mission & Vision, Customer List, Our Impact, Leadership Team (About Us); Resources;
  * Help Center, Submit a Ticket, Contact Support, FAQs (Support).
+ * About Us (Our Story, Case Studies) lives in the footer, not here.
  *
  * Desktop opens a full-width mega panel on hover or click; mobile renders an accordion.
  */
@@ -74,8 +75,14 @@ export class MainNavLinksComponent {
       ] }],
     },
     { id: 'posta-gate', label: 'Posta Gate', icon: faShieldHalved, tagline: 'Email Gateway & Security', href: '/posta-gate-security' },
-    { id: 'mobile-apps', label: 'Mobile Apps', icon: faMobileScreen, tagline: 'WorldPosta on your phone', href: '/mobile-apps' },
-    { id: 'posta-mcp', label: 'Posta MCP', icon: faPlug, tagline: 'Connect your AI apps', href: '/posta-mcp' },
+    {
+      id: 'apps-ai', label: 'Apps & AI', icon: faMobileScreen, tagline: 'WorldPosta wherever you work',
+      intro: 'WorldPosta on your phone, and connected to the AI apps you use.',
+      groups: [{ title: 'Apps & AI', items: [
+        { name: 'Mobile Apps', description: 'WorldPosta on your phone', href: '/mobile-apps', icon: faMobileScreen },
+        { name: 'Posta MCP', description: 'Connect your AI apps', href: '/posta-mcp', icon: faPlug },
+      ] }],
+    },
     {
       id: 'service-provider', label: 'Service Provider', icon: faHandshake, tagline: 'Managed Services & Support',
       intro: 'Managed IT, security and migration from WPSYS, plus the platform service providers run their email business on.',
@@ -99,15 +106,6 @@ export class MainNavLinksComponent {
       groups: [{ title: 'Pricing', items: [
         { name: 'Posta Workspace Pricing', description: 'Pricing for Posta Workspace', href: '/pricing/posta-workspace', icon: faEnvelope },
         { name: 'CloudEdge Pricing', description: 'Pricing for CloudEdge', href: '/pricing/cloudedge', icon: faCloud },
-      ] }],
-    },
-    {
-      id: 'about', label: 'About Us', icon: faBuilding, tagline: 'Our Story & Impact',
-      intro: 'Who we are, what we believe, and the organizations we work with.',
-      overview: { label: 'Read our story', href: '/our-story' },
-      groups: [{ title: 'Company', items: [
-        { name: 'Our Story', description: 'Who we are and why we built WorldPosta', href: '/our-story', icon: faBookOpen },
-        { name: 'Case Studies', description: 'How organizations succeed with WorldPosta', href: '/case-studies', icon: faTrophy },
       ] }],
     },
     {
