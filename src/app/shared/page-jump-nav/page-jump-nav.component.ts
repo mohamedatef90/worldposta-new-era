@@ -1,9 +1,48 @@
 import { Component, DOCUMENT, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faCircleCheck, faCircleDot, faCircleInfo, faCircleQuestion, faCloud, faCubes, faGears, faGlobe, faHeadset, faIndustry,
+  faLayerGroup, faPalette, faPaperPlane, faPlay, faRightLeft, faRocket, faRoute, faServer, faShieldHalved, faTags, faUsers,
+} from '@fortawesome/free-solid-svg-icons';
 
 export interface JumpLink {
   readonly href: string;
   readonly label: string;
+  /** Optional: overrides the icon picked from the label. */
+  readonly icon?: IconDefinition;
 }
+
+/**
+ * Icons by what a section is about, matched against the link's label in order,
+ * so every page gets a consistent icon for "How it works", "Security", etc.
+ * without listing icons itself. The first match wins.
+ */
+const LABEL_ICONS: readonly (readonly [RegExp, IconDefinition])[] = [
+  [/talk|expert|contact/i, faHeadset],
+  [/trial|get started|start/i, faRocket],
+  [/apply/i, faPaperPlane],
+  [/how it works|process|approach/i, faRoute],
+  [/secur|zero trust/i, faShieldHalved],
+  [/pric|plans/i, faTags],
+  [/migrat|switch/i, faRightLeft],
+  [/faq|question/i, faCircleQuestion],
+  [/demo/i, faPlay],
+  [/white.?label|brand/i, faPalette],
+  [/industr/i, faIndustry],
+  [/anywhere|global/i, faGlobe],
+  [/collaborat|team/i, faUsers],
+  [/benefit|why|value|outcome/i, faCircleCheck],
+  [/overview/i, faCircleInfo],
+  [/feature|capabilit|module/i, faLayerGroup],
+  [/product|sell|ecosystem|apps|tools/i, faCubes],
+  [/cloud/i, faCloud],
+  [/infrastructure|platform|environment/i, faServer],
+  [/operation|service|coverage/i, faGears],
+];
+
+const iconFor = (link: JumpLink): IconDefinition =>
+  link.icon ?? LABEL_ICONS.find(([match]) => match.test(link.label))?.[1] ?? faCircleDot;
 
 /** How far (px) the page must move in one direction before the bar tucks or returns. */
 const SCROLL_SLACK = 6;
@@ -22,6 +61,7 @@ const SCROLL_SLACK = 6;
  */
 @Component({
   selector: 'nav[appPageJumpNav]',
+  imports: [FaIconComponent],
   host: {
     class: 'page-jump-nav',
     'aria-label': 'On this page',
@@ -45,7 +85,7 @@ const SCROLL_SLACK = 6;
     <div class="page-jump-nav__inner" [id]="listId">
       <span class="page-jump-nav__label">On this page</span>
       @for (link of links(); track link.href; let i = $index) {
-        <a [href]="link.href" [attr.aria-current]="active() === i ? 'location' : null" (click)="open.set(false)">{{ link.label }}</a>
+        <a [href]="link.href" [attr.aria-current]="active() === i ? 'location' : null" (click)="open.set(false)"><fa-icon class="page-jump-nav__icon" [icon]="icon(link)" aria-hidden="true" />{{ link.label }}</a>
       }
     </div>
   `,
@@ -95,6 +135,8 @@ export class PageJumpNavComponent {
       });
     });
   }
+
+  protected readonly icon = iconFor;
 
   protected closeAndFocus(): void {
     if (!this.open()) return;

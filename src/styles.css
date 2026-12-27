@@ -440,7 +440,7 @@ main > :has(+ .page-jump-nav) {
 .page-jump-nav__inner {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
   max-width: 100%;
   padding: 4px;
   overflow-x: auto;
@@ -468,6 +468,8 @@ main > :has(+ .page-jump-nav) {
   text-decoration: none;
   transition: background var(--duration-base, .2s) var(--ease-out, ease), color var(--duration-base, .2s) var(--ease-out, ease);
 }
+.page-jump-nav__icon { flex: none; margin-right: 8px; font-size: 13px; color: var(--color-text-muted); transition: color var(--duration-base, .2s) var(--ease-out, ease); }
+.page-jump-nav a:hover .page-jump-nav__icon, .page-jump-nav a[aria-current] .page-jump-nav__icon { color: inherit; }
 .page-jump-nav a:hover { color: var(--wp-blue); background: color-mix(in srgb, var(--wp-blue) 10%, transparent); }
 .page-jump-nav a:focus-visible { outline: 2px solid var(--wp-blue); outline-offset: -2px; }
 main h2 { text-wrap: balance; }
@@ -589,8 +591,9 @@ main form :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(
     backdrop-filter: none;
   }
   .page-jump-nav__label { display: none; }
-  .page-jump-nav a { justify-content: space-between; min-height: 48px; padding-inline: 12px; border-radius: var(--radius-md, 10px); font-size: 16px; }
-  .page-jump-nav a[aria-current]::after { content: '✓'; font-weight: 700; }
+  .page-jump-nav a { justify-content: flex-start; min-height: 48px; padding-inline: 12px; border-radius: var(--radius-md, 10px); font-size: 16px; }
+  .page-jump-nav a[aria-current]::after { content: '✓'; margin-left: auto; font-weight: 700; }
+  .page-jump-nav__icon { width: 18px; margin-right: 12px; font-size: 15px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .page-jump-nav, .page-jump-nav__chevron { transition: none; }
