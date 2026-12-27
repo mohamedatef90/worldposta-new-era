@@ -26,7 +26,7 @@ interface NavMenu {
  * Primary navigation, shared by the desktop bar and the mobile drawer.
  *
  * Follows the official sitemap. Items without a built page stay hidden until they ship:
- * Kubernetes, DBaaS, Backup and Veeam (CloudEdge); Partner;
+ * Kubernetes, DBaaS, Backup and Veeam (CloudEdge);
  * Mission & Vision, Customer List, Our Impact, Leadership Team (About Us); Resources;
  * Help Center, Submit a Ticket, Contact Support, FAQs (Support).
  *
@@ -89,6 +89,7 @@ export class MainNavLinksComponent {
         ] },
         { title: 'For service providers', items: [
           { name: 'Posta Portal', description: 'White-label email administration platform', href: '/posta-portal', icon: faTableColumns },
+          { name: 'Partner Program', description: 'Sell WorldPosta under your own brand', href: '/partners', icon: faHandshake },
         ] },
       ],
     },

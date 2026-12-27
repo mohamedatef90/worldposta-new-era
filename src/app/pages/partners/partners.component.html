@@ -1,0 +1,215 @@
+<app-site-header #header [solid]="true">
+  <app-main-nav-links nav-links />
+  <app-main-nav-links mobile-nav-links [mobile]="true" (linkClick)="header.closeMenu()" />
+</app-site-header>
+
+<main id="main-content" tabindex="-1">
+  <section #scene class="hero" id="partner-program" aria-labelledby="partners-title" [class.in]="inView().has('partner-program')">
+    <div class="ds-container hero__grid">
+      <div>
+        <p class="eyebrow">Partner program</p>
+        <h1 id="partners-title" class="hero-palette"><span>Add WorldPosta </span><span class="hero-palette-blue">to what you </span><span class="hero-palette-green">already sell.</span></h1>
+        <p class="lead">Keep Microsoft, Google or AWS. Earn 25% to 50% margin, own your customers and sell under your own brand.</p>
+        <div class="hero__actions">
+          <a class="primary-cta" href="/partners#apply">Apply to become a partner <fa-icon [icon]="icons.arrow" aria-hidden="true" /></a>
+        </div>
+      </div>
+      <div class="catalog" aria-hidden="true">
+        <p class="catalog__brand"><i>Y</i>Your brand</p>
+        <ul class="catalog__vendors">
+          @for (vendor of vendorLogos; track vendor.name) {
+            <li><img [ngSrc]="vendor.src" [width]="vendor.width" [height]="vendor.height" alt="" />{{ vendor.name }}</li>
+          }
+        </ul>
+        <ul class="catalog__products">
+          @for (item of products; track item.id; let i = $index) {
+            <li [style.--i]="i">
+              @if (item.logo; as logo) {
+                <img [ngSrc]="logo.src" [width]="logo.width" [height]="logo.height" alt="" />
+              } @else if (item.icon; as icon) {
+                <span class="catalog__icon"><fa-icon [icon]="icon" /></span>
+              }
+              <span><b>{{ item.title }}</b>{{ item.text }}</span>
+              <em><fa-icon [icon]="icons.check" /></em>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav appPageJumpNav [links]="jumpLinks"></nav>
+
+  <section #scene class="section" id="benefits" aria-labelledby="benefits-title" [class.in]="inView().has('benefits')">
+    <div class="ds-container">
+      <h2 id="benefits-title">Why partners <span>add WorldPosta</span></h2>
+      <ul class="tiles">
+        <li class="tile tile--margin">
+          <svg class="gauge" viewBox="0 0 240 142" aria-hidden="true">
+            <path class="gauge__track" pathLength="100" d="M20 126A100 100 0 0 1 220 126" />
+            <path class="gauge__to" pathLength="100" d="M20 126A100 100 0 0 1 220 126" />
+            <path class="gauge__from" pathLength="100" d="M20 126A100 100 0 0 1 220 126" />
+            <text x="30" y="36">25%</text>
+            <text class="gauge__max" x="120" y="112">50%</text>
+          </svg>
+          <div><h3>{{ margin.title }}</h3><p>{{ margin.text }}</p></div>
+        </li>
+        @for (item of benefits; track item.id) {
+          <li class="tile" [class]="'tile--' + item.id">
+            <span class="icon" [class]="'icon--' + item.tone"><fa-icon [icon]="item.icon" aria-hidden="true" /></span>
+            <div class="tile__text"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
+            @if (item.id === 'brand') {
+              <div class="portal" aria-hidden="true">
+                <div class="portal__bar"><i></i><i></i><i></i></div>
+                <div class="portal__screen">
+                  <img ngSrc="/worldposta-assets/posta/email-exchange-mailboxes-base.avif" width="1540" height="735" alt="" />
+                  <span class="portal__tint"></span>
+                  <span class="portal__logo"><i>Y</i>Your brand</span>
+                </div>
+              </div>
+            }
+            @if (item.id === 'manager') {
+              <div class="tile__photo"><img ngSrc="/worldposta-assets/partners/partner-manager.webp" fill alt="A partner manager with a headset, smiling." /></div>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section #scene class="section" id="products" aria-labelledby="products-title" [class.in]="inView().has('products')">
+    <div class="ds-container">
+      <h2 id="products-title">What <span>you sell</span></h2>
+      <p class="lead">One platform, one login and one bill. It runs in WorldPosta's cloud or in your customer's own data centre.</p>
+      <div class="products" (mouseenter)="tabsHeld.set(true)" (mouseleave)="tabsHeld.set(false)" (focusin)="tabsHeld.set(true)" (focusout)="tabsHeld.set(false)">
+        <div class="laptop">
+          <div class="laptop__screen">
+            @for (item of products; track item.id; let i = $index) {
+              <div class="panel" role="tabpanel" tabindex="0" [id]="'product-panel-' + item.id" [attr.aria-labelledby]="'product-tab-' + item.id" [hidden]="tab() !== i">
+                @for (screen of item.screens; track screen.src) {
+                  <img class="panel__window" [ngSrc]="screen.src" [width]="screen.width" [height]="screen.height" [alt]="screen.alt" />
+                }
+                @if (item.light; as light) { <img class="panel__screen panel__screen--light" [ngSrc]="light.src" [width]="light.width" [height]="light.height" [alt]="light.alt" /> }
+                @if (item.dark; as dark) { <img class="panel__screen panel__screen--dark" [ngSrc]="dark.src" [width]="dark.width" [height]="dark.height" [alt]="dark.alt" /> }
+              </div>
+            }
+            <!-- A mouse shortcut to the tabs below, so it stays out of the tab order and the accessibility tree. -->
+            <div class="dock" aria-hidden="true">
+              @for (item of products; track item.id; let i = $index) {
+                <button type="button" tabindex="-1" [class.open]="tab() === i" (click)="openTab(i)">
+                  @if (item.logo; as logo) {
+                    <img [ngSrc]="logo.src" [width]="logo.width" [height]="logo.height" alt="" />
+                  } @else if (item.icon; as icon) {
+                    <span class="tabs__logo--icon"><fa-icon [icon]="icon" /></span>
+                  }
+                </button>
+              }
+              <ul>
+                @for (app of apps; track app) { <li><img [ngSrc]="app" width="96" height="96" alt="" /></li> }
+              </ul>
+            </div>
+            @if (tabsPlaying()) {
+              <button type="button" class="products__pause" aria-label="Stop changing products automatically" (click)="tabsPlaying.set(false)"><fa-icon [icon]="icons.pause" aria-hidden="true" /></button>
+            }
+          </div>
+          <div class="laptop__base"></div>
+        </div>
+        <div class="tabs" role="tablist" aria-labelledby="products-title" (keydown)="moveTab($event)">
+          @for (item of products; track item.id; let i = $index) {
+            <button #tabButton type="button" role="tab" [id]="'product-tab-' + item.id" [attr.aria-controls]="'product-panel-' + item.id" [attr.aria-selected]="tab() === i" [attr.tabindex]="tab() === i ? 0 : -1" (click)="openTab(i)">
+              @if (item.logo; as logo) {
+                <img class="tabs__logo" [ngSrc]="logo.src" [width]="logo.width" [height]="logo.height" alt="" />
+              } @else if (item.icon; as icon) {
+                <span class="tabs__logo tabs__logo--icon"><fa-icon [icon]="icon" aria-hidden="true" /></span>
+              }
+              <span class="tabs__text"><strong>{{ item.title }}</strong><span>{{ item.text }}</span></span>
+            </button>
+          }
+        </div>
+      </div>
+      <div class="figures" role="region" aria-label="WorldPosta in numbers">
+        <dl #scene id="figures">
+          @for (item of figures; track item.label) {
+            <div><dt>{{ item.label }}</dt><dd>{{ item.value * counted() | number: '1.0-0' }}{{ item.suffix }}</dd><dd class="figures__icon" aria-hidden="true"><fa-icon [icon]="item.icon" /></dd></div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section #scene class="section section--tint" id="how" aria-labelledby="how-title" [class.in]="inView().has('how')">
+    <div class="ds-container">
+      <h2 id="how-title">How <span>it works</span></h2>
+      <ol class="steps">
+        @for (item of steps; track item.id) {
+          <li>
+            <div class="scene" [class]="'scene--' + item.id" aria-hidden="true">
+              @if (item.id === 'apply') { <i></i><i></i><i></i><b></b> }
+              @for (icon of item.icons; track $index) {
+                <span [style.--i]="$index"><fa-icon [icon]="icon" />@if (item.id === 'review') { <em><fa-icon [icon]="icons.check" /></em> }</span>
+              }
+            </div>
+            <div class="steps__text"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="apply" aria-labelledby="apply-title">
+    <div class="ds-container">
+      <header class="apply-head">
+        <h2 id="apply-title">Apply to become <span>a partner</span></h2>
+        <p class="lead">We review every application and reply by email.</p>
+      </header>
+      <form #form class="apply" novalidate (submit)="submit($event)">
+        <div class="apply__bar" role="progressbar" aria-label="Application progress" aria-valuemin="1" [attr.aria-valuemax]="lastStep + 1" [attr.aria-valuenow]="step() + 1"><i [style.width.%]="((step() + 1) / (lastStep + 1)) * 100"></i></div>
+
+        <div class="apply__step" data-step="0" [hidden]="step() !== 0">
+          <label>Company name<input name="Company name" required autocomplete="organization" /></label>
+          <label>Website<input name="Website" inputmode="url" required autocomplete="url" /></label>
+          <label>Country and city<input name="Country and city" required /></label>
+          <label>Business type
+            <select name="Business type" required>
+              <option value="">Select an option</option>
+              @for (type of businessTypes; track type) { <option>{{ type }}</option> }
+            </select>
+          </label>
+        </div>
+
+        <div class="apply__step" data-step="1" [hidden]="step() !== 1">
+          <label>Your name and role<input name="Name and role" required autocomplete="name" /></label>
+          <label>Work email<input name="Work email" type="email" required autocomplete="email" /></label>
+          <label>Phone<input name="Phone" type="tel" required autocomplete="tel" /></label>
+        </div>
+
+        <div class="apply__step" data-step="2" [hidden]="step() !== 2">
+          <label>Active business customers<input name="Active business customers" type="number" min="0" required /></label>
+          <label>Technical and support staff<input name="Technical and support staff" type="number" min="0" required /></label>
+          <fieldset>
+            <legend>Vendors you sell today</legend>
+            @for (vendor of vendors; track vendor) {
+              <label class="check"><input type="checkbox" name="Vendors sold today" [value]="vendor" />{{ vendor }}</label>
+            }
+          </fieldset>
+          <fieldset>
+            <legend>Products you want to sell</legend>
+            @for (item of products; track item.id) {
+              <label class="check"><input type="checkbox" name="Products to sell" [value]="item.title" />{{ item.title }}</label>
+            }
+          </fieldset>
+          <label class="is-wide">First customer you would move (optional)<input name="First customer to move" /></label>
+        </div>
+
+        <div class="apply__end">
+          @if (step() > 0) { <button type="button" class="apply__back" (click)="goTo(step() - 1)">Back</button> }
+          <button type="submit">{{ step() < lastStep ? 'Next' : 'Send application' }}</button>
+        </div>
+        @if (step() === lastStep) { <p class="apply__note">This opens your application in your email app.</p> }
+        <p class="apply__note" role="status">{{ status() }}</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<app-site-footer />
