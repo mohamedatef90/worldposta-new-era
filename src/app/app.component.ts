@@ -2,9 +2,10 @@ import { Component, inject } from '@angular/core';
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { scrollToFragmentOnClick } from './shared/utils/scroll-to-fragment';
 import { ScrollFxService } from './shared/services/scroll-fx.service';
+import { McpAnnouncement } from './shared/mcp/mcp-announcement.component';
 import { Router, RouterOutlet } from '@angular/router';
 @Component({
- imports: [RouterOutlet],
+ imports: [McpAnnouncement, RouterOutlet],
  selector: 'app-root',
  styleUrl: './app.component.css',
  templateUrl: './app.component.html',

@@ -1,0 +1,27 @@
+<div class="card-flip" [class.flipped]="flipped()">
+  <div class="flip-inner">
+    <div class="card face front" [attr.inert]="flipped() ? '' : null">
+      <img class="plogo" [ngSrc]="assets + '/' + product().id + '.webp'" width="52" height="52" [alt]="product().name + ' logo'" />
+      <h3>{{ product().title }}</h3>
+      <p>{{ product().description }}</p>
+      <div class="card-actions">
+        <a class="claude-btn" [href]="product().directoryUrl" target="_blank" rel="noopener noreferrer">
+          <img [ngSrc]="assets + '/claude.svg'" width="20" height="20" alt="" />Add to Claude<span class="sr-only"> ({{ product().name }}, opens in a new tab)</span>
+        </a>
+        <button #showButton type="button" class="qr-toggle" (click)="flip(true)">
+          <svg class="btn-ico" aria-hidden="true"><use [attr.href]="icon('qr')" /></svg>Show QR code<span class="sr-only"> for {{ product().name }}</span>
+        </button>
+      </div>
+    </div>
+    <div class="card face back" [attr.inert]="flipped() ? null : ''">
+      <p class="qr-cap">Scan to add <b>{{ product().connector }}</b> to Claude</p>
+      <a class="qr-link" [href]="product().directoryUrl" target="_blank" rel="noopener noreferrer">
+        <img class="qr" [ngSrc]="assets + '/qr-' + product().id + '.svg'" width="148" height="148" [alt]="'QR code for ' + product().connector + ' in Claude (opens in a new tab)'" />
+      </a>
+      <span class="qr-url">{{ shortUrl() }}</span>
+      <button #backButton type="button" class="qr-back" (click)="flip(false)">
+        <svg class="btn-ico" aria-hidden="true"><use [attr.href]="icon('back')" /></svg>Back
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="chat" id="mcp-chat-panel" role="tabpanel" [attr.aria-labelledby]="'mcp-tab-' + product().id">
+  <div class="chat-top">
+    <i></i><i></i><i></i>
+    <span class="who">Your AI assistant</span>
+    <span class="agents">
+      <span><img [ngSrc]="assets + '/claude.svg'" width="12" height="12" alt="Claude" /></span>
+      <span><img [ngSrc]="assets + '/codex.svg'" width="12" height="12" alt="Codex" /></span>
+    </span>
+    <span class="live">Connected to {{ product().name }}</span>
+    <button class="motion" type="button" [attr.aria-label]="paused() ? 'Play the example conversation' : 'Pause the example conversation'" (click)="toggle()">
+      <svg class="ico" aria-hidden="true"><use [attr.href]="icon(paused() ? 'play' : 'pause')" /></svg>
+    </button>
+  </div>
+  @if (reached('typing')) {
+    <div class="msg user show">{{ question() }}@if (typing()) {<span class="caret"></span>}</div>
+  }
+  @if (reached('calling')) {
+    <div class="tool show" [class.done]="reached('called')">
+      <span class="spinner"></span>
+      <svg class="ico" aria-hidden="true"><use [attr.href]="icon(scene().icon)" /></svg>
+      <span>{{ scene().tool }} {{ reached('called') ? '→ ' + scene().result : '…' }}</span>
+    </div>
+  }
+  @if (reached('answered')) {
+    <div class="msg ai show">
+      <p>@for (part of segments(scene().intro); track $index) {@if ($odd) {<b>{{ part }}</b>} @else {{{ part }}}}</p>
+      @if (scene().points.length) {
+        <ul>
+          @for (point of scene().points; track point) {
+            <li>@for (part of segments(point); track $index) {@if ($odd) {<b>{{ part }}</b>} @else {{{ part }}}}</li>
+          }
+        </ul>
+      }
+      <p class="next">{{ scene().next }}</p>
+    </div>
+  }
+</div>
+<div class="apps" role="tablist" aria-label="Choose a WorldPosta product">
+  @for (item of products; track item.id) {
+    <button #tabButton class="app" [class.lit]="tab() === $index" [id]="'mcp-tab-' + item.id" type="button" role="tab"
+      aria-controls="mcp-chat-panel" [attr.aria-selected]="tab() === $index" [tabIndex]="tab() === $index ? 0 : -1"
+      (click)="select($index)" (keydown)="onKey($event, $index)">
+      <img class="logo" [ngSrc]="assets + '/' + item.id + '.webp'" width="28" height="28" alt="" />{{ item.name }}
+    </button>
+  }
+</div>

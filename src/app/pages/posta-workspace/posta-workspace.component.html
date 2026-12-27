@@ -15,7 +15,7 @@
         <p class="hero-copy__description">Posta Workspace brings business email, calendars, files, documents, chat, meetings, forms and notes together. Your team signs in once and everything works together.</p>
         <div class="hero-actions">
           <a class="hero-btn hero-btn--primary" href="https://admin.worldposta.com/auth/register">Start Free Trial <fa-icon [icon]="icons.arrowRight" aria-hidden="true" /></a>
-          <a class="hero-btn hero-btn--outline" href="#posta-workspace-plans">View Plans</a>
+          <a class="hero-btn hero-btn--outline" routerLink="/pricing/posta-workspace">View Plans</a>
         </div>
         <p class="hero-note">30-day free trial. No credit card required. Free email migration.</p>
         <nav class="hero-apps" aria-label="Apps in Posta Workspace">
@@ -43,7 +43,7 @@
     </div>
   </section>
 
-  <nav appPageJumpNav [links]="[{ href: '#ecosystem', label: 'Ecosystem' }, { href: '#apps', label: 'Apps' }, { href: '#how', label: 'How it works' }, { href: '#switch', label: 'Switching' }, { href: '#posta-workspace-plans', label: 'Plans' }, { href: '#faq', label: 'FAQ' }]"></nav>
+  <nav appPageJumpNav [links]="[{ href: '#ecosystem', label: 'Ecosystem' }, { href: '#apps', label: 'Apps' }, { href: '#how', label: 'How it works' }, { href: '#switch', label: 'Switching' }, { href: '#faq', label: 'FAQ' }]"></nav>
 
   <!-- ================= ECOSYSTEM HUB ================= -->
   <section class="section section--panel eco" id="ecosystem" aria-labelledby="eco-heading">
@@ -242,50 +242,8 @@
     </div>
   </section>
 
-  <!-- ================= PLANS ================= -->
-  <section class="section section--panel sec" id="posta-workspace-plans" aria-labelledby="plans-heading">
-    <div class="ds-container">
-      <div class="eco__head" appReveal>
-        <p class="eco__kicker">Plans &amp; pricing</p>
-        <h2 class="eco__title" id="plans-heading">Plans Built for <span class="text-green">Every Team.</span></h2>
-        <p class="eco__lead">Every plan starts with a 30-day free trial. No credit card, no commitment.</p>
-        <div class="toggle" role="group" aria-label="Billing period">
-          <button type="button" [attr.aria-pressed]="billing() === 'monthly'" (click)="setBilling('monthly')">Monthly</button>
-          <button type="button" [attr.aria-pressed]="billing() === 'annual'" (click)="setBilling('annual')">Annual <em>Save 20%</em></button>
-        </div>
-      </div>
-
-      <ul class="plans" appReveal>
-        @for (plan of plans; track plan.name) {
-          <li class="plan panel" [class.plan--rec]="plan.recommended">
-            @if (plan.recommended) { <span class="plan__ribbon">Recommended</span> }
-            <h3>{{ plan.name }}</h3>
-            <p class="plan__for">{{ plan.forWhom }}</p>
-            <p class="plan__price">${{ (billing() === 'annual' ? plan.priceAnnual : plan.priceMonthly).toFixed(2) }}<small>/ user / month</small></p>
-            <p class="plan__bill">{{ billing() === 'annual' ? plan.billedAnnually : 'Billed monthly' }}</p>
-            <div class="plan__apps">
-              @for (app of plan.apps; track app) { <img [ngSrc]="planAppLogo(app)" width="96" height="96" [alt]="app" /> }
-            </div>
-            <ul class="plan__features">
-              @for (f of plan.features; track f) { <li><fa-icon [icon]="icons.check" aria-hidden="true" />{{ f }}</li> }
-            </ul>
-            <a class="hero-btn" [class.hero-btn--primary]="plan.recommended" [class.hero-btn--outline]="!plan.recommended" href="https://admin.worldposta.com/auth/register">Start Free</a>
-          </li>
-        }
-      </ul>
-
-      <p class="plans__note">Prices in USD per user per month. <a class="text-link" routerLink="/pricing/posta-workspace">Compare all plan features</a></p>
-
-      <ul class="trust panel" appReveal aria-label="Posta Workspace guarantees">
-        @for (t of trust; track t.title) {
-          <li><span class="tone-icon" [attr.data-tone]="t.tone"><fa-icon [icon]="t.icon" aria-hidden="true" /></span><div><strong>{{ t.title }}</strong><span>{{ t.text }}</span></div></li>
-        }
-      </ul>
-    </div>
-  </section>
-
   <!-- ================= FINAL ================= -->
-  <section class="section sec sec--alt" id="get-started" aria-labelledby="final-heading">
+  <section class="section section--panel sec" id="get-started" aria-labelledby="final-heading">
     <div class="ds-container final-grid">
       <div appReveal>
         <p class="apps-kicker">Get started</p>
@@ -315,7 +273,7 @@
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section section--panel sec" id="faq" aria-labelledby="faq-heading">
+  <section class="section sec sec--alt" id="faq" aria-labelledby="faq-heading">
     <div class="ds-container">
       <div class="eco__head" appReveal>
         <p class="eco__kicker">FAQ</p>

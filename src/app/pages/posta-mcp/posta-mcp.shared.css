@@ -1,0 +1,11 @@
+/* Buttons, icon tiles and line icons used by the page and its parts. Tokens come from posta-mcp.component.css. */
+*,*::before,*::after{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:14px;font-family:var(--font-heading);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--fill);color:#fff}
+.btn-primary:hover{background:var(--fill-press);color:#fff}
+.btn svg{width:18px;height:18px}
+.ico{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.tile{width:48px;height:48px;border-radius:9px;background:var(--cloud);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
